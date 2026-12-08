@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../lib/LanguageContext.tsx';
 import { portfolioData } from '../data/portfolio.ts';
 import { seoResults } from '../data/seoResults.ts';
+import TiltCard from './ui/TiltCard.tsx';
 import vr360Img from '../assets/showcase/vr360-safa.webp';
 
 // "Sticky on scroll" showcase: on desktop each card enters with its own colour band and then
@@ -48,6 +49,7 @@ export default function StickyShowcase() {
   const bands = ['bg-[#0b1224]', 'bg-blue-700', 'bg-indigo-800', 'bg-slate-950'];
 
   const Card = ({ c }: { c: typeof cards[number] }) => (
+    <TiltCard className="rounded-3xl">
     <Link to={c.to} className="group block bg-white text-slate-900 rounded-3xl overflow-hidden shadow-2xl shadow-black/40">
       <div className="aspect-[16/10] bg-slate-100 overflow-hidden">
         <img src={c.img} alt={c.title} loading="lazy" decoding="async" width={900} height={560} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
@@ -59,6 +61,7 @@ export default function StickyShowcase() {
         <span className="inline-flex items-center gap-1 font-bold text-sm text-blue-600">{c.cta} <ArrowUpRight className="w-4 h-4" /></span>
       </div>
     </Link>
+    </TiltCard>
   );
 
   const heading = (

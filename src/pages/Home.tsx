@@ -5,6 +5,10 @@ import { useRef, useState } from 'react';
 import DynamicPageRenderer from '../components/DynamicPageRenderer.tsx';
 import WhatsAppContactForm from '../components/WhatsAppContactForm.tsx';
 import StickyShowcase from '../components/StickyShowcase.tsx';
+import HeroBackground from '../components/ui/HeroBackground.tsx';
+import TiltCard from '../components/ui/TiltCard.tsx';
+import InfiniteCards from '../components/ui/InfiniteCards.tsx';
+import { WordReveal, CountUp } from '../components/ui/GsapEffects.tsx';
 import { RowData } from '../lib/builder-types.ts';
 
 const RevealText = ({ text, className = "", animate = true }: { text: string, className?: string, animate?: boolean }) => {
@@ -77,6 +81,10 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
   ];
 
   const portfolio = getPortfolio(data).slice(0, 10);
+  const clientCards = getPortfolio(data).filter(p => p.img).map(p => ({ key: p.slug, title: p.name, subtitle: p.cat, img: p.img, to: lp(`/portfolio/${p.slug}`) }));
+  const half = Math.ceil(clientCards.length / 2);
+  const clientRowA = clientCards.slice(0, half);
+  const clientRowB = clientCards.slice(half);
 
   return (
     <div className="flex flex-col min-h-screen font-sans bg-slate-950 text-white" ref={containerRef}>
@@ -89,6 +97,7 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
           <div className="absolute bottom-1/4 right-1/4 w-[30vw] h-[30vw] bg-indigo-600/20 rounded-full blur-[100px] animate-pulse mix-blend-screen" style={{ animationDelay: '2s' }} />
           <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
         </div>
+        <HeroBackground />
 
         <motion.div 
           className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col items-center text-center mt-20"
@@ -154,15 +163,15 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-white/10 pt-16">
           <div className="flex flex-col">
-            <span className="text-7xl font-black text-blue-500 mb-4" dir="ltr">500+</span>
+            <CountUp value="500+" className="text-7xl font-black text-blue-500 mb-4" />
             <span className="text-lg text-slate-400 font-bold uppercase tracking-widest">{t('stats.projects')}</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-7xl font-black text-blue-500 mb-4" dir="ltr">15+</span>
+            <CountUp value="15+" className="text-7xl font-black text-blue-500 mb-4" />
             <span className="text-lg text-slate-400 font-bold uppercase tracking-widest">{t('stats.experience')}</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-7xl font-black text-blue-500 mb-4" dir="ltr">98%</span>
+            <CountUp value="98%" className="text-7xl font-black text-blue-500 mb-4" />
             <span className="text-lg text-slate-400 font-bold uppercase tracking-widest">{t('stats.satisfaction')}</span>
           </div>
         </div>
@@ -173,7 +182,7 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="mb-16 md:mb-24">
             <p className="text-blue-500 font-bold tracking-widest uppercase mb-4">{t('services.label')}</p>
-            <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase">{t('services.title')}</h2>
+            <WordReveal as="h2" text={t('services.title')} className="text-5xl md:text-7xl font-black tracking-tighter uppercase block" />
           </div>
           
           <div className="flex flex-col md:flex-row gap-12 lg:gap-20 items-start relative">
@@ -221,7 +230,9 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
             </div>
             
             {/* Dynamic Image Area (Right on Desktop, Hidden on Mobile) */}
-            <div className="hidden md:block md:w-[45%] sticky top-32 h-[600px] lg:h-[750px] rounded-[2.5rem] overflow-hidden bg-slate-900 border border-white/5">
+            <div className="hidden md:block md:w-[45%] sticky top-32 h-[600px] lg:h-[750px]">
+              <TiltCard className="h-full rounded-[2.5rem]" max={6}>
+              <div className="relative h-full rounded-[2.5rem] overflow-hidden bg-slate-900 border border-white/5">
               {/* Preload images implicitly by rendering them all, but hide non-active ones */}
               {services.map((s, i) => (
                 <div 
@@ -248,6 +259,8 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
                 </div>
               ))}
+              </div>
+              </TiltCard>
             </div>
           </div>
         </div>
@@ -258,7 +271,7 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
         <div className="sticky top-0 h-screen overflow-hidden flex items-center">
           <div className="absolute top-12 md:top-24 left-6 md:left-12 z-20" dir={dir}>
             <p className="text-blue-500 font-bold tracking-widest uppercase mb-4">{t('portfolio.label')}</p>
-            <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase">{t('portfolio.title')}</h2>
+            <WordReveal as="h2" text={t('portfolio.title')} className="text-5xl md:text-7xl font-black tracking-tighter uppercase block" />
           </div>
           
           <div className="absolute top-12 md:top-24 right-6 md:right-12 z-20 flex items-center gap-4" dir={dir}>
@@ -335,11 +348,23 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
       {/* Sticky-on-scroll highlights: web, SEO, 360 */}
       <StickyShowcase />
 
+      {/* Clients: infinite moving cards */}
+      <section className="py-24 bg-slate-950 w-full overflow-hidden" aria-labelledby="clients-title">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12 mb-12 text-center" dir={dir}>
+          <p className="text-blue-500 font-bold tracking-widest uppercase mb-4">{language === 'ar' ? 'عملاؤنا' : 'Our clients'}</p>
+          <WordReveal as="h2" text={language === 'ar' ? 'شركات وثقت في ويب وورك' : 'Brands that trust Webwork'} className="text-4xl md:text-6xl font-black tracking-tighter block" />
+        </div>
+        <div className="space-y-6">
+          <InfiniteCards items={clientRowA} speed={70} />
+          <InfiniteCards items={clientRowB} speed={80} reverse />
+        </div>
+      </section>
+
       {/* Process Section */}
       <section className="py-32 bg-blue-600 text-white relative overflow-hidden w-full">
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
-          <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase mb-20 text-center" dir={dir}>{t('process.title')}</h2>
+          <WordReveal as="h2" text={t('process.title')} className="text-5xl md:text-7xl font-black tracking-tighter uppercase mb-20 text-center block" />
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12" dir={dir}>
             {[
