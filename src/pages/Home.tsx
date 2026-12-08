@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { useRef, useState } from 'react';
 import DynamicPageRenderer from '../components/DynamicPageRenderer.tsx';
 import WhatsAppContactForm from '../components/WhatsAppContactForm.tsx';
+import StickyShowcase from '../components/StickyShowcase.tsx';
 import { RowData } from '../lib/builder-types.ts';
 
 const RevealText = ({ text, className = "", animate = true }: { text: string, className?: string, animate?: boolean }) => {
@@ -330,6 +331,9 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
           </motion.div>
         </div>
       </section>
+
+      {/* Sticky-on-scroll highlights: web, SEO, 360 */}
+      <StickyShowcase />
 
       {/* Process Section */}
       <section className="py-32 bg-blue-600 text-white relative overflow-hidden w-full">
