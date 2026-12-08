@@ -4,6 +4,8 @@ import { servicesData } from '../data/servicesData.ts';
 import { ServiceDetail, ServiceFAQ } from '../data/types.ts';
 import { portfolioData } from '../data/portfolio.ts';
 import { blogPosts, BlogPostItem } from '../data/blogData.ts';
+import { articlePosts } from '../data/articlesData.ts';
+import { whatsappLink } from './siteConfig.ts';
 import type { SiteData, PortfolioRow, PostRow } from './siteData.tsx';
 
 // ---------- text helpers ----------
@@ -286,7 +288,16 @@ export function getPosts(data: SiteData): PostView[] {
       const iso = toIsoDate(p.publishedAt);
       return { ...p, lang: 'ar', publishedIso: iso, modifiedIso: iso, coverAlt: p.h1 };
     });
-  return [...fromDb, ...fromStatic];
+  // Articles generated from content/articles (scripts/build-articles.mjs); __WA__ is the configured WhatsApp link.
+  const wa = whatsappLink();
+  const fromArticles: PostView[] = articlePosts
+    .filter(p => !dbSlugs.has(p.slug))
+    .map(p => {
+      const iso = toIsoDate(p.publishedAt);
+      const lang = p.lang;
+      return { ...p, content: p.content.split('__WA__').join(wa), lang, publishedIso: iso, modifiedIso: iso, coverAlt: p.h1 };
+    });
+  return [...fromDb, ...fromArticles, ...fromStatic];
 }
 
 export function getPost(data: SiteData, slug: string) {
