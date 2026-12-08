@@ -103,7 +103,7 @@ export const defaultPortfolioList: DefaultPortfolioItem[] = [
     title: 'True for Training',
     category: 'Education',
     websiteUrl: 'https://truefortraining.com',
-    image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=800&auto=format&fit=crop',
     status: 'published'
   },
   {
@@ -119,7 +119,7 @@ export const defaultPortfolioList: DefaultPortfolioItem[] = [
     title: 'SoftPrimes',
     category: 'Tech & Software',
     websiteUrl: 'https://softprimes.com/',
-    image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop',
     status: 'published'
   },
   {
@@ -127,7 +127,7 @@ export const defaultPortfolioList: DefaultPortfolioItem[] = [
     title: 'Galala Challenge',
     category: 'Sports & Events',
     websiteUrl: 'https://galalachallenge.com/',
-    image: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?q=80&w=800&auto=format&fit=crop',
     status: 'published'
   },
   {
@@ -135,7 +135,7 @@ export const defaultPortfolioList: DefaultPortfolioItem[] = [
     title: 'Ironstar Egypt',
     category: 'Sports & Events',
     websiteUrl: 'https://ironstaregypt.powerridesports.com/',
-    image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop',
     status: 'published'
   },
   {
@@ -191,7 +191,7 @@ export const defaultPortfolioList: DefaultPortfolioItem[] = [
     title: 'Control Tech ENT',
     category: 'Engineering',
     websiteUrl: 'https://controltech-ent.com/',
-    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=800&auto=format&fit=crop',
     status: 'published'
   },
   {
@@ -215,7 +215,7 @@ export const defaultPortfolioList: DefaultPortfolioItem[] = [
     title: 'Etqan',
     category: 'NGO / Corporate',
     websiteUrl: 'https://etqan.org/',
-    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop',
     status: 'published'
   },
   {
@@ -223,7 +223,7 @@ export const defaultPortfolioList: DefaultPortfolioItem[] = [
     title: 'QaPool',
     category: 'Tech & Service',
     websiteUrl: 'https://qapool.com/',
-    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?q=80&w=800&auto=format&fit=crop',
     status: 'published'
   },
   {
@@ -247,7 +247,7 @@ export const defaultPortfolioList: DefaultPortfolioItem[] = [
     title: 'Egyptian Spanish SEO',
     category: 'SEO & Marketing',
     websiteUrl: 'https://egyptianspanish.com/',
-    image: 'https://images.unsplash.com/photo-1432888622747-4eb9a8f2c293?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?q=80&w=800&auto=format&fit=crop',
     status: 'published'
   },
   {
@@ -263,7 +263,7 @@ export const defaultPortfolioList: DefaultPortfolioItem[] = [
     title: 'Sun Laser CNC',
     category: 'Industrial',
     websiteUrl: 'https://sunlasercnc.com/',
-    image: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1571786256017-aee7a0c009b6?q=80&w=800&auto=format&fit=crop',
     status: 'published'
   },
   {

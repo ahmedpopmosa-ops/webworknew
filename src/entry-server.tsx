@@ -1,0 +1,45 @@
+// Server-side rendering entry. Loaded by server.ts through Vite (dev) or from dist/ssr (production).
+import { StrictMode } from 'react';
+import { renderToPipeableStream } from 'react-dom/server';
+import { StaticRouter } from 'react-router-dom';
+import { Writable } from 'node:stream';
+import App from './App.tsx';
+import type { SiteData } from './lib/siteData.tsx';
+import { setServerConfig, SiteConfig, configFromEnv } from './lib/siteConfig.ts';
+import { resolveRoute, listSitemapEntries } from './lib/seo.ts';
+import { renderHead, renderAnalytics } from './lib/head.ts';
+import { buildLlmsTxt } from './lib/llms.ts';
+
+export { resolveRoute, listSitemapEntries, buildLlmsTxt, configFromEnv };
+
+/** Renders a public route to HTML; waits for all content (no loading states in the output). */
+export function render(url: string, data: SiteData, cfg: SiteConfig) {
+  setServerConfig(cfg);
+  const meta = resolveRoute(url, data, cfg);
+  return new Promise<{ html: string; head: string; analytics: string; meta: typeof meta }>((resolve, reject) => {
+    let html = '';
+    let failed = false;
+    const { pipe } = renderToPipeableStream(
+      <StrictMode>
+        <StaticRouter location={url}>
+          <App data={data} />
+        </StaticRouter>
+      </StrictMode>,
+      {
+        onAllReady() {
+          if (failed) return;
+          const sink = new Writable({
+            write(chunk, _enc, cb) { html += chunk.toString(); cb(); },
+            final(cb) {
+              resolve({ html, head: renderHead(meta, cfg), analytics: renderAnalytics(cfg), meta });
+              cb();
+            },
+          });
+          pipe(sink);
+        },
+        onShellError(err) { failed = true; reject(err); },
+        onError(err) { console.error('[ssr]', err); },
+      },
+    );
+  });
+}

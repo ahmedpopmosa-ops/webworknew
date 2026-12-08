@@ -25,6 +25,12 @@ export const pages = pgTable('pages', {
   robotsMeta: text('robots_meta').default('index, follow'),
   socialImage: text('social_image'),
   schemaData: jsonb('schema_data'),
+  metaTitleEn: text('meta_title_en'),
+  metaTitleAr: text('meta_title_ar'),
+  metaDescriptionEn: text('meta_description_en'),
+  metaDescriptionAr: text('meta_description_ar'),
+  h1En: text('h1_en'),
+  h1Ar: text('h1_ar'),
   status: text('status').default('published').notNull(), // draft, published
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
@@ -39,8 +45,11 @@ export const services = pgTable('services', {
   icon: text('icon'),
   seoTitle: text('seo_title'),
   seoDescription: text('seo_description'),
+  // Service page template overrides (meta, H1, answer intro, price, delivery, FAQ, related work, WhatsApp text), EN + AR
+  data: jsonb('data'),
   status: text('status').default('published').notNull(),
   createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
 });
 
 export const portfolio = pgTable('portfolio', {
@@ -53,8 +62,17 @@ export const portfolio = pgTable('portfolio', {
   image: text('image'),
   websiteUrl: text('website_url'),
   results: jsonb('results'),
+  metaTitleEn: text('meta_title_en'),
+  metaTitleAr: text('meta_title_ar'),
+  metaDescriptionEn: text('meta_description_en'),
+  metaDescriptionAr: text('meta_description_ar'),
+  imageAltEn: text('image_alt_en'),
+  imageAltAr: text('image_alt_ar'),
+  descriptionEn: text('description_en'),
+  descriptionAr: text('description_ar'),
   status: text('status').default('published').notNull(),
   createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
 });
 
 export const posts = pgTable('posts', {
@@ -69,20 +87,26 @@ export const posts = pgTable('posts', {
   seoScore: integer('seo_score'),
   seoTitle: text('seo_title'),
   seoDescription: text('seo_description'),
+  metaTitle: text('meta_title'),
+  metaDescription: text('meta_description'),
+  coverImage: text('cover_image'),
+  coverAlt: text('cover_alt'),
+  language: text('language').default('ar'),
   status: text('status').default('draft').notNull(),
   publishedAt: timestamp('published_at'),
   createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
 });
 
 export const leads = pgTable('leads', {
   id: serial('id').primaryKey(),
   name: text('name').notNull(),
-  email: text('email').notNull(),
+  email: text('email'),
   phone: text('phone'),
   company: text('company'),
   service: text('service'),
   budget: text('budget'),
-  message: text('message').notNull(),
+  message: text('message'),
   status: text('status').default('new').notNull(),
   createdAt: timestamp('created_at').defaultNow(),
 });

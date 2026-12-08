@@ -2,10 +2,13 @@ import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowLeft, ArrowUpRight, ChevronRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { portfolioData } from '../../data/portfolio.ts';
+import { useSiteData } from '../../lib/siteData.tsx';
+import { getPortfolio } from '../../lib/content.ts';
+import { useLanguage } from '../../lib/LanguageContext.tsx';
 
 // 1. LegacyAnimatedHero
-export function LegacyAnimatedHero({ content, settings }: any) {
+export function LegacyAnimatedHero({ content, settings, h1 }: any) {
+  const { lp } = useLanguage();
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -29,7 +32,11 @@ export function LegacyAnimatedHero({ content, settings }: any) {
           <span className="w-2 h-2 bg-blue-500 rounded-full relative"></span>
           <span className="text-xs font-bold tracking-widest uppercase text-blue-200">{content?.badge || "AI-POWERED DIGITAL AGENCY"}</span>
         </div>
-        <h1 className="text-6xl md:text-8xl lg:text-[10rem] font-black uppercase tracking-tighter leading-[0.85] mb-8">
+        {/* Keyword H1 (editable in the CMS); the slogan below is a visual subtitle, not a heading */}
+        <h1 className="text-sm md:text-lg font-bold tracking-widest uppercase text-blue-200 mb-6 max-w-3xl">
+          {h1 || content?.h1}
+        </h1>
+        <div className="text-6xl md:text-8xl lg:text-[10rem] font-black uppercase tracking-tighter leading-[0.85] mb-8">
           <span className="block pb-2 text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-white/40">
             {content?.titleLine1 || "WE BUILD"}
           </span>
@@ -39,15 +46,15 @@ export function LegacyAnimatedHero({ content, settings }: any) {
           <span className="block pb-2 text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-white/40">
             {content?.titleLine3 || "EXPERIENCES"}
           </span>
-        </h1>
+        </div>
         <p className="text-xl md:text-3xl text-slate-400 max-w-3xl mb-12 font-medium">
           {content?.desc || "We craft your digital presence to achieve real results."}
         </p>
         <div className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto">
-          <Link to={content?.btn1Url || "/contact"} className="px-10 py-6 bg-blue-600 hover:bg-blue-500 text-white rounded-full font-bold text-lg transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-3 uppercase tracking-widest">
+          <Link to={content?.btn1Url || lp("/contact")} className="px-10 py-6 bg-blue-600 hover:bg-blue-500 text-white rounded-full font-bold text-lg transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-3 uppercase tracking-widest">
             {content?.btn1Text || "Start Your Project"} <ArrowUpRight className="w-5 h-5" />
           </Link>
-          <Link to={content?.btn2Url || "/portfolio"} className="px-10 py-6 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full font-bold text-lg transition-all flex items-center justify-center gap-3 backdrop-blur-md uppercase tracking-widest">
+          <Link to={content?.btn2Url || lp("/portfolio")} className="px-10 py-6 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full font-bold text-lg transition-all flex items-center justify-center gap-3 backdrop-blur-md uppercase tracking-widest">
             {content?.btn2Text || "View Our Work"}
           </Link>
         </div>
@@ -87,17 +94,18 @@ export function LegacyAboutStats({ content, settings }: any) {
 
 // 3. LegacyInteractiveServices
 export function LegacyInteractiveServices({ content, settings }: any) {
+  const { lp } = useLanguage();
   const [activeService, setActiveService] = useState(0);
   const services = [
     { slug: 'web-design', title: 'Web Design', desc: 'Custom, high-converting websites.', num: '01', img: 'https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=800&auto=format&fit=crop' },
     { slug: 'digital-marketing', title: 'Digital Marketing', desc: 'SEO and performance marketing.', num: '02', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop' },
-    { slug: 'seo-optimization', title: 'SEO Optimization', desc: 'Rank higher on Google.', num: '03', img: 'https://images.unsplash.com/photo-1572177191856-3cbde618072f?q=80&w=800&auto=format&fit=crop' },
+    { slug: 'seo-optimization', title: 'SEO Optimization', desc: 'Rank higher on Google.', num: '03', img: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=800&auto=format&fit=crop' },
     { slug: 'mobile-apps', title: 'Mobile Apps', desc: 'Native and cross-platform applications.', num: '04', img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800&auto=format&fit=crop' },
-    { slug: 'branding', title: 'Branding', desc: 'Brand identity and visual design.', num: '05', img: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=800&auto=format&fit=crop' },
+    { slug: 'branding', title: 'Branding', desc: 'Brand identity and visual design.', num: '05', img: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=800&auto=format&fit=crop' },
     { slug: 'motion-graphic', title: 'Motion Graphic', desc: 'Stunning animations and dynamic video visuals.', num: '06', img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop' },
     { slug: 'marketing-strategy', title: 'Marketing Strategy', desc: 'Data-driven marketing plans.', num: '07', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop' },
     { slug: 'content-creation', title: 'Content Creation', desc: 'Engaging content for all platforms.', num: '08', img: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?q=80&w=800&auto=format&fit=crop' },
-    { slug: 'media-buying', title: 'Media Buying & SEM', desc: 'Targeted ad campaigns and media planning.', num: '09', img: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=800&auto=format&fit=crop' },
+    { slug: 'media-buying', title: 'Media Buying & SEM', desc: 'Targeted ad campaigns and media planning.', num: '09', img: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?q=80&w=800&auto=format&fit=crop' },
     { slug: 'email-marketing', title: 'Email Marketing', desc: 'Automated email campaigns and newsletters.', num: '10', img: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop' },
     { slug: '360-vr', title: '360 VR', desc: 'Immersive 360-degree virtual reality experiences.', num: '11', img: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?q=80&w=800&auto=format&fit=crop' },
   ];
@@ -128,7 +136,7 @@ export function LegacyInteractiveServices({ content, settings }: any) {
                 </div>
                 <div className={`overflow-hidden transition-all duration-500 ease-in-out ${activeService === i ? 'max-h-[800px] opacity-100 mt-4 md:mt-6' : 'max-h-0 opacity-0 mt-0'}`}>
                   <p className="text-lg md:text-xl text-slate-400 max-w-md">{s.desc}</p>
-                  <Link to={`/services/${s.slug}`} className="inline-flex items-center gap-2 mt-4 text-blue-500 font-bold hover:text-blue-400 transition-colors uppercase tracking-widest text-sm">
+                  <Link to={lp(`/services/${s.slug}`)} className="inline-flex items-center gap-2 mt-4 text-blue-500 font-bold hover:text-blue-400 transition-colors uppercase tracking-widest text-sm">
                     Discover More <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -138,7 +146,7 @@ export function LegacyInteractiveServices({ content, settings }: any) {
           <div className="hidden md:block md:w-[45%] sticky top-32 h-[600px] lg:h-[750px] rounded-[2.5rem] overflow-hidden bg-slate-900 border border-white/5">
             {services.map((s, i) => (
               <div key={i} className={`absolute inset-0 w-full h-full transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] ${activeService === i ? 'opacity-100 z-10 visible' : 'opacity-0 z-0 invisible'}`}>
-                <img src={s.img} alt={s.title} className={`w-full h-full object-cover transition-transform duration-[2000ms] ease-out ${activeService === i ? 'scale-100' : 'scale-110'}`} />
+                <img src={s.img} alt={s.title} width={800} height={600} loading="lazy" decoding="async" className={`w-full h-full object-cover transition-transform duration-[2000ms] ease-out ${activeService === i ? 'scale-100' : 'scale-110'}`} />
               </div>
             ))}
           </div>
@@ -150,7 +158,9 @@ export function LegacyInteractiveServices({ content, settings }: any) {
 
 // 4. LegacyHorizontalPortfolio
 export function LegacyHorizontalPortfolio({ content, settings }: any) {
-  const portfolio = portfolioData.slice(0, 10);
+  const data = useSiteData();
+  const { lp, language } = useLanguage();
+  const portfolio = getPortfolio(data).slice(0, 10);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -230,7 +240,7 @@ export function LegacyHorizontalPortfolio({ content, settings }: any) {
             </button>
           </div>
 
-          <Link to="/portfolio" className="hidden md:flex items-center gap-2 text-xl font-bold hover:text-blue-500 transition-colors">
+          <Link to={lp("/portfolio")} className="hidden md:flex items-center gap-2 text-xl font-bold hover:text-blue-500 transition-colors">
             {content?.viewAllText || "View All Projects"} <ArrowUpRight className="w-6 h-6" />
           </Link>
         </div>
@@ -247,11 +257,9 @@ export function LegacyHorizontalPortfolio({ content, settings }: any) {
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {portfolio.map((p, i) => (
-          <a 
-            key={i} 
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link 
+            key={p.slug} 
+            to={lp(`/portfolio/${p.slug}`)}
             onClick={(e) => {
               if (isDragging) e.preventDefault();
             }}
@@ -259,8 +267,11 @@ export function LegacyHorizontalPortfolio({ content, settings }: any) {
           >
             <img 
               src={p.img} 
-              alt={`Screenshot of ${p.name} website`}
+              alt={language === 'ar' ? p.altAr : p.altEn}
+              width={1440}
+              height={900}
               loading="lazy"
+              decoding="async"
               draggable={false}
               className="w-full h-full object-cover opacity-85 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100 pointer-events-none"
             />
@@ -274,7 +285,7 @@ export function LegacyHorizontalPortfolio({ content, settings }: any) {
                 <ArrowUpRight className="w-6 h-6 text-white" />
               </div>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
     </section>

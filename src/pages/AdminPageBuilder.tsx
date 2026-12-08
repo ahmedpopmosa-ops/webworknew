@@ -114,6 +114,12 @@ export default function AdminPageBuilder() {
             seoKeywords: page.seoKeywords,
             canonicalUrl: page.canonicalUrl,
             robotsMeta: page.robotsMeta,
+            metaTitleEn: page.metaTitleEn,
+            metaTitleAr: page.metaTitleAr,
+            metaDescriptionEn: page.metaDescriptionEn,
+            metaDescriptionAr: page.metaDescriptionAr,
+            h1En: page.h1En,
+            h1Ar: page.h1Ar,
           });
         }
       }

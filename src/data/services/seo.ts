@@ -126,5 +126,5 @@ export const seo: ServiceDetail = {
       aAr: 'بالتأكيد. السيو عملية مستمرة. يقوم منافسوك باستمرار بتحسين مواقعهم للتفوق عليك، وتقوم جوجل بتغيير خوارزمياتها بشكل متكرر. إن إيقاف جهود السيو بعد الوصول إلى القمة يؤدي غالباً إلى تراجع تدريجي في التصنيف مع تجاوز المنافسين لك.'
     }
   ],
-  img: 'https://images.unsplash.com/photo-1572177191856-3cbde618072f?q=80&w=1200&auto=format&fit=crop'
+  img: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1200&auto=format&fit=crop'
 };

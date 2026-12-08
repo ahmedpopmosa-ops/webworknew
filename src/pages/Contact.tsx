@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '../lib/LanguageContext.tsx';
 import WhatsAppContactForm from '../components/WhatsAppContactForm.tsx';
 import { Mail, MessageCircle, MapPin, Clock } from 'lucide-react';
+import { whatsappLink } from '../lib/siteConfig.ts';
 
 export default function Contact() {
   const { language, dir } = useLanguage();
@@ -45,7 +46,7 @@ export default function Contact() {
         {/* Quick Contact Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           <a
-            href="https://wa.me/201117087647"
+            href={whatsappLink(isAr ? "مرحبًا، عايز عرض سعر من ويب وورك" : "Hello, I would like a quote from Webwork")}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-slate-900/60 border border-emerald-500/30 hover:border-emerald-500 p-8 rounded-3xl transition-all group hover:bg-slate-900 flex flex-col items-center text-center"
@@ -53,7 +54,7 @@ export default function Contact() {
             <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
               <MessageCircle className="w-8 h-8" />
             </div>
-            <h3 className="text-xl font-bold mb-2">{isAr ? 'واتساب مباشر' : 'Direct WhatsApp'}</h3>
+            <h2 className="text-xl font-bold mb-2">{isAr ? 'واتساب مباشر' : 'Direct WhatsApp'}</h2>
             <p className="text-slate-400 text-sm mb-4">{isAr ? 'محادثة فورية وسريعة مع فريقنا' : 'Fast instant chat with our specialists'}</p>
             <span className="text-emerald-400 font-bold text-sm inline-flex items-center gap-1 group-hover:underline">
               {isAr ? 'ابدأ المحادثة الآن ←' : 'Start Chatting Now →'}
@@ -67,7 +68,7 @@ export default function Contact() {
             <div className="w-16 h-16 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition-transform">
               <Mail className="w-8 h-8" />
             </div>
-            <h3 className="text-xl font-bold mb-2">{isAr ? 'البريد الإلكتروني' : 'Email Us'}</h3>
+            <h2 className="text-xl font-bold mb-2">{isAr ? 'البريد الإلكتروني' : 'Email Us'}</h2>
             <p className="text-slate-400 text-sm mb-4" dir="ltr">info@webwork-eg.com</p>
             <span className="text-blue-400 font-bold text-sm inline-flex items-center gap-1 group-hover:underline">
               {isAr ? 'أرسل رسالة بريدية ←' : 'Send an Email →'}
@@ -78,7 +79,7 @@ export default function Contact() {
             <div className="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-300 mb-6">
               <MapPin className="w-8 h-8" />
             </div>
-            <h3 className="text-xl font-bold mb-2">{isAr ? 'المقر الرئيسي' : 'Headquarters'}</h3>
+            <h2 className="text-xl font-bold mb-2">{isAr ? 'المقر الرئيسي' : 'Headquarters'}</h2>
             <p className="text-slate-400 text-sm mb-4">{isAr ? 'القاهرة، جمهورية مصر العربية' : 'Cairo, Egypt'}</p>
             <span className="text-slate-500 text-sm inline-flex items-center gap-1">
               <Clock className="w-4 h-4" /> {isAr ? 'متاحون 24/7' : 'Available 24/7'}

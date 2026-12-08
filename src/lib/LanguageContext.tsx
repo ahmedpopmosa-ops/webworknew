@@ -1,4 +1,8 @@
-import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import { createContext, useContext, ReactNode, useEffect, useMemo } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useSiteData } from './siteData.tsx';
+import { getConfig } from './siteConfig.ts';
+import { switchLanguagePath, safeDecode } from './seo.ts';
 
 type Language = 'en' | 'ar';
 
@@ -7,6 +11,8 @@ interface LanguageContextType {
   setLanguage: (lang: Language) => void;
   dir: 'ltr' | 'rtl';
   t: (key: string) => string;
+  /** Localize an internal path: lp("/services") -> "/ar/services" on Arabic pages. */
+  lp: (path: string) => string;
 }
 
 const translations = {
@@ -148,10 +154,19 @@ const translations = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const isArabic = typeof window !== 'undefined' && window.location.pathname.startsWith('/ar');
-  const [language, setLanguage] = useState<Language>(isArabic ? 'ar' : 'en');
+export const localizePath = (path: string, language: Language) => {
+  if (language !== 'ar') return path;
+  if (path === '/' || path === '') return '/ar/';
+  return path.startsWith('/ar/') || path === '/ar' ? path : `/ar${path}`;
+};
 
+// Language is derived from the URL (/ar/... = Arabic). No IP or browser-language redirects.
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const data = useSiteData();
+  const path = safeDecode(location.pathname);
+  const language: Language = path === '/ar' || path.startsWith('/ar/') ? 'ar' : 'en';
   const dir = language === 'ar' ? 'rtl' : 'ltr';
 
   useEffect(() => {
@@ -159,15 +174,18 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = language;
   }, [language, dir]);
 
-  const t = (key: string) => {
-    return translations[language][key as keyof typeof translations['en']] || key;
-  };
+  const value = useMemo<LanguageContextType>(() => ({
+    language,
+    dir,
+    setLanguage: (lang: Language) => {
+      if (lang === language) return;
+      navigate(switchLanguagePath(path, data, getConfig()));
+    },
+    lp: (p: string) => localizePath(p, language),
+    t: (key: string) => translations[language][key as keyof typeof translations['en']] || key,
+  }), [language, dir, path, data, navigate]);
 
-  return (
-    <LanguageContext.Provider value={{ language, setLanguage, dir, t }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

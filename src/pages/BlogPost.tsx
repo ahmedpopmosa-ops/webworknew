@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Calendar, Clock, User, ArrowLeft, ArrowUpRight, Share2, 
@@ -8,100 +8,22 @@ import {
   TrendingUp, Award, ExternalLink
 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
-import { blogPosts, BlogPostItem } from '../data/blogData.ts';
+import { useSiteData } from '../lib/siteData.tsx';
+import { getPost } from '../lib/content.ts';
+import { getConfig } from '../lib/siteConfig.ts';
+import NotFound from './NotFound.tsx';
 import { useLanguage } from '../lib/LanguageContext.tsx';
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
-  const { language, dir, t } = useLanguage();
-  const navigate = useNavigate();
+  const { language, dir, t, lp } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  // Find post by slug
-  const post: BlogPostItem | undefined = blogPosts.find(p => p.slug === slug) || blogPosts[0];
-
-  // If no post is found, fallback to the main post
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (post) {
-      document.title = `${post.seoTitle} | Webwork`;
-      
-      // Update meta description
-      let metaDesc = document.querySelector('meta[name="description"]');
-      if (!metaDesc) {
-        metaDesc = document.createElement('meta');
-        metaDesc.setAttribute('name', 'description');
-        document.head.appendChild(metaDesc);
-      }
-      metaDesc.setAttribute('content', post.seoDescription);
-
-      // Add Article & FAQ JSON-LD Schema
-      const schemaScriptId = 'article-json-ld';
-      let schemaScript = document.getElementById(schemaScriptId) as HTMLScriptElement | null;
-      if (!schemaScript) {
-        schemaScript = document.createElement('script');
-        schemaScript.id = schemaScriptId;
-        schemaScript.type = 'application/ld+json';
-        document.head.appendChild(schemaScript);
-      }
-
-      const schemaData = {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Article",
-            "headline": post.h1,
-            "description": post.seoDescription,
-            "image": post.coverImage,
-            "datePublished": "2026-08-22T08:00:00+02:00",
-            "dateModified": "2026-08-22T08:00:00+02:00",
-            "author": {
-              "@type": "Organization",
-              "name": "Webwork Digital Agency",
-              "url": "https://webwork-eg.com"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Webwork",
-              "logo": {
-                "@type": "ImageObject",
-                "url": "https://webwork-eg.com/logo.png"
-              }
-            },
-            "mainEntityOfPage": {
-              "@type": "WebPage",
-              "@id": post.canonicalUrl
-            }
-          },
-          ...(post.faqs.length > 0 ? [{
-            "@type": "FAQPage",
-            "mainEntity": post.faqs.map(faq => ({
-              "@type": "Question",
-              "name": faq.question,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": faq.answer
-              }
-            }))
-          }] : [])
-        ]
-      };
-
-      schemaScript.textContent = JSON.stringify(schemaData);
-    }
-  }, [post, slug]);
-
-  if (!post) {
-    return (
-      <div className="min-h-screen bg-slate-950 text-white pt-32 pb-20 flex flex-col items-center justify-center">
-        <h1 className="text-3xl font-bold mb-4">المقال غير موجود</h1>
-        <Link to="/blog" className="text-blue-400 hover:underline flex items-center gap-2">
-          العودة للمدونة <ArrowLeft className="w-4 h-4" />
-        </Link>
-      </div>
-    );
-  }
+  const data = useSiteData();
+  const post = slug ? getPost(data, slug) : null;
+  // Head tags and Article/BreadcrumbList/FAQPage JSON-LD are server-rendered (src/lib/seo.ts).
+  if (!post) return <NotFound />;
 
   const handleCopyLink = () => {
     if (typeof window !== 'undefined') {
@@ -111,8 +33,10 @@ export default function BlogPost() {
     }
   };
 
-  const shareUrl = typeof window !== 'undefined' ? window.location.href : post.canonicalUrl;
   const isAr = language === 'ar';
+  const shareUrl = `${getConfig().siteUrl}${post.lang === 'ar' ? '/ar' : ''}/blog/${post.slug}`;
+  // The long interactive layout below was written for this guide only.
+  const isRichGuide = post.slug === 'professional-web-design-services';
 
   return (
     <article className="min-h-screen bg-slate-950 text-slate-100 selection:bg-blue-600 selection:text-white pt-28 md:pt-36 pb-24" dir={dir}>
@@ -127,11 +51,11 @@ export default function BlogPost() {
         
         {/* Breadcrumb navigation */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-slate-400 mb-8 font-medium">
-          <Link to={isAr ? "/ar" : "/"} className="hover:text-blue-400 transition-colors">
+          <Link to={lp("/")} className="hover:text-blue-400 transition-colors">
             {isAr ? "الرئيسية" : "Home"}
           </Link>
           <span className="text-slate-600">/</span>
-          <Link to={isAr ? "/ar/blog" : "/blog"} className="hover:text-blue-400 transition-colors">
+          <Link to={lp("/blog")} className="hover:text-blue-400 transition-colors">
             {isAr ? "المدونة" : "Blog"}
           </Link>
           <span className="text-slate-600">/</span>
@@ -156,7 +80,7 @@ export default function BlogPost() {
           {/* Author & Meta Row */}
           <div className="flex flex-wrap items-center justify-between gap-6 py-6 border-y border-white/10 text-sm">
             <div className="flex items-center gap-4">
-              <img 
+              <img loading="lazy" decoding="async" width={48} height={48}
                 src={post.author.avatar} 
                 alt={post.author.name} 
                 className="w-12 h-12 rounded-full object-cover border border-white/20 shadow-md"
@@ -205,9 +129,14 @@ export default function BlogPost() {
 
         {/* Featured Hero Image */}
         <div className="relative rounded-3xl overflow-hidden mb-16 border border-white/10 aspect-[16/9] md:aspect-[21/9] shadow-2xl bg-slate-900">
-          <img 
+          <img
             src={post.coverImage} 
-            alt={post.focusKeyword}
+            alt={post.coverAlt || post.h1}
+            width={1200}
+            height={514}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
@@ -282,7 +211,7 @@ export default function BlogPost() {
                   فريقنا مستعد لدراسة فكرتك وتقديم عرض فني ومالي مخصص مجاناً.
                 </p>
                 <Link 
-                  to="/contact" 
+                  to={lp("/contact")} 
                   className="block text-center w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-colors shadow-lg shadow-blue-600/30"
                 >
                   اطلب استشارة مجانية الآن
@@ -311,6 +240,7 @@ export default function BlogPost() {
           {/* Article Text Content */}
           <div className="lg:col-span-8 order-1 lg:order-2 space-y-12">
             
+            {isRichGuide ? (<>
             {/* Custom Interactive Article Content Blocks */}
             <section className="text-lg md:text-xl text-slate-300 leading-relaxed space-y-6">
               <p>
@@ -324,7 +254,7 @@ export default function BlogPost() {
 
             {/* Inline Image 1 (Responsive Web Design) */}
             <div className="my-8 rounded-2xl overflow-hidden border border-white/10 bg-slate-900">
-              <img 
+              <img loading="lazy" decoding="async" width={1200} height={675}
                 src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=1200&auto=format&fit=crop&q=80" 
                 alt="تصميم مواقع إلكترونية متجاوبة للشركات على مختلف الشاشات" 
                 className="w-full h-auto object-cover max-h-[450px]"
@@ -417,8 +347,8 @@ export default function BlogPost() {
 
             {/* Inline Image 2 (UX vs UI Illustration) */}
             <div className="my-8 rounded-2xl overflow-hidden border border-white/10 bg-slate-900">
-              <img 
-                src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1200&auto=format&fit=crop&q=80" 
+              <img loading="lazy" decoding="async" width={1200} height={675}
+                src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=1200&auto=format&fit=crop&q=80" 
                 alt="الفرق بين تصميم تجربة المستخدم UX وواجهة المستخدم UI للمواقع" 
                 className="w-full h-auto object-cover max-h-[450px]"
               />
@@ -478,7 +408,7 @@ export default function BlogPost() {
 
             {/* Inline Image 3 (Team collaboration) */}
             <div className="my-8 rounded-2xl overflow-hidden border border-white/10 bg-slate-900">
-              <img 
+              <img loading="lazy" decoding="async" width={1200} height={675}
                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=80" 
                 alt="فريق أفضل شركة تصميم مواقع أثناء برمجة وتطوير موقع إلكتروني" 
                 className="w-full h-auto object-cover max-h-[450px]"
@@ -595,6 +525,12 @@ export default function BlogPost() {
               </div>
             </section>
 
+            </>) : (
+              <section className="prose prose-invert prose-lg max-w-none prose-headings:font-black prose-a:text-blue-400">
+                <ReactMarkdown>{post.content}</ReactMarkdown>
+              </section>
+            )}
+
             {/* Section 7: FAQ Accordion */}
             <section id="faq" className="space-y-6 pt-6">
               <div className="flex items-center gap-3">
@@ -647,13 +583,13 @@ export default function BlogPost() {
 
                 <div className="flex flex-wrap gap-4">
                   <Link 
-                    to="/contact" 
+                    to={lp("/contact")} 
                     className="bg-white text-slate-950 hover:bg-slate-100 font-bold px-8 py-3.5 rounded-full text-base transition-all transform hover:scale-105 shadow-lg"
                   >
                     اطلب عرض سعر مجاني
                   </Link>
                   <Link 
-                    to="/portfolio" 
+                    to={lp("/portfolio")} 
                     className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-8 py-3.5 rounded-full text-base transition-all flex items-center gap-2"
                   >
                     شاهد سابقة أعمالنا <ArrowLeft className="w-4 h-4" />
@@ -666,15 +602,15 @@ export default function BlogPost() {
             <div className="pt-8 border-t border-white/10">
               <h4 className="text-lg font-bold text-white mb-4">خدمات ذات صلة قد تهمك:</h4>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <Link to="/services/web-design" className="p-4 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500 transition-all flex items-center justify-between text-sm font-bold text-slate-200 hover:text-blue-400">
+                <Link to={lp("/services/web-design")} className="p-4 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500 transition-all flex items-center justify-between text-sm font-bold text-slate-200 hover:text-blue-400">
                   <span>خدمات تصميم وتطوير المواقع</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
-                <Link to="/services/seo-optimization" className="p-4 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500 transition-all flex items-center justify-between text-sm font-bold text-slate-200 hover:text-blue-400">
+                <Link to={lp("/services/seo-optimization")} className="p-4 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500 transition-all flex items-center justify-between text-sm font-bold text-slate-200 hover:text-blue-400">
                   <span>خدمات تحسين محركات البحث SEO</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
-                <Link to="/services/digital-marketing" className="p-4 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500 transition-all flex items-center justify-between text-sm font-bold text-slate-200 hover:text-blue-400">
+                <Link to={lp("/services/digital-marketing")} className="p-4 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500 transition-all flex items-center justify-between text-sm font-bold text-slate-200 hover:text-blue-400">
                   <span>التسويق الرقمي وإدارة الحملات</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>

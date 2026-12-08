@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MessageCircle, Send, CheckCircle2, Mail, Sparkles, Clock, ShieldCheck, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../lib/LanguageContext.tsx';
+import { getConfig } from '../lib/siteConfig.ts';
+import { track } from '../lib/analytics.ts';
 
 interface WhatsAppContactFormProps {
   className?: string;
@@ -52,20 +54,18 @@ const BUDGET_OPTIONS = {
   ]
 };
 
-const WHATSAPP_PHONE = '201117087647';
 const CONTACT_EMAIL = 'info@webwork-eg.com';
 
 export default function WhatsAppContactForm({ className = '', defaultService }: WhatsAppContactFormProps) {
   const { language, dir } = useLanguage();
   const isAr = language === 'ar';
 
+  const WHATSAPP_PHONE = getConfig().whatsappNumber;
+  // Short form: only the required fields (name, phone, service).
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    email: '',
     service: defaultService || (isAr ? SERVICES_OPTIONS.ar[0] : SERVICES_OPTIONS.en[0]),
-    budget: isAr ? BUDGET_OPTIONS.ar[0] : BUDGET_OPTIONS.en[0],
-    message: ''
   });
 
   const [submitted, setSubmitted] = useState(false);
@@ -73,7 +73,6 @@ export default function WhatsAppContactForm({ className = '', defaultService }: 
   const [error, setError] = useState('');
 
   const services = isAr ? SERVICES_OPTIONS.ar : SERVICES_OPTIONS.en;
-  const budgets = isAr ? BUDGET_OPTIONS.ar : BUDGET_OPTIONS.en;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -95,12 +94,7 @@ export default function WhatsAppContactForm({ className = '', defaultService }: 
       '━━━━━━━━━━━━━━━━━━━━',
       `${isAr ? '👤 *الاسم:*' : '👤 *Name:*'} ${formData.name.trim()}`,
       `${isAr ? '📱 *الهاتف / الواتساب:*' : '📱 *Phone:*'} ${formData.phone.trim()}`,
-      formData.email.trim() ? `${isAr ? '✉️ *البريد:*' : '✉️ *Email:*'} ${formData.email.trim()}` : null,
       `${isAr ? '💼 *الخدمة المطلوبة:*' : '💼 *Service:*'} ${formData.service}`,
-      formData.budget ? `${isAr ? '💰 *الميزانية المقترحة:*' : '💰 *Budget:*'} ${formData.budget}` : null,
-      formData.message.trim() 
-        ? `${isAr ? '📝 *تفاصيل المشروع:*' : '📝 *Project Details:*'}\n${formData.message.trim()}` 
-        : (isAr ? '📝 *ملاحظة:* أرغب في الاستفسار والبدء بمشروعي معكم.' : '📝 *Note:* I want to discuss and start my project with you.'),
       '━━━━━━━━━━━━━━━━━━━━',
       isAr ? '🌐 تم الإرسال من موقع webwork-eg.com' : '🌐 Sent from webwork-eg.com'
     ].filter(Boolean);
@@ -109,6 +103,7 @@ export default function WhatsAppContactForm({ className = '', defaultService }: 
     const targetUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(fullMessage)}`;
     setWhatsappUrl(targetUrl);
     setSubmitted(true);
+    track('form_submit', { service: formData.service });
 
     // Save lead to database in background
     try {
@@ -118,11 +113,7 @@ export default function WhatsAppContactForm({ className = '', defaultService }: 
         body: JSON.stringify({
           name: formData.name.trim(),
           phone: formData.phone.trim(),
-          email: formData.email.trim() || 'client@whatsapp.direct',
           service: formData.service,
-          budget: formData.budget,
-          message: formData.message.trim() || 'Direct WhatsApp Inquiry',
-          company: ''
         })
       }).catch(err => console.warn('Background lead capture error:', err));
     } catch {
@@ -255,21 +246,6 @@ export default function WhatsAppContactForm({ className = '', defaultService }: 
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Email */}
-                <div>
-                  <label className="block text-sm font-semibold text-slate-300 mb-2">
-                    {isAr ? 'البريد الإلكتروني (اختياري)' : 'Email Address (Optional)'}
-                  </label>
-                  <input
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="name@company.com"
-                    className="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all text-base"
-                    dir="ltr"
-                  />
-                </div>
-
                 {/* Service */}
                 <div>
                   <label className="block text-sm font-semibold text-slate-300 mb-2">
@@ -287,47 +263,6 @@ export default function WhatsAppContactForm({ className = '', defaultService }: 
                     ))}
                   </select>
                 </div>
-              </div>
-
-              {/* Budget Selector */}
-              <div>
-                <label className="block text-sm font-semibold text-slate-300 mb-2">
-                  {isAr ? 'الميزانية التقريبية للمشروع' : 'Estimated Project Budget'}
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                  {budgets.map((b, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setFormData({ ...formData, budget: b })}
-                      className={`px-3 py-2.5 rounded-xl text-xs md:text-sm font-semibold border transition-all text-center ${
-                        formData.budget === b
-                          ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
-                          : 'bg-slate-950/60 border-white/10 text-slate-400 hover:border-white/20'
-                      }`}
-                    >
-                      {b}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Message */}
-              <div>
-                <label className="block text-sm font-semibold text-slate-300 mb-2">
-                  {isAr ? 'تفاصيل المشروع أو الفكرة' : 'Project Details or Idea'}
-                </label>
-                <textarea
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder={
-                    isAr 
-                      ? 'اشرح لنا بإيجاز فكرة موقعك أو أهداف حملتك التسويقية...' 
-                      : 'Tell us briefly about your goals, features needed, or timeline...'
-                  }
-                  className="w-full bg-slate-950/80 border border-white/10 rounded-xl p-4 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all text-base resize-none"
-                />
               </div>
 
               {/* Submit CTA */}

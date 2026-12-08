@@ -1,0 +1,299 @@
+// Merges the static content shipped in src/data with what editors change in the CMS.
+// Used by both server rendering (pages, head tags, sitemap, llms.txt) and the browser.
+import { servicesData } from '../data/servicesData.ts';
+import { ServiceDetail, ServiceFAQ } from '../data/types.ts';
+import { portfolioData } from '../data/portfolio.ts';
+import { blogPosts, BlogPostItem } from '../data/blogData.ts';
+import type { SiteData, PortfolioRow, PostRow } from './siteData.tsx';
+
+// ---------- text helpers ----------
+export function plainText(md: string = ''): string {
+  return md
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[#>*_`~|-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function truncate(text: string = '', max = 155): string {
+  const t = plainText(text);
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,.،:;-]+$/, '') + '…';
+}
+
+export const nonEmpty = (v?: string | null) => (v && v.trim() ? v.trim() : '');
+
+export function slugify(s: string) {
+  return s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-');
+}
+
+// ---------- services ----------
+export interface ServiceOverride {
+  metaTitleEn?: string; metaTitleAr?: string;
+  metaDescriptionEn?: string; metaDescriptionAr?: string;
+  h1En?: string; h1Ar?: string;
+  /** 40–60 words: what it is, who it is for, how much, how long */
+  answerEn?: string; answerAr?: string;
+  /** e.g. "Starts from EGP ___" / "يبدأ من ___ جنيه" */
+  priceEn?: string; priceAr?: string;
+  deliveryEn?: string; deliveryAr?: string;
+  /** portfolio slugs, up to 3 */
+  relatedPortfolio?: string[];
+  /** when non-empty, replaces the built-in FAQ list */
+  faqs?: ServiceFAQ[];
+  whatsappEn?: string; whatsappAr?: string;
+  imageAltEn?: string; imageAltAr?: string;
+  /** Arabic landing pages only: optional English counterpart path for hreflang, e.g. /services/web-design */
+  enAlternate?: string;
+}
+
+export interface ServiceView extends Omit<ServiceDetail, 'h1En' | 'h1Ar'>, Omit<ServiceOverride, 'faqs'> {
+  h1En: string; h1Ar: string;
+  kind: 'service' | 'landing';
+  updatedAt?: string | null;
+}
+
+const DEFAULT_WHATSAPP: Record<string, { en: string; ar: string }> = {
+  'web-design': { en: 'Hello, I would like a quote for a website design', ar: 'مرحبًا، عايز عرض سعر لتصميم موقع إلكتروني' },
+  'seo-optimization': { en: 'Hello, I would like a quote for SEO services', ar: 'مرحبًا، عايز عرض سعر لخدمات السيو' },
+  'digital-marketing': { en: 'Hello, I would like a quote for digital marketing', ar: 'مرحبًا، عايز عرض سعر للتسويق الرقمي' },
+  'media-buying': { en: 'Hello, I would like a quote for Facebook & Google ads management', ar: 'مرحبًا، عايز عرض سعر لإدارة إعلانات فيسبوك وجوجل' },
+  'mobile-apps': { en: 'Hello, I would like a quote for a mobile app', ar: 'مرحبًا، عايز عرض سعر لتصميم تطبيق موبايل' },
+  'branding': { en: 'Hello, I would like a quote for a brand identity', ar: 'مرحبًا، عايز عرض سعر لتصميم هوية بصرية' },
+};
+
+/** Default related portfolio items per service (editable in the CMS). */
+const DEFAULT_RELATED: Record<string, string[]> = {
+  'web-design': ['folkoro', 'catchy-adv', 'saudisoft-localization'],
+  'seo-optimization': ['egyptian-spanish', 'hp-clinics', 'softprimes'],
+  'digital-marketing': ['saraya-marketing', 'catchy-adv', 'power-ride-sports'],
+  'media-buying': ['saraya-marketing', 'catchy-adv', 'power-ride-sports'],
+  'mobile-apps': ['qapool', 'softprimes', 'nexara'],
+  'branding': ['catchy-adv', 'cepurity', 'folkoro'],
+  'e-commerce': ['clh-egypt', 'safa-lighting', 'jolie-gold'],
+};
+
+function overrideFor(data: SiteData, slug: string): { o: ServiceOverride; updatedAt?: string | null } {
+  const row = data.services.find(s => s.slug === slug);
+  return { o: (row?.data as ServiceOverride) || {}, updatedAt: row?.updatedAt };
+}
+
+function mergeService(base: ServiceDetail, kind: ServiceView['kind'], o: ServiceOverride, updatedAt?: string | null): ServiceView {
+  const wa = DEFAULT_WHATSAPP[base.slug];
+  return {
+    ...base,
+    kind,
+    ...Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v !== null && v !== undefined)),
+    faqs: o.faqs && o.faqs.filter(f => f.qEn || f.qAr).length ? o.faqs.filter(f => f.qEn || f.qAr) : base.faqs,
+    relatedPortfolio: o.relatedPortfolio?.filter(Boolean).length ? o.relatedPortfolio.filter(Boolean) : DEFAULT_RELATED[base.slug] || [],
+    whatsappEn: nonEmpty(o.whatsappEn) || wa?.en || `Hello, I would like a quote for ${base.titleEn}`,
+    whatsappAr: nonEmpty(o.whatsappAr) || wa?.ar || `مرحبًا، عايز عرض سعر لخدمة ${base.titleAr}`,
+    updatedAt,
+  } as ServiceView;
+}
+
+export function getServices(data: SiteData): ServiceView[] {
+  return Object.values(servicesData).map(base => {
+    const { o, updatedAt } = overrideFor(data, base.slug);
+    return mergeService(base, 'service', o, updatedAt);
+  });
+}
+
+export function getService(data: SiteData, slug: string): ServiceView | null {
+  const base = servicesData[slug];
+  if (!base) return null;
+  const { o, updatedAt } = overrideFor(data, slug);
+  return mergeService(base, 'service', o, updatedAt);
+}
+
+// ---------- Arabic landing pages (/ar/<arabic-slug>) ----------
+export interface LandingDef {
+  slug: string; // decoded Arabic slug
+  titleAr: string;
+  whatsappAr: string;
+  relatedKey: string;
+}
+
+export const AR_LANDINGS: LandingDef[] = [
+  { slug: 'تصميم-مواقع-القاهرة', titleAr: 'تصميم مواقع في القاهرة', whatsappAr: 'مرحبًا، عايز عرض سعر لتصميم موقع إلكتروني', relatedKey: 'web-design' },
+  { slug: 'تصميم-متجر-الكتروني', titleAr: 'تصميم متجر إلكتروني', whatsappAr: 'مرحبًا، عايز عرض سعر لتصميم متجر إلكتروني', relatedKey: 'e-commerce' },
+  { slug: 'خدمات-سيو', titleAr: 'خدمات سيو', whatsappAr: 'مرحبًا، عايز عرض سعر لخدمات السيو', relatedKey: 'seo-optimization' },
+  { slug: 'ادارة-اعلانات-فيسبوك-جوجل', titleAr: 'إدارة إعلانات فيسبوك وجوجل', whatsappAr: 'مرحبًا، عايز عرض سعر لإدارة إعلانات فيسبوك وجوجل', relatedKey: 'media-buying' },
+  { slug: 'تصميم-تطبيقات', titleAr: 'تصميم تطبيقات الموبايل', whatsappAr: 'مرحبًا، عايز عرض سعر لتصميم تطبيق موبايل', relatedKey: 'mobile-apps' },
+  { slug: 'تصميم-هوية-بصرية', titleAr: 'تصميم هوية بصرية', whatsappAr: 'مرحبًا، عايز عرض سعر لتصميم هوية بصرية', relatedKey: 'branding' },
+];
+
+export function getLanding(data: SiteData, slug: string): ServiceView | null {
+  const def = AR_LANDINGS.find(l => l.slug === slug);
+  if (!def) return null;
+  const { o, updatedAt } = overrideFor(data, def.slug);
+  // Empty placeholder page: copy is written in the CMS.
+  const base: ServiceDetail = {
+    slug: def.slug,
+    titleEn: def.titleAr, titleAr: def.titleAr,
+    descEn: '', descAr: '',
+    h1En: def.titleAr, h1Ar: def.titleAr,
+    introEn: [], introAr: [],
+    features: [], process: [],
+    benefitsEn: [], benefitsAr: [],
+    whyUsEn: [], whyUsAr: [],
+    faqs: [],
+    img: '',
+  };
+  const view = mergeService(base, 'landing', o, updatedAt);
+  if (!o.relatedPortfolio?.length) view.relatedPortfolio = DEFAULT_RELATED[def.relatedKey] || [];
+  if (!nonEmpty(o.whatsappAr)) view.whatsappAr = def.whatsappAr;
+  return view;
+}
+
+/** A landing page is indexable only once its copy has been written in the CMS. */
+export const landingHasContent = (s: ServiceView) => !!nonEmpty(s.answerAr);
+
+export const landingPath = (slug: string) => `/ar/${slug}`;
+
+// ---------- portfolio ----------
+export interface PortfolioView {
+  slug: string;
+  name: string;
+  cat: string;
+  url: string;
+  img: string;
+  altEn: string;
+  altAr: string;
+  descriptionEn: string;
+  descriptionAr: string;
+  metaTitleEn?: string | null;
+  metaTitleAr?: string | null;
+  metaDescriptionEn?: string | null;
+  metaDescriptionAr?: string | null;
+  updatedAt?: string | null;
+}
+
+const host = (u?: string | null) => (u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '').toLowerCase();
+const isPlaceholderImage = (img?: string | null) => !img || img.includes('images.unsplash.com');
+
+function portfolioView(base: { slug: string; name: string; cat: string; url: string; img: string }, d?: PortfolioRow): PortfolioView {
+  const name = d?.title || base.name;
+  return {
+    slug: base.slug,
+    name,
+    cat: d?.category || base.cat,
+    url: d?.websiteUrl || base.url,
+    img: d && !isPlaceholderImage(d.image) ? d.image! : base.img,
+    altEn: nonEmpty(d?.imageAltEn) || `${name} website homepage designed by Webwork`,
+    altAr: nonEmpty(d?.imageAltAr) || `الصفحة الرئيسية لموقع ${name} من تصميم ويب وورك`,
+    descriptionEn: nonEmpty(d?.descriptionEn) || nonEmpty(d?.content),
+    descriptionAr: nonEmpty(d?.descriptionAr),
+    metaTitleEn: d?.metaTitleEn, metaTitleAr: d?.metaTitleAr,
+    metaDescriptionEn: d?.metaDescriptionEn, metaDescriptionAr: d?.metaDescriptionAr,
+    updatedAt: d?.updatedAt || d?.createdAt || null,
+  };
+}
+
+export function getPortfolio(data: SiteData): PortfolioView[] {
+  const published = data.portfolio.filter(p => (p.status || 'published') === 'published');
+  const byHost = new Map(published.map(p => [host(p.websiteUrl), p] as const));
+  const bySlug = new Map(published.map(p => [p.slug, p] as const));
+  const used = new Set<PortfolioRow>();
+  const merged = portfolioData.map(s => {
+    const d = bySlug.get(s.slug) || byHost.get(host(s.url));
+    if (d) used.add(d);
+    return portfolioView(s, d);
+  });
+  // Items that exist only in the CMS are shown first.
+  const dbOnly = published
+    .filter(p => !used.has(p))
+    .map(p => portfolioView({ slug: p.slug || slugify(p.title), name: p.title, cat: p.category || '', url: p.websiteUrl || '', img: p.image || '' }, p));
+  return [...dbOnly, ...merged];
+}
+
+export function getPortfolioItem(data: SiteData, slug: string) {
+  return getPortfolio(data).find(p => p.slug === slug) || null;
+}
+
+// ---------- blog ----------
+export interface PostView extends BlogPostItem {
+  lang: 'ar' | 'en';
+  publishedIso: string;
+  modifiedIso: string;
+  coverAlt: string;
+  metaTitle?: string;
+  metaDescription?: string;
+}
+
+const AR_MONTHS: Record<string, number> = {
+  'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ابريل': 4, 'مايو': 5, 'يونيو': 6,
+  'يوليو': 7, 'أغسطس': 8, 'اغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'اكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12,
+};
+
+export function toIsoDate(v?: string | null): string {
+  if (!v) return '';
+  const m = v.match(/(\d{1,2})\s+(\S+)\s+(\d{4})/);
+  if (m && AR_MONTHS[m[2]]) return `${m[3]}-${String(AR_MONTHS[m[2]]).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  const d = new Date(v);
+  return isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
+}
+
+function formatArDate(iso: string) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  const name = Object.keys(AR_MONTHS).find(k => AR_MONTHS[k] === d.getUTCMonth() + 1 && !k.startsWith('ا'));
+  return `${d.getUTCDate()} ${name} ${d.getUTCFullYear()}`;
+}
+
+function dbPostView(p: PostRow): PostView {
+  const iso = toIsoDate(p.publishedAt || p.createdAt);
+  const lang = p.language === 'en' ? 'en' : 'ar';
+  const content = p.content || '';
+  const words = plainText(content).split(' ').length;
+  return {
+    id: `db-${p.id}`,
+    slug: p.slug,
+    title: p.title,
+    h1: p.title,
+    excerpt: p.excerpt || truncate(content, 200),
+    content,
+    category: { ar: p.category || 'مقالات', en: p.category || 'Articles' },
+    author: { name: lang === 'ar' ? 'فريق ويب وورك' : 'Webwork Team', role: '', avatar: '' },
+    publishedAt: lang === 'ar' ? formatArDate(iso) : iso,
+    readTime: lang === 'ar' ? `${Math.max(1, Math.round(words / 200))} دقائق قراءة` : `${Math.max(1, Math.round(words / 200))} min read`,
+    coverImage: p.coverImage || '',
+    coverAlt: p.coverAlt || p.title,
+    focusKeyword: '',
+    secondaryKeywords: [],
+    longTailKeywords: [],
+    seoTitle: p.metaTitle || p.seoTitle || '',
+    seoDescription: p.metaDescription || p.seoDescription || '',
+    canonicalUrl: '',
+    faqs: [],
+    images: [],
+    lang,
+    publishedIso: iso,
+    modifiedIso: toIsoDate(p.updatedAt) || iso,
+  };
+}
+
+export function getPosts(data: SiteData): PostView[] {
+  const fromDb = data.posts.filter(p => p.status === 'published').map(dbPostView);
+  const dbSlugs = new Set(fromDb.map(p => p.slug));
+  const fromStatic: PostView[] = blogPosts
+    .filter(p => !dbSlugs.has(p.slug))
+    .map(p => {
+      const iso = toIsoDate(p.publishedAt);
+      return { ...p, lang: 'ar', publishedIso: iso, modifiedIso: iso, coverAlt: p.h1 };
+    });
+  return [...fromDb, ...fromStatic];
+}
+
+export function getPost(data: SiteData, slug: string) {
+  return getPosts(data).find(p => p.slug === slug) || null;
+}
+
+// ---------- CMS pages (home, services, portfolio, blog, contact) ----------
+export function getCmsPage(data: SiteData, slug: string) {
+  return data.pages.find(p => p.slug === slug && (p.status || 'published') === 'published') || null;
+}
