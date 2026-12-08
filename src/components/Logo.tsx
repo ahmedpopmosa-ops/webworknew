@@ -1,11 +1,11 @@
 export default function Logo({ className = "w-32 h-auto" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 450 130" className={className} xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 450 130" className={className} xmlns="http://www.w3.org/2000/svg" direction="ltr" style={{ direction: "ltr" }}>
       <defs>
         <style>
           {`
             .logo-text-blue {
-              fill: #0c0887;
+              fill: #ffffff;
               font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
               font-weight: 800;
               font-size: 90px;

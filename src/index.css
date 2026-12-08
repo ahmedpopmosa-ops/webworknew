@@ -1,2 +1,15 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+/* Arabic pages use Baloo Bhaijaan 2 (Google Fonts, loaded in index.html). English pages keep the default font.
+   Overriding --font-sans also covers elements that use Tailwind's font-sans class. */
+html[lang="ar"] {
+  --font-sans: "Baloo Bhaijaan 2", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
+}
+html[lang="ar"] input,
+html[lang="ar"] textarea,
+html[lang="ar"] select,
+html[lang="ar"] button {
+  font-family: inherit;
+}

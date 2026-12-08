@@ -142,7 +142,7 @@ const translations = {
     'footer.contact': 'تواصل معنا',
     'footer.socials': 'التواصل الاجتماعي',
     'footer.cairo': 'القاهرة، مصر',
-    'footer.rights': '© 2024 وكالة وييب وورك الرقمية.',
+    'footer.rights': '© 2024 وكالة ويب وورك الرقمية.',
     'footer.built': 'صُمم وطُور بشغف.',
     'about.1': 'نحن ويب وورك.',
     'about.2': 'شريكك في',
