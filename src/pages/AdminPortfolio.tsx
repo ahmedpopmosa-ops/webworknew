@@ -94,7 +94,15 @@ export default function AdminPortfolio() {
           category: currentItem.category, 
           websiteUrl: currentItem.websiteUrl, 
           image: currentItem.image, 
-          status: currentItem.status 
+          status: currentItem.status,
+          imageAltEn: currentItem.imageAltEn || null,
+          imageAltAr: currentItem.imageAltAr || null,
+          descriptionEn: currentItem.descriptionEn || null,
+          descriptionAr: currentItem.descriptionAr || null,
+          metaTitleEn: currentItem.metaTitleEn || null,
+          metaTitleAr: currentItem.metaTitleAr || null,
+          metaDescriptionEn: currentItem.metaDescriptionEn || null,
+          metaDescriptionAr: currentItem.metaDescriptionAr || null,
         })
       });
       
@@ -414,6 +422,90 @@ export default function AdminPortfolio() {
                     dir="ltr"
                     placeholder="https://images.unsplash.com/..."
                   />
+                </div>
+
+                {/* SEO: alt text (media) + per-language meta for the project page */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">نص بديل للصورة (EN alt)</label>
+                  <input type="text"
+                    value={currentItem.imageAltEn || ''}
+                    onChange={(e) => setCurrentItem({ ...currentItem, imageAltEn: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                    dir="ltr"
+                    placeholder="e.g. Homepage of the CLH Egypt online store"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">نص بديل للصورة (AR alt)</label>
+                  <input type="text"
+                    value={currentItem.imageAltAr || ''}
+                    onChange={(e) => setCurrentItem({ ...currentItem, imageAltAr: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                    dir="rtl"
+                    placeholder="مثال: الصفحة الرئيسية لمتجر CLH Egypt"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">وصف المشروع (EN)</label>
+                  <textarea rows={3}
+                    value={currentItem.descriptionEn || ''}
+                    onChange={(e) => setCurrentItem({ ...currentItem, descriptionEn: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                    dir="ltr"
+                    placeholder="What was built, for whom, results (no invented numbers)"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">وصف المشروع (AR)</label>
+                  <textarea rows={3}
+                    value={currentItem.descriptionAr || ''}
+                    onChange={(e) => setCurrentItem({ ...currentItem, descriptionAr: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                    dir="rtl"
+                    placeholder="ماذا نفذنا ولمن"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Meta title (EN)</label>
+                  <input type="text"
+                    value={currentItem.metaTitleEn || ''}
+                    onChange={(e) => setCurrentItem({ ...currentItem, metaTitleEn: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                    dir="ltr"
+                    placeholder="Auto: <Name> Website Design | Webwork"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Meta title (AR)</label>
+                  <input type="text"
+                    value={currentItem.metaTitleAr || ''}
+                    onChange={(e) => setCurrentItem({ ...currentItem, metaTitleAr: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                    dir="rtl"
+                    placeholder="تلقائي: تصميم موقع <الاسم> | ويب وورك"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Meta description (EN)</label>
+                  <input type="text"
+                    value={currentItem.metaDescriptionEn || ''}
+                    onChange={(e) => setCurrentItem({ ...currentItem, metaDescriptionEn: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                    dir="ltr"
+                    placeholder="Auto: first 155 characters of the description"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Meta description (AR)</label>
+                  <input type="text"
+                    value={currentItem.metaDescriptionAr || ''}
+                    onChange={(e) => setCurrentItem({ ...currentItem, metaDescriptionAr: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                    dir="rtl"
+                    placeholder="تلقائي: أول 155 حرفًا من الوصف"
+                  />
+                </div>
                 </div>
 
                 {currentItem.image && (

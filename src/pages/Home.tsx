@@ -1,13 +1,21 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import DynamicPageRenderer from '../components/DynamicPageRenderer.tsx';
 import WhatsAppContactForm from '../components/WhatsAppContactForm.tsx';
 import { RowData } from '../lib/builder-types.ts';
 
-const RevealText = ({ text, className = "" }: { text: string, className?: string }) => {
+const RevealText = ({ text, className = "", animate = true }: { text: string, className?: string, animate?: boolean }) => {
   const words = text.split(" ");
+  // Above-the-fold text is rendered visible immediately (fast LCP); below the fold it animates in.
+  if (!animate) {
+    return (
+      <span className={`overflow-hidden flex flex-wrap ${className}`} dir="ltr">
+        {words.map((word, i) => <span key={i} className="mr-[1.5vw] inline-block">{word}</span>)}
+      </span>
+    );
+  }
   return (
     <div className={`overflow-hidden flex flex-wrap ${className}`} dir="ltr">
       {words.map((word, i) => (
@@ -26,11 +34,15 @@ const RevealText = ({ text, className = "" }: { text: string, className?: string
   );
 };
 
-import { portfolioData } from '../data/portfolio.ts';
 import { useLanguage } from '../lib/LanguageContext.tsx';
+import { useSiteData } from '../lib/siteData.tsx';
+import { getCmsPage, getPortfolio, nonEmpty } from '../lib/content.ts';
+import { HOME_H1 } from '../lib/seo.ts';
 
 
-const LegacyHome = ({ t, dir }: { t: any, dir: any }) => {
+const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
+  const { lp, language } = useLanguage();
+  const data = useSiteData();
   const containerRef = useRef(null);
   const horizontalScrollRef = useRef(null);
 
@@ -52,18 +64,18 @@ const LegacyHome = ({ t, dir }: { t: any, dir: any }) => {
   const services = [
     { slug: 'web-design', title: t('services.1.title'), desc: t('services.1.desc'), num: '01', img: 'https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=800&auto=format&fit=crop' },
     { slug: 'digital-marketing', title: t('services.2.title'), desc: t('services.2.desc'), num: '02', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop' },
-    { slug: 'seo-optimization', title: t('services.3.title'), desc: t('services.3.desc'), num: '03', img: 'https://images.unsplash.com/photo-1572177191856-3cbde618072f?q=80&w=800&auto=format&fit=crop' },
+    { slug: 'seo-optimization', title: t('services.3.title'), desc: t('services.3.desc'), num: '03', img: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=800&auto=format&fit=crop' },
     { slug: 'mobile-apps', title: t('services.4.title'), desc: t('services.4.desc'), num: '04', img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800&auto=format&fit=crop' },
-    { slug: 'branding', title: t('services.5.title'), desc: t('services.5.desc'), num: '05', img: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=800&auto=format&fit=crop' },
+    { slug: 'branding', title: t('services.5.title'), desc: t('services.5.desc'), num: '05', img: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=800&auto=format&fit=crop' },
     { slug: 'motion-graphic', title: t('services.6.title'), desc: t('services.6.desc'), num: '06', img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop' },
     { slug: 'marketing-strategy', title: t('services.7.title'), desc: t('services.7.desc'), num: '07', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop' },
     { slug: 'content-creation', title: t('services.8.title'), desc: t('services.8.desc'), num: '08', img: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?q=80&w=800&auto=format&fit=crop' },
-    { slug: 'media-buying', title: t('services.9.title'), desc: t('services.9.desc'), num: '09', img: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=800&auto=format&fit=crop' },
+    { slug: 'media-buying', title: t('services.9.title'), desc: t('services.9.desc'), num: '09', img: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?q=80&w=800&auto=format&fit=crop' },
     { slug: 'email-marketing', title: t('services.10.title'), desc: t('services.10.desc'), num: '10', img: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop' },
     { slug: '360-vr', title: t('services.11.title'), desc: t('services.11.desc'), num: '11', img: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?q=80&w=800&auto=format&fit=crop' },
   ];
 
-  const portfolio = portfolioData.slice(0, 10);
+  const portfolio = getPortfolio(data).slice(0, 10);
 
   return (
     <div className="flex flex-col min-h-screen font-sans bg-slate-950 text-white" ref={containerRef}>
@@ -87,20 +99,20 @@ const LegacyHome = ({ t, dir }: { t: any, dir: any }) => {
             <span className="text-xs font-bold tracking-widest uppercase text-blue-200">{t('hero.badge')}</span>
           </div>
           
-          <h1 className="text-[12vw] md:text-[9vw] font-black tracking-tighter leading-[0.85] uppercase mb-8 mix-blend-difference" dir={dir}>
-            <RevealText text={t('hero.title.build')} />
-            <RevealText text={t('hero.title.digital')} className="text-blue-500 justify-center" />
-            <RevealText text={t('hero.title.experiences')} />
+          <h1 className="text-sm md:text-lg font-bold tracking-widest uppercase text-blue-200 mb-6 max-w-3xl" dir={dir}>
+            {h1}
           </h1>
+
+          {/* Slogan: visual subtitle only (not a heading) */}
+          <div className="text-[12vw] md:text-[9vw] font-black tracking-tighter leading-[0.85] uppercase mb-8 mix-blend-difference" dir={dir}>
+            <RevealText animate={false} text={t('hero.title.build')} />
+            <RevealText animate={false} text={t('hero.title.digital')} className="text-blue-500 justify-center" />
+            <RevealText animate={false} text={t('hero.title.experiences')} />
+          </div>
           
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 1 }}
-            className="text-lg md:text-2xl text-slate-400 max-w-2xl font-medium leading-relaxed"
-          >
+          <p className="text-lg md:text-2xl text-slate-400 max-w-2xl font-medium leading-relaxed">
             {t('hero.desc')}
-          </motion.p>
+          </p>
 
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -108,10 +120,10 @@ const LegacyHome = ({ t, dir }: { t: any, dir: any }) => {
             transition={{ delay: 1.2, duration: 1 }}
             className="mt-12 flex flex-wrap gap-4 justify-center"
           >
-            <Link to="/contact" className="bg-blue-600 text-white px-8 py-4 rounded-full text-sm font-bold shadow-lg hover:bg-blue-700 transition w-fit flex items-center justify-center gap-2 magnetic">
+            <Link to={lp('/contact')} className="bg-blue-600 text-white px-8 py-4 rounded-full text-sm font-bold shadow-lg hover:bg-blue-700 transition w-fit flex items-center justify-center gap-2 magnetic">
               {t('hero.cta.start')}
             </Link>
-            <Link to="/portfolio" className="bg-white/5 text-white border border-white/10 backdrop-blur-md px-8 py-4 rounded-full text-sm font-bold hover:bg-white/10 transition w-fit flex items-center justify-center magnetic">
+            <Link to={lp('/portfolio')} className="bg-white/5 text-white border border-white/10 backdrop-blur-md px-8 py-4 rounded-full text-sm font-bold hover:bg-white/10 transition w-fit flex items-center justify-center magnetic">
               {t('hero.cta.portfolio')}
             </Link>
           </motion.div>
@@ -199,7 +211,7 @@ const LegacyHome = ({ t, dir }: { t: any, dir: any }) => {
 
                     {/* Mobile Image (Hidden on Desktop) */}
                     <div className="md:hidden mt-8 w-full rounded-2xl overflow-hidden aspect-[4/3] relative">
-                      <img src={s.img} alt={s.title} className="w-full h-full object-cover" />
+                      <img src={s.img} alt={s.title} width={800} height={600} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-slate-950/20" />
                     </div>
                   </div>
@@ -222,6 +234,10 @@ const LegacyHome = ({ t, dir }: { t: any, dir: any }) => {
                   <img
                     src={s.img}
                     alt={s.title}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
                     className={`w-full h-full object-cover transition-transform duration-[2000ms] ease-out ${
                       activeService === i ? 'scale-100' : 'scale-110'
                     }`}
@@ -272,28 +288,29 @@ const LegacyHome = ({ t, dir }: { t: any, dir: any }) => {
               <ArrowLeft className="w-5 h-5 rotate-180" />
             </button>
 
-            <Link to="/portfolio" className="hidden md:flex items-center gap-2 text-xl font-bold hover:text-blue-500 transition-colors magnetic ml-2" dir={dir}>
+            <Link to={lp('/portfolio')} className="hidden md:flex items-center gap-2 text-xl font-bold hover:text-blue-500 transition-colors magnetic ml-2" dir={dir}>
               {dir === 'rtl' ? <>{t('portfolio.viewAll')} <ArrowLeft className="w-6 h-6" /></> : <>{t('portfolio.viewAll')} <ArrowUpRight className="w-6 h-6" /></>}
             </Link>
           </div>
 
           <motion.div style={{ x }} className="flex gap-12 px-6 md:px-12 pt-32 w-max">
             {portfolio.map((p, i) => (
-              <a 
-                key={i}
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link 
+                key={p.slug}
+                to={lp(`/portfolio/${p.slug}`)}
                 className="group relative w-[85vw] md:w-[60vw] h-[50vh] md:h-[65vh] shrink-0 block cursor-pointer"
-                data-cursor-text="VISIT"
+                data-cursor-text="VIEW"
               >
                 <div className="w-full h-full bg-slate-900 rounded-3xl overflow-hidden relative mb-8 border border-white/5 shadow-2xl">
                   <motion.img 
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     src={p.img} 
-                    alt={`Screenshot of ${p.name} website`}
+                    alt={language === 'ar' ? p.altAr : p.altEn}
+                    width={1440}
+                    height={900}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
@@ -308,7 +325,7 @@ const LegacyHome = ({ t, dir }: { t: any, dir: any }) => {
                     </div>
                   </div>
                 </div>
-              </a>
+              </Link>
             ))}
           </motion.div>
         </div>
@@ -344,37 +361,32 @@ const LegacyHome = ({ t, dir }: { t: any, dir: any }) => {
 }
 
 
+function parseBlocks(raw: any): RowData[] {
+  try {
+    const blocks = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    return Array.isArray(blocks) && blocks.length > 0 && blocks[0].columns ? blocks : [];
+  } catch {
+    return [];
+  }
+}
+
 export default function Home() {
-  const { t, dir } = useLanguage();
-  const [pageBlocks, setPageBlocks] = useState<RowData[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch('/api/pages')
-      .then(res => res.json())
-      .then(pages => {
-        const homePage = pages.find((p: any) => (p.slug === 'home' || p.slug === '') && p.status === 'published');
-        if (homePage && homePage.blocks) {
-          const parsedBlocks = typeof homePage.blocks === 'string' ? JSON.parse(homePage.blocks) : homePage.blocks;
-          if (Array.isArray(parsedBlocks) && parsedBlocks.length > 0 && parsedBlocks[0].columns) {
-            setPageBlocks(parsedBlocks);
-          }
-        }
-      })
-      .catch(err => console.error("Error fetching homepage blocks:", err))
-      .finally(() => setLoading(false));
-  }, []);
-
-  if (loading) return <div className="min-h-screen bg-slate-950"></div>;
+  const { t, dir, language } = useLanguage();
+  const data = useSiteData();
+  // Home content comes from the CMS "home" page (server-rendered, no client fetch).
+  const homePage = getCmsPage(data, 'home');
+  const pageBlocks = parseBlocks(homePage?.blocks);
+  // H1 is editable in the CMS (page "home": H1 EN / H1 AR).
+  const h1 = nonEmpty(language === 'ar' ? homePage?.h1Ar : homePage?.h1En) || HOME_H1[language];
 
   if (pageBlocks.length > 0) {
     return (
       <div className="flex flex-col min-h-screen font-sans" dir={dir}>
-        <DynamicPageRenderer blocks={pageBlocks} />
+        <DynamicPageRenderer blocks={pageBlocks} h1={h1} />
         <WhatsAppContactForm />
       </div>
     );
   }
 
-  return <LegacyHome t={t} dir={dir} />;
+  return <LegacyHome t={t} dir={dir} h1={h1} />;
 }

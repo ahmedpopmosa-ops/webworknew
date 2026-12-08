@@ -60,8 +60,89 @@ export default function SEOPanel({ seoData, setSeoData }: SEOPanelProps) {
       </div>
 
       <div className="space-y-4">
+        {/* Per-language meta + H1, rendered server-side. Empty = automatic fallback. */}
+        <div className="p-4 rounded-xl bg-blue-50 border border-blue-100 space-y-4">
+          <div className="text-sm font-black text-slate-800">Meta & H1 (EN / AR)</div>
         <div>
-          <label className="block text-sm font-bold text-slate-700 mb-2">SEO Title</label>
+          <label className="block text-sm font-bold text-slate-700 mb-2">Meta title (EN)</label>
+          <input
+            type="text"
+            name="metaTitleEn"
+            value={seoData.metaTitleEn || ''}
+            onChange={handleChange}
+            placeholder="Page title | Webwork"
+            dir="ltr"
+            className="w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+          <div className="text-xs text-slate-400 mt-1 text-right">{(seoData.metaTitleEn || '').length}/60</div>
+        </div>
+        <div>
+          <label className="block text-sm font-bold text-slate-700 mb-2">Meta title (AR)</label>
+          <input
+            type="text"
+            name="metaTitleAr"
+            value={seoData.metaTitleAr || ''}
+            onChange={handleChange}
+            placeholder="عنوان الصفحة | ويب وورك"
+            dir="rtl"
+            className="w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+          <div className="text-xs text-slate-400 mt-1 text-right">{(seoData.metaTitleAr || '').length}/60</div>
+        </div>
+        <div>
+          <label className="block text-sm font-bold text-slate-700 mb-2">Meta description (EN)</label>
+          <textarea
+            name="metaDescriptionEn"
+            value={seoData.metaDescriptionEn || ''}
+            onChange={handleChange}
+            placeholder="First 155 characters of the content"
+            dir="ltr"
+            className="w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none min-h-[80px]"
+          />
+          <div className="text-xs text-slate-400 mt-1 text-right">{(seoData.metaDescriptionEn || '').length}/155</div>
+        </div>
+        <div>
+          <label className="block text-sm font-bold text-slate-700 mb-2">Meta description (AR)</label>
+          <textarea
+            name="metaDescriptionAr"
+            value={seoData.metaDescriptionAr || ''}
+            onChange={handleChange}
+            placeholder="أول 155 حرفًا من المحتوى"
+            dir="rtl"
+            className="w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none min-h-[80px]"
+          />
+          <div className="text-xs text-slate-400 mt-1 text-right">{(seoData.metaDescriptionAr || '').length}/155</div>
+        </div>
+        <div>
+          <label className="block text-sm font-bold text-slate-700 mb-2">H1 (EN)</label>
+          <input
+            type="text"
+            name="h1En"
+            value={seoData.h1En || ''}
+            onChange={handleChange}
+            placeholder="e.g. Web Design, SEO & Digital Marketing Agency in Cairo"
+            dir="ltr"
+            className="w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+          <div className="text-xs text-slate-400 mt-1 text-right">{(seoData.h1En || '').length}/80</div>
+        </div>
+        <div>
+          <label className="block text-sm font-bold text-slate-700 mb-2">H1 (AR)</label>
+          <input
+            type="text"
+            name="h1Ar"
+            value={seoData.h1Ar || ''}
+            onChange={handleChange}
+            placeholder="مثال: شركة تصميم مواقع وتسويق رقمي في القاهرة"
+            dir="rtl"
+            className="w-full px-4 py-2 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+          <div className="text-xs text-slate-400 mt-1 text-right">{(seoData.h1Ar || '').length}/80</div>
+        </div>
+        </div>
+
+        <div>
+          <label className="block text-sm font-bold text-slate-700 mb-2">SEO Title (legacy)</label>
           <input
             type="text"
             name="seoTitle"

@@ -4,28 +4,35 @@
  */
 
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './lib/AuthContext.tsx';
 import { LanguageProvider } from './lib/LanguageContext.tsx';
+import { SiteDataProvider, SiteData } from './lib/siteData.tsx';
 import MainLayout from './components/MainLayout.tsx';
-import AdminLayout from './components/AdminLayout.tsx';
 
-// Lazy loading pages for code splitting
-const Home = lazy(() => import('./pages/Home.tsx'));
+// Public pages are imported eagerly so they can be rendered on the server
+// and hydrated without a loading state.
+import Home from './pages/Home.tsx';
+import Portfolio from './pages/Portfolio.tsx';
+import PortfolioItem from './pages/PortfolioItem.tsx';
+import Services from './pages/Services.tsx';
+import ServiceDetails from './pages/ServiceDetails.tsx';
+import LandingPage from './pages/LandingPage.tsx';
+import Blog from './pages/Blog.tsx';
+import BlogPost from './pages/BlogPost.tsx';
+import Contact from './pages/Contact.tsx';
+import NotFound from './pages/NotFound.tsx';
+
+// Admin is client-only and code-split.
+const AdminLayout = lazy(() => import('./components/AdminLayout.tsx'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard.tsx'));
 const AdminPages = lazy(() => import('./pages/AdminPages.tsx'));
 const AdminPageBuilder = lazy(() => import('./pages/AdminPageBuilder.tsx'));
 const AdminSettings = lazy(() => import('./pages/AdminSettings.tsx'));
 const AdminLogin = lazy(() => import('./pages/AdminLogin.tsx'));
 const AdminPortfolio = lazy(() => import('./pages/AdminPortfolio.tsx'));
+const AdminServices = lazy(() => import('./pages/AdminServices.tsx'));
 const AIArticleGenerator = lazy(() => import('./pages/AIArticleGenerator.tsx'));
-const Portfolio = lazy(() => import('./pages/Portfolio.tsx'));
-const Services = lazy(() => import('./pages/Services.tsx'));
-const ServiceDetails = lazy(() => import('./pages/ServiceDetails.tsx'));
-const Blog = lazy(() => import('./pages/Blog.tsx'));
-const BlogPost = lazy(() => import('./pages/BlogPost.tsx'));
-const Contact = lazy(() => import('./pages/Contact.tsx'));
-const NotFound = lazy(() => import('./pages/NotFound.tsx'));
 
 const LoadingFallback = () => (
   <div className="min-h-screen bg-slate-950 flex items-center justify-center">
@@ -33,17 +40,19 @@ const LoadingFallback = () => (
   </div>
 );
 
-export default function App() {
+/** Must be rendered inside a router (BrowserRouter in the browser, StaticRouter on the server). */
+export default function App({ data }: { data: SiteData }) {
   return (
-    <LanguageProvider>
-      <AuthProvider>
-        <BrowserRouter>
+    <SiteDataProvider data={data}>
+      <LanguageProvider>
+        <AuthProvider>
           <Suspense fallback={<LoadingFallback />}>
             <Routes>
               <Route element={<MainLayout />}>
                 {/* English Routes */}
                 <Route path="/" element={<Home />} />
                 <Route path="/portfolio" element={<Portfolio />} />
+                <Route path="/portfolio/:slug" element={<PortfolioItem />} />
                 <Route path="/services" element={<Services />} />
                 <Route path="/services/:id" element={<ServiceDetails />} />
                 <Route path="/blog" element={<Blog />} />
@@ -53,11 +62,14 @@ export default function App() {
                 {/* Arabic Routes */}
                 <Route path="/ar" element={<Home />} />
                 <Route path="/ar/portfolio" element={<Portfolio />} />
+                <Route path="/ar/portfolio/:slug" element={<PortfolioItem />} />
                 <Route path="/ar/services" element={<Services />} />
                 <Route path="/ar/services/:id" element={<ServiceDetails />} />
                 <Route path="/ar/blog" element={<Blog />} />
                 <Route path="/ar/blog/:slug" element={<BlogPost />} />
                 <Route path="/ar/contact" element={<Contact />} />
+                {/* Arabic landing pages, e.g. /ar/تصميم-مواقع-القاهرة (unknown slugs render the 404 page) */}
+                <Route path="/ar/:landing" element={<LandingPage />} />
 
                 {/* 404 Route */}
                 <Route path="*" element={<NotFound />} />
@@ -71,12 +83,13 @@ export default function App() {
                 <Route path="pages/:id/edit" element={<AdminPageBuilder />} />
                 <Route path="settings" element={<AdminSettings />} />
                 <Route path="portfolio" element={<AdminPortfolio />} />
+                <Route path="services" element={<AdminServices />} />
                 <Route path="ai-writer" element={<AIArticleGenerator />} />
               </Route>
             </Routes>
           </Suspense>
-        </BrowserRouter>
-      </AuthProvider>
-    </LanguageProvider>
+        </AuthProvider>
+      </LanguageProvider>
+    </SiteDataProvider>
   );
 }

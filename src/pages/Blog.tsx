@@ -5,7 +5,8 @@ import {
   Calendar, Clock, ArrowRight, ArrowLeft, ArrowUpRight, 
   Search, Sparkles, BookOpen, Tag 
 } from 'lucide-react';
-import { blogPosts, BlogPostItem } from '../data/blogData.ts';
+import { useSiteData } from '../lib/siteData.tsx';
+import { getPosts } from '../lib/content.ts';
 import { useLanguage } from '../lib/LanguageContext.tsx';
 
 export default function Blog() {
@@ -14,6 +15,7 @@ export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const isAr = language === 'ar';
+  const blogPosts = getPosts(useSiteData());
 
   const categories = [
     { id: 'all', nameAr: 'جميع المقالات', nameEn: 'All Articles' },
@@ -89,12 +91,12 @@ export default function Blog() {
             className="mb-16"
           >
             <Link 
-              to={isAr ? `/ar/blog/${featuredPost.slug}` : `/blog/${featuredPost.slug}`}
+              to={featuredPost.lang === "ar" ? `/ar/blog/${featuredPost.slug}` : `/blog/${featuredPost.slug}`}
               className="group block relative rounded-3xl overflow-hidden bg-slate-900/80 border border-white/10 hover:border-blue-500/50 transition-all duration-500 shadow-2xl"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                 <div className="lg:col-span-7 relative h-72 lg:h-[480px] overflow-hidden">
-                  <img 
+                  <img loading="lazy" decoding="async" width={800} height={500}
                     src={featuredPost.coverImage} 
                     alt={featuredPost.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
@@ -126,7 +128,7 @@ export default function Blog() {
 
                   <div className="pt-6 border-t border-white/10 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <img 
+                      <img loading="lazy" decoding="async" width={40} height={40}
                         src={featuredPost.author.avatar} 
                         alt={featuredPost.author.name} 
                         className="w-10 h-10 rounded-full object-cover border border-white/20"
@@ -190,11 +192,11 @@ export default function Blog() {
               transition={{ delay: 0.1 * idx }}
             >
               <Link 
-                to={isAr ? `/ar/blog/${post.slug}` : `/blog/${post.slug}`}
+                to={post.lang === "ar" ? `/ar/blog/${post.slug}` : `/blog/${post.slug}`}
                 className="group flex flex-col h-full rounded-3xl overflow-hidden bg-slate-900/60 border border-white/10 hover:border-blue-500/50 hover:bg-slate-900 transition-all duration-300 shadow-xl"
               >
                 <div className="relative h-56 overflow-hidden bg-slate-800">
-                  <img 
+                  <img loading="lazy" decoding="async" width={800} height={500}
                     src={post.coverImage} 
                     alt={post.title} 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

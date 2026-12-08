@@ -1,6 +1,6 @@
 import { Outlet, Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext.tsx';
-import { LayoutDashboard, FileText, Settings, LogOut, PenTool, Image, Users, MessageSquare } from 'lucide-react';
+import { LayoutDashboard, FileText, Settings, LogOut, PenTool, Image, Users, MessageSquare, Briefcase } from 'lucide-react';
 
 export default function AdminLayout() {
   const { user, loading, logout } = useAuth();
@@ -27,6 +27,9 @@ export default function AdminLayout() {
           </Link>
           <Link to="/admin/portfolio" className="flex items-center gap-3 px-3 py-2 text-slate-700 rounded-lg hover:bg-slate-50 hover:text-blue-600 font-bold text-sm transition-colors">
             <Image className="w-5 h-5" /> سابقة الأعمال
+          </Link>
+          <Link to="/admin/services" className="flex items-center gap-3 px-3 py-2 text-slate-700 rounded-lg hover:bg-slate-50 hover:text-blue-600 font-bold text-sm transition-colors">
+            <Briefcase className="w-5 h-5" /> صفحات الخدمات
           </Link>
           <Link to="/admin/leads" className="flex items-center gap-3 px-3 py-2 text-slate-700 rounded-lg hover:bg-slate-50 hover:text-blue-600 font-bold text-sm transition-colors">
             <MessageSquare className="w-5 h-5" /> الرسائل

@@ -55,7 +55,7 @@ export const blogPosts: BlogPostItem[] = [
     author: {
       name: 'فريق خبراء ويب وورك',
       role: 'استشاريو تصميم وتطوير الويب والسيو',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'
+      avatar: '/logo.png'
     },
     publishedAt: '22 أغسطس 2026',
     readTime: '8 دقائق قراءة',
@@ -112,7 +112,7 @@ export const blogPosts: BlogPostItem[] = [
         prompt: 'Clean vector flat-design illustration comparing UX wireframe sketch layout on one side and a fully polished UI colorful modern website interface on the other side. Minimalist technology studio aesthetics, blue, white, and soft gray palette.',
         alt: 'الفرق بين تصميم تجربة المستخدم UX وواجهة المستخدم UI للمواقع',
         filename: 'difference-between-ui-ux-design.webp',
-        url: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=1200&auto=format&fit=crop&q=80'
+        url: 'https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=1200&auto=format&fit=crop&q=80'
       },
       {
         position: 'قبل عنوان (خطوات تصميم موقع ناجح)',
@@ -238,7 +238,7 @@ export const blogPosts: BlogPostItem[] = [
     },
     publishedAt: '18 أغسطس 2026',
     readTime: '6 دقائق قراءة',
-    coverImage: 'https://images.unsplash.com/photo-1571721795195-a2ca2d3370a9?w=1200&auto=format&fit=crop&q=80',
+    coverImage: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=1200&auto=format&fit=crop&q=80',
     focusKeyword: 'خدمات سيو في مصر',
     secondaryKeywords: ['تحسين محركات البحث', 'سيو المواقع', 'شركة سيو', 'تصدر نتائج جوجل'],
     longTailKeywords: ['أفضل شركة سيو في مصر', 'طريقة تصدر نتائج البحث'],

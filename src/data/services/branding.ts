@@ -120,5 +120,5 @@ export const branding: ServiceDetail = {
       aAr: 'نعم، بكل تأكيد. عند الموافقة النهائية والدفع، نقدم جميع الملفات المصدرية الأصلية (AI, EPS, SVG) بالإضافة إلى الصيغ القياسية (PNG, JPG) لاستخدامات الطباعة والويب.'
     }
   ],
-  img: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=1200&auto=format&fit=crop'
+  img: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=1200&auto=format&fit=crop'
 };

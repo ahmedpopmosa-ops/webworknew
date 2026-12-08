@@ -1,7 +1,10 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext.tsx';
-import { Menu, X, MessageCircle } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { Menu, X, MessageCircle, Phone, Globe } from 'lucide-react';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { useSiteData } from '../lib/siteData.tsx';
+import { getConfig, whatsappLink, telLink } from '../lib/siteConfig.ts';
+import { resolveRoute, switchLanguagePath, safeDecode } from '../lib/seo.ts';
 import { motion, AnimatePresence } from 'framer-motion';
 import CustomCursor from './CustomCursor.tsx';
 import Lenis from 'lenis';
@@ -10,57 +13,34 @@ import { cn } from '../lib/utils.ts';
 import { useLanguage } from '../lib/LanguageContext.tsx';
 import Logo from './Logo.tsx';
 
-function Preloader({ onComplete }: { onComplete: () => void }) {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setProgress(p => {
-        if (p >= 100) {
-          clearInterval(timer);
-          setTimeout(onComplete, 500);
-          return 100;
-        }
-        return p + Math.floor(Math.random() * 15) + 5;
-      });
-    }, 150);
-    return () => clearInterval(timer);
-  }, [onComplete]);
-
-  return (
-    <motion.div 
-      className="fixed inset-0 z-[200] bg-slate-950 flex flex-col items-center justify-center text-white"
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 0, y: "-100%" }}
-      transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-    >
-      <div className="flex flex-col items-center">
-        <div className="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center mb-8 overflow-hidden relative">
-          <motion.div 
-            className="absolute bottom-0 left-0 right-0 bg-white/20" 
-            initial={{ height: "0%" }}
-            animate={{ height: `${progress}%` }}
-            transition={{ duration: 0.2 }}
-          />
-          <span className="font-bold text-3xl relative z-10">W</span>
-        </div>
-        <div className="text-4xl font-black tracking-tighter mb-4">WEBWORK</div>
-        <div className="text-blue-500 font-mono text-xl">{Math.min(progress, 100)}%</div>
-      </div>
-    </motion.div>
-  );
-}
-
 export default function MainLayout() {
   const { user, logout } = useAuth();
-  const { t, language, setLanguage, dir } = useLanguage();
+  const { t, language, dir, lp } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [loading, setLoading] = useState(true);
   const location = useLocation();
+  const data = useSiteData();
+  const path = safeDecode(location.pathname);
+  const routeMeta = useMemo(() => resolveRoute(path, data, getConfig()), [path, data]);
+  const otherLangPath = useMemo(() => switchLanguagePath(path, data, getConfig()), [path, data]);
+  const waHref = whatsappLink(routeMeta.whatsappMessage);
+  const firstRender = useRef(true);
+
+  // Keep <head> in sync on client-side navigation (the first page load is server-rendered).
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    document.title = routeMeta.title;
+    const setMeta = (sel: string, attr: string, value: string | null) => {
+      const el = document.head.querySelector(sel);
+      if (el && value) el.setAttribute(attr, value);
+    };
+    setMeta('meta[name="description"]', 'content', routeMeta.description);
+    setMeta('meta[name="robots"]', 'content', routeMeta.robots);
+    setMeta('link[rel="canonical"]', 'href', routeMeta.canonical);
+    window.scrollTo(0, 0);
+  }, [routeMeta]);
 
   useEffect(() => {
-    if (loading) return;
     
     const lenis = new Lenis({
       duration: 1.2,
@@ -86,7 +66,7 @@ export default function MainLayout() {
       lenis.destroy();
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [loading]);
+  }, []);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -95,10 +75,6 @@ export default function MainLayout() {
 
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col font-sans selection:bg-blue-600 selection:text-white" dir={dir}>
-      <AnimatePresence mode="wait">
-        {loading && <Preloader onComplete={() => setLoading(false)} />}
-      </AnimatePresence>
-
       <CustomCursor />
       <header className={cn(
         "fixed top-0 w-full z-50 transition-all duration-500 border-b",
@@ -106,51 +82,78 @@ export default function MainLayout() {
       )}>
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-full flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Link to="/" className="flex items-center gap-3 group magnetic transition-colors bg-white px-3 py-1 rounded-lg">
+            <Link to={lp('/')} aria-label={language === 'ar' ? 'ويب وورك - الرئيسية' : 'Webwork - Home'} className="flex items-center gap-3 group magnetic transition-colors bg-white px-3 py-1 rounded-lg">
               <Logo className="h-8 w-auto" />
             </Link>
           </div>
           
           <nav className="hidden md:flex items-center gap-8 text-sm font-bold text-slate-300">
-            <Link to="/" className="hover:text-white transition-colors relative group magnetic">
+            <Link to={lp('/')} className="hover:text-white transition-colors relative group magnetic">
               {t('nav.home')}
               <span className="absolute -bottom-1 right-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
             </Link>
-            <Link to="/services" className="hover:text-white transition-colors relative group magnetic">
+            <Link to={lp('/services')} className="hover:text-white transition-colors relative group magnetic">
               {t('nav.services')}
               <span className="absolute -bottom-1 right-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
             </Link>
-            <Link to="/portfolio" className="hover:text-white transition-colors relative group magnetic">
+            <Link to={lp('/portfolio')} className="hover:text-white transition-colors relative group magnetic">
               {t('nav.portfolio')}
               <span className="absolute -bottom-1 right-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
             </Link>
-            <Link to="/blog" className="hover:text-white transition-colors relative group magnetic">
+            <Link to={lp('/blog')} className="hover:text-white transition-colors relative group magnetic">
               {t('nav.blog')}
               <span className="absolute -bottom-1 right-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
             </Link>
           </nav>
 
           <div className="hidden md:flex items-center gap-6">
-            <button 
-              onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}
-              className="text-sm font-bold text-slate-400 hover:text-white transition-colors flex items-center gap-1"
+            <Link
+              to={otherLangPath}
+              hrefLang={language === 'en' ? 'ar' : 'en'}
+              lang={language === 'en' ? 'ar' : 'en'}
+              className="text-sm font-bold text-white border border-white/25 hover:border-white hover:bg-white/10 rounded-full px-4 py-2 transition-colors flex items-center gap-2"
             >
-              {language === 'en' ? 'عربي' : 'EN'}
-            </button>
+              <Globe className="w-4 h-4" aria-hidden="true" />
+              {language === 'en' ? 'العربية' : 'English'}
+            </Link>
             {user && (
               <>
                 <Link to="/admin" className="text-sm font-bold text-slate-300 hover:text-white magnetic">{t('nav.dashboard')}</Link>
                 <button onClick={logout} className="text-sm font-bold text-red-400 hover:text-red-300 magnetic">{t('nav.logout')}</button>
               </>
             )}
-            <Link to="/contact" className="bg-white text-slate-950 px-6 py-3 rounded-full text-sm font-bold hover:bg-blue-600 hover:text-white transition-all transform hover:scale-105 active:scale-95 magnetic">
+            <Link to={lp('/contact')} className="bg-white text-slate-950 px-6 py-3 rounded-full text-sm font-bold hover:bg-blue-600 hover:text-white transition-all transform hover:scale-105 active:scale-95 magnetic">
               {t('nav.startProject')}
             </Link>
           </div>
 
-          <button className="md:hidden p-2 text-white magnetic relative z-[60]" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-            {mobileMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
-          </button>
+          {/* Mobile: click-to-call + language + menu */}
+          <div className="md:hidden flex items-center gap-2 relative z-[60]">
+            <a
+              href={telLink()}
+              className="flex items-center gap-1.5 bg-emerald-600 text-white rounded-full px-3 py-2 text-xs font-bold"
+              aria-label={language === 'ar' ? 'اتصل بنا الآن' : 'Call us now'}
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              <span>{language === 'ar' ? 'اتصل' : 'Call'}</span>
+            </a>
+            <Link
+              to={otherLangPath}
+              hrefLang={language === 'en' ? 'ar' : 'en'}
+              lang={language === 'en' ? 'ar' : 'en'}
+              className="text-xs font-bold text-white border border-white/30 rounded-full px-3 py-2"
+            >
+              {language === 'en' ? 'العربية' : 'EN'}
+            </Link>
+            <button
+              className="p-2 text-white magnetic"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? (language === 'ar' ? 'إغلاق القائمة' : 'Close menu') : (language === 'ar' ? 'فتح القائمة' : 'Open menu')}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -165,11 +168,11 @@ export default function MainLayout() {
           >
             <nav className="flex flex-col items-center gap-8 text-4xl font-black">
               {[
-                { name: t('nav.home'), path: '/' },
-                { name: t('nav.services'), path: '/services' },
-                { name: t('nav.portfolio'), path: '/portfolio' },
-                { name: t('nav.blog'), path: '/blog' },
-                { name: t('nav.contact'), path: '/contact' }
+                { name: t('nav.home'), path: lp('/') },
+                { name: t('nav.services'), path: lp('/services') },
+                { name: t('nav.portfolio'), path: lp('/portfolio') },
+                { name: t('nav.blog'), path: lp('/blog') },
+                { name: t('nav.contact'), path: lp('/contact') }
               ].map((item, i) => (
                 <motion.div
                   key={item.name}
@@ -182,18 +185,22 @@ export default function MainLayout() {
                   </Link>
                 </motion.div>
               ))}
-              <motion.button
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 + 5 * 0.1 }}
-                onClick={() => {
-                  setLanguage(language === 'en' ? 'ar' : 'en');
-                  setMobileMenuOpen(false);
-                }}
-                className="mt-8 text-2xl text-blue-200"
+                className="mt-8"
               >
-                {language === 'en' ? 'عربي' : 'English'}
-              </motion.button>
+                <Link
+                  to={otherLangPath}
+                  hrefLang={language === 'en' ? 'ar' : 'en'}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-2xl text-blue-200 border border-blue-200/40 rounded-full px-6 py-2 inline-flex items-center gap-2"
+                >
+                  <Globe className="w-5 h-5" aria-hidden="true" />
+                  {language === 'en' ? 'العربية' : 'English'}
+                </Link>
+              </motion.div>
             </nav>
           </motion.div>
         )}
@@ -214,7 +221,7 @@ export default function MainLayout() {
                 <><span className="text-blue-500">{t('footer.talk')}</span></>
               )}
             </h2>
-            <Link to="/contact" className="group flex items-center justify-center w-40 h-40 bg-blue-600 rounded-full text-white font-bold hover:scale-110 transition-transform duration-500 magnetic">
+            <Link to={lp('/contact')} className="group flex items-center justify-center w-40 h-40 bg-blue-600 rounded-full text-white font-bold hover:scale-110 transition-transform duration-500 magnetic">
               <span className="group-hover:hidden text-lg text-center leading-tight px-4">{t('nav.startProject')}</span>
               <span className="hidden group-hover:block text-2xl">{dir === 'rtl' ? '←' : '→'}</span>
             </Link>
@@ -222,7 +229,7 @@ export default function MainLayout() {
           
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 border-t border-white/10 pt-12">
             <div className="col-span-1 md:col-span-2">
-              <Link to="/" className="inline-flex items-center gap-3 mb-6 transition-colors bg-white px-3 py-1.5 rounded-lg w-fit">
+              <Link to={lp('/')} aria-label={language === 'ar' ? 'ويب وورك - الرئيسية' : 'Webwork - Home'} className="inline-flex items-center gap-3 mb-6 transition-colors bg-white px-3 py-1.5 rounded-lg w-fit">
                 <Logo className="h-10 w-auto" />
               </Link>
               <p className="text-slate-400 max-w-sm text-lg leading-relaxed">
@@ -231,12 +238,13 @@ export default function MainLayout() {
             </div>
             
             <div>
-              <h4 className="text-xs uppercase tracking-widest text-slate-500 mb-6 font-bold">{t('footer.contact')}</h4>
+              <h3 className="text-xs uppercase tracking-widest text-slate-500 mb-6 font-bold">{t('footer.contact')}</h3>
               <ul className="space-y-4 text-slate-300">
                 <li><a href="mailto:info@webwork-eg.com" className="hover:text-blue-400 transition-colors" dir="ltr">info@webwork-eg.com</a></li>
+                <li><a href={telLink()} className="hover:text-blue-400 transition-colors" dir="ltr">+{getConfig().phoneNumber}</a></li>
                 <li>
                   <a 
-                    href="https://wa.me/201117087647" 
+                    href={waHref} 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className="hover:text-emerald-400 text-emerald-400/90 transition-colors flex items-center gap-2 font-medium"
@@ -250,7 +258,7 @@ export default function MainLayout() {
             </div>
 
             <div>
-              <h4 className="text-xs uppercase tracking-widest text-slate-500 mb-6 font-bold">{t('footer.socials')}</h4>
+              <h3 className="text-xs uppercase tracking-widest text-slate-500 mb-6 font-bold">{t('footer.socials')}</h3>
               <div className="flex gap-4 flex-wrap">
                 {['TW', 'IN', 'FB', 'IG'].map((social) => (
                   <a key={social} href="#" className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-sm font-bold hover:bg-white hover:text-slate-950 transition-all magnetic">
@@ -270,10 +278,10 @@ export default function MainLayout() {
 
       {/* Floating WhatsApp Quick Action Button */}
       <a
-        href="https://wa.me/201117087647"
+        href={waHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
+        aria-label={language === 'ar' ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}
         className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3.5 rounded-full shadow-2xl shadow-emerald-950/80 transition-all transform hover:scale-105 active:scale-95 group border border-emerald-400/30"
       >
         <MessageCircle className="w-6 h-6 fill-white text-emerald-600" />

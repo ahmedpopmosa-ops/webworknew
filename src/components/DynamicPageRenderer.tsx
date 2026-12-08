@@ -1,18 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { RowData, ColumnData, ElementData } from '../lib/builder-types.ts';
 import { ELEMENT_REGISTRY } from './admin/page-builder/ElementRegistry.ts';
-import { portfolioData } from '../data/portfolio.ts';
 import { LegacyAnimatedHero, LegacyAboutStats, LegacyInteractiveServices, LegacyHorizontalPortfolio, LegacyProcess } from './legacy/LegacyBlocks.tsx';
 
-function renderElement(el: ElementData) {
-  if (el.type === 'legacy_hero') return <LegacyAnimatedHero content={el.content} settings={el.settings} />;
+function renderElement(el: ElementData, h1?: string) {
+  if (el.type === 'legacy_hero') return <LegacyAnimatedHero content={el.content} settings={el.settings} h1={h1} />;
   if (el.type === 'legacy_about') return <LegacyAboutStats content={el.content} settings={el.settings} />;
   if (el.type === 'legacy_services') return <LegacyInteractiveServices content={el.content} settings={el.settings} />;
   if (el.type === 'legacy_portfolio') return <LegacyHorizontalPortfolio content={el.content} settings={el.settings} />;
   if (el.type === 'legacy_process') return <LegacyProcess content={el.content} settings={el.settings} />;
 
   if (el.type === 'heading') {
-    const Tag = (el.content?.level || 'h2') as any;
+    // The page H1 comes from the hero; any extra "h1" heading block is rendered as h2 so the page keeps one H1.
+    const level = el.content?.level || 'h2';
+    const Tag = (h1 && level === 'h1' ? 'h2' : level) as any;
     return <Tag className={`text-4xl font-bold mb-4 text-${el.content?.alignment || 'left'} ${el.settings?.cssClasses || ''}`} id={el.settings?.elementId}>{el.content?.text}</Tag>;
   }
   
@@ -30,7 +31,7 @@ function renderElement(el: ElementData) {
   }
   
   if (el.type === 'image') {
-    return <img src={el.content?.url} alt={el.content?.alt || ''} className={`w-full rounded-xl ${el.settings?.cssClasses || ''}`} id={el.settings?.elementId} />;
+    return <img src={el.content?.url} alt={el.content?.alt || ''} loading="lazy" decoding="async" className={`w-full rounded-xl ${el.settings?.cssClasses || ''}`} id={el.settings?.elementId} />;
   }
   
   if (el.type === 'html') {
@@ -50,7 +51,7 @@ function renderElement(el: ElementData) {
   return <div>Unknown Element: {el.type}</div>;
 }
 
-function renderColumn(col: ColumnData) {
+function renderColumn(col: ColumnData, h1?: string) {
   const widthClassMap: Record<string, string> = {
     '1/1': 'w-full',
     '1/2': 'w-full md:w-1/2',
@@ -64,7 +65,7 @@ function renderColumn(col: ColumnData) {
     <div key={col.id} className={`${widthClassMap[col.width] || 'w-full'} p-4`}>
       {col.elements.map(el => (
         <React.Fragment key={el.id}>
-          {renderElement(el)}
+          {renderElement(el, h1)}
         </React.Fragment>
       ))}
     </div>
@@ -72,7 +73,7 @@ function renderColumn(col: ColumnData) {
 }
 
 
-export default function DynamicPageRenderer({ blocks }: { blocks: RowData[] }) {
+export default function DynamicPageRenderer({ blocks, h1 }: { blocks: RowData[]; h1?: string }) {
   if (!blocks || blocks.length === 0) return null;
   
   return (
@@ -92,12 +93,12 @@ export default function DynamicPageRenderer({ blocks }: { blocks: RowData[] }) {
         >
           {row.settings?.fullBleed ? (
             <div className="flex flex-wrap w-full">
-              {row.columns.map(col => renderColumn(col))}
+              {row.columns.map(col => renderColumn(col, h1))}
             </div>
           ) : (
             <div className="max-w-7xl mx-auto px-6">
               <div className="flex flex-wrap -mx-4">
-                {row.columns.map(col => renderColumn(col))}
+                {row.columns.map(col => renderColumn(col, h1))}
               </div>
             </div>
           )}
