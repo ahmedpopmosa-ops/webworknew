@@ -8,6 +8,7 @@ import {
   TrendingUp, Award, ExternalLink
 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { useSiteData } from '../lib/siteData.tsx';
 import { getPost } from '../lib/content.ts';
 import { getConfig } from '../lib/siteConfig.ts';
@@ -37,6 +38,8 @@ export default function BlogPost() {
   const shareUrl = `${getConfig().siteUrl}${post.lang === 'ar' ? '/ar' : ''}/blog/${post.slug}`;
   // The long interactive layout below was written for this guide only.
   const isRichGuide = post.slug === 'professional-web-design-services';
+  // Labels follow the article's own language (English articles can be opened from either URL).
+  const en = post.lang === 'en';
 
   return (
     <article className="min-h-screen bg-slate-950 text-slate-100 selection:bg-blue-600 selection:text-white pt-28 md:pt-36 pb-24" dir={dir}>
@@ -59,14 +62,14 @@ export default function BlogPost() {
             {isAr ? "المدونة" : "Blog"}
           </Link>
           <span className="text-slate-600">/</span>
-          <span className="text-slate-300 truncate max-w-[200px] md:max-w-md">{post.category.ar}</span>
+          <span className="text-slate-300 truncate max-w-[200px] md:max-w-md">{en ? post.category.en : post.category.ar}</span>
         </nav>
 
         {/* Header Block */}
         <header className="mb-12">
           <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 text-blue-400 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold uppercase tracking-wider mb-6">
             <Sparkles className="w-4 h-4" />
-            {post.category.ar}
+            {en ? post.category.en : post.category.ar}
           </div>
 
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.2] mb-6">
@@ -105,20 +108,20 @@ export default function BlogPost() {
               <div className="flex items-center gap-2 border-r md:border-r-0 md:border-l border-white/10 pr-4 md:pr-0 md:pl-4">
                 <button 
                   onClick={handleCopyLink}
-                  title="نسخ رابط المقال"
+                  title={en ? 'Copy link' : 'نسخ رابط المقال'}
                   className="p-2 rounded-full bg-white/5 hover:bg-blue-600 hover:text-white transition-all text-slate-300"
                 >
                   <Copy className="w-4 h-4" />
                 </button>
                 {copied && (
-                  <span className="text-xs text-green-400 font-bold animate-fade-in">تم النسخ!</span>
+                  <span className="text-xs text-green-400 font-bold animate-fade-in">{en ? 'Copied!' : 'تم النسخ!'}</span>
                 )}
                 <a 
                   href={`https://wa.me/?text=${encodeURIComponent(post.title + ' ' + shareUrl)}`}
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="p-2 rounded-full bg-white/5 hover:bg-green-600 hover:text-white transition-all text-slate-300"
-                  title="مشاركة عبر واتساب"
+                  title={en ? 'Share on WhatsApp' : 'مشاركة عبر واتساب'}
                 >
                   <MessageSquare className="w-4 h-4" />
                 </a>
@@ -141,7 +144,7 @@ export default function BlogPost() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
           <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-xs text-white/70">
-            <span>الصورة التوضيحية: تصميم مواقع احترافية للشركات والمتاجر</span>
+            <span>{isRichGuide ? 'الصورة التوضيحية: تصميم مواقع احترافية للشركات والمتاجر' : ''}</span>
             <span className="bg-slate-950/80 px-3 py-1 rounded-full backdrop-blur-md border border-white/10">WEBWORK AGENCY</span>
           </div>
         </div>
@@ -527,7 +530,7 @@ export default function BlogPost() {
 
             </>) : (
               <section className="prose prose-invert prose-lg max-w-none prose-headings:font-black prose-a:text-blue-400">
-                <ReactMarkdown>{post.content}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
               </section>
             )}
 
@@ -536,7 +539,7 @@ export default function BlogPost() {
               <div className="flex items-center gap-3">
                 <HelpCircle className="w-8 h-8 text-blue-400" />
                 <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
-                  الأسئلة الشائعة حول تصميم مواقع الشركات
+                  {isRichGuide ? 'الأسئلة الشائعة حول تصميم مواقع الشركات' : en ? 'Frequently asked questions' : 'الأسئلة الشائعة'}
                 </h2>
               </div>
 
@@ -551,7 +554,7 @@ export default function BlogPost() {
                       <button
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : index)}
-                        className="w-full p-5 text-right flex items-center justify-between gap-4 font-bold text-white hover:text-blue-400 transition-colors"
+                        className="w-full p-5 text-start flex items-center justify-between gap-4 font-bold text-white hover:text-blue-400 transition-colors"
                       >
                         <span className="text-base md:text-lg">{faq.question}</span>
                         {isOpen ? <ChevronUp className="w-5 h-5 text-blue-400 shrink-0" /> : <ChevronDown className="w-5 h-5 text-slate-400 shrink-0" />}
@@ -573,12 +576,12 @@ export default function BlogPost() {
               <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none" />
               
               <div className="relative z-10 max-w-2xl">
-                <span className="text-xs font-black uppercase tracking-widest text-blue-200 mb-2 block">ابدأ نجاحك الرقمي اليوم</span>
+                <span className="text-xs font-black uppercase tracking-widest text-blue-200 mb-2 block">{en ? 'Start today' : 'ابدأ نجاحك الرقمي اليوم'}</span>
                 <h3 className="text-3xl md:text-4xl font-black mb-4 leading-tight">
-                  هل أنت مستعد لبناء موقع إلكتروني يعزز مبيعاتك؟
+                  {en ? 'Ready to talk about your project?' : 'هل أنت مستعد لبناء موقع إلكتروني يعزز مبيعاتك؟'}
                 </h3>
                 <p className="text-blue-100 text-base mb-8 leading-relaxed">
-                  تواصل مع خبراء ويب وورك اليوم لمناقشة أهدافك وبناء منصة رقمية حديثة تضعك في صدارة منافسيك.
+                  {en ? 'Tell the Webwork team what you need and we will reply with a clear plan and quote.' : 'تواصل مع خبراء ويب وورك اليوم لمناقشة أهدافك وبناء منصة رقمية حديثة تضعك في صدارة منافسيك.'}
                 </p>
 
                 <div className="flex flex-wrap gap-4">
@@ -586,13 +589,13 @@ export default function BlogPost() {
                     to={lp("/contact")} 
                     className="bg-white text-slate-950 hover:bg-slate-100 font-bold px-8 py-3.5 rounded-full text-base transition-all transform hover:scale-105 shadow-lg"
                   >
-                    اطلب عرض سعر مجاني
+                    {en ? 'Request a free quote' : 'اطلب عرض سعر مجاني'}
                   </Link>
                   <Link 
                     to={lp("/portfolio")} 
                     className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-8 py-3.5 rounded-full text-base transition-all flex items-center gap-2"
                   >
-                    شاهد سابقة أعمالنا <ArrowLeft className="w-4 h-4" />
+                    {en ? 'See our work' : 'شاهد سابقة أعمالنا'} <ArrowLeft className="w-4 h-4 ltr:rotate-180" />
                   </Link>
                 </div>
               </div>
@@ -600,18 +603,18 @@ export default function BlogPost() {
 
             {/* Related Services Links for SEO Internal Linking */}
             <div className="pt-8 border-t border-white/10">
-              <h4 className="text-lg font-bold text-white mb-4">خدمات ذات صلة قد تهمك:</h4>
+              <h4 className="text-lg font-bold text-white mb-4">{en ? 'Related services:' : 'خدمات ذات صلة قد تهمك:'}</h4>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <Link to={lp("/services/web-design")} className="p-4 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500 transition-all flex items-center justify-between text-sm font-bold text-slate-200 hover:text-blue-400">
-                  <span>خدمات تصميم وتطوير المواقع</span>
+                  <span>{en ? 'Web design & development' : 'خدمات تصميم وتطوير المواقع'}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <Link to={lp("/services/seo-optimization")} className="p-4 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500 transition-all flex items-center justify-between text-sm font-bold text-slate-200 hover:text-blue-400">
-                  <span>خدمات تحسين محركات البحث SEO</span>
+                  <span>{en ? 'SEO services' : 'خدمات تحسين محركات البحث SEO'}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <Link to={lp("/services/digital-marketing")} className="p-4 rounded-xl bg-slate-900 border border-white/10 hover:border-blue-500 transition-all flex items-center justify-between text-sm font-bold text-slate-200 hover:text-blue-400">
-                  <span>التسويق الرقمي وإدارة الحملات</span>
+                  <span>{en ? 'Digital marketing & paid ads' : 'التسويق الرقمي وإدارة الحملات'}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>

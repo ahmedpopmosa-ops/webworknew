@@ -13,7 +13,7 @@ search_intent: commercial
 meta_title: "Website Design Cost in Egypt (2027): Full Price Guide"
 meta_description: "What does a website cost in Egypt in 2027? The factors that set the price, template vs custom, and yearly running costs. Get a quote on WhatsApp."
 target_service_page: /services/web-design
-word_count: 1308
+word_count: 1260
 ---
 
 # Website Design Cost in Egypt (2027): What You Will Actually Pay

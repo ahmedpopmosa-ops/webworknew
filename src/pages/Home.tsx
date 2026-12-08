@@ -11,23 +11,23 @@ const RevealText = ({ text, className = "", animate = true }: { text: string, cl
   // Above-the-fold text is rendered visible immediately (fast LCP); below the fold it animates in.
   if (!animate) {
     return (
-      <span className={`overflow-hidden flex flex-wrap ${className}`} dir="ltr">
-        {words.map((word, i) => <span key={i} className="mr-[1.5vw] inline-block">{word}</span>)}
+      <span className={`overflow-hidden flex flex-wrap ${className}`}>
+        {words.map((word, i) => <span key={i} className="me-[1.5vw] inline-block">{word}{" "}</span>)}
       </span>
     );
   }
   return (
-    <div className={`overflow-hidden flex flex-wrap ${className}`} dir="ltr">
+    <div className={`overflow-hidden flex flex-wrap ${className}`}>
       {words.map((word, i) => (
         <motion.span
           key={i}
-          className="mr-[1.5vw] inline-block"
+          className="me-[1.5vw] inline-block"
           initial={{ y: "100%", rotate: 5, opacity: 0 }}
           whileInView={{ y: 0, rotate: 0, opacity: 1 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.8, delay: i * 0.1, ease: [0.33, 1, 0.68, 1] }}
         >
-          {word}
+          {word}{" "}
         </motion.span>
       ))}
     </div>
@@ -104,7 +104,7 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
           </h1>
 
           {/* Slogan: visual subtitle only (not a heading) */}
-          <div className="text-[12vw] md:text-[9vw] font-black tracking-tighter leading-[0.85] uppercase mb-8 mix-blend-difference" dir={dir}>
+          <div className="text-[12vw] md:text-[9vw] font-black tracking-tighter leading-[0.85] rtl:leading-[1.25] uppercase mb-8 mix-blend-difference" dir={dir}>
             <RevealText animate={false} text={t('hero.title.build')} />
             <RevealText animate={false} text={t('hero.title.digital')} className="text-blue-500 justify-center" />
             <RevealText animate={false} text={t('hero.title.experiences')} />
@@ -145,7 +145,7 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
 
       {/* About Storytelling */}
       <section className="py-32 md:py-48 px-6 md:px-12 max-w-[1400px] mx-auto relative z-10 w-full" dir={dir}>
-        <h2 className="text-5xl md:text-[7vw] font-black leading-[0.9] tracking-tighter mb-12">
+        <h2 className="text-5xl md:text-[7vw] font-black leading-[0.9] rtl:leading-[1.25] tracking-tighter mb-12">
           <RevealText text={t('about.1')} />
           <RevealText text={t('about.2')} className="text-slate-500" />
           <RevealText text={t('about.3')} />

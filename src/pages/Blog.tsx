@@ -15,7 +15,9 @@ export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const isAr = language === 'ar';
-  const blogPosts = getPosts(useSiteData());
+  // Each blog only lists posts written in its own language: /blog shows English posts, /ar/blog shows Arabic ones.
+  const blogPosts = getPosts(useSiteData()).filter(p => p.lang === (isAr ? 'ar' : 'en'));
+  const hasPosts = blogPosts.length > 0;
 
   const categories = [
     { id: 'all', nameAr: 'جميع المقالات', nameEn: 'All Articles' },
@@ -149,7 +151,21 @@ export default function Blog() {
           </motion.div>
         )}
 
+        {/* No posts in this language yet */}
+        {!hasPosts && (
+          <div className="text-center py-20 bg-slate-900/40 rounded-3xl border border-white/10">
+            <BookOpen className="w-12 h-12 text-slate-600 mx-auto mb-4" />
+            <h2 className="text-xl font-bold text-white mb-2">{isAr ? "المقالات قادمة قريبًا" : "English articles are coming soon"}</h2>
+            <p className="text-slate-400 text-sm mb-6">{isAr ? "تابعنا قريبًا لقراءة أحدث الأدلة." : "Our guides are currently published in Arabic."}</p>
+            <Link to={isAr ? "/blog" : "/ar/blog"} className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-6 py-3 rounded-full transition-colors">
+              {isAr ? "English articles" : "Read the Arabic articles"}
+              {dir === 'rtl' ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+            </Link>
+          </div>
+        )}
+
         {/* Filter and Search Bar */}
+        {hasPosts && <>
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-12 pb-8 border-b border-white/10">
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
@@ -247,6 +263,7 @@ export default function Blog() {
             <p className="text-slate-400 text-sm">{isAr ? "جرب البحث بكلمات أخرى أو اختر تصنيفاً مختلفاً" : "Try different keywords or clear filters"}</p>
           </div>
         )}
+        </>}
 
       </div>
 

@@ -82,7 +82,7 @@ export default function MainLayout() {
       )}>
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-full flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Link to={lp('/')} aria-label={language === 'ar' ? 'ويب وورك - الرئيسية' : 'Webwork - Home'} className="flex items-center gap-3 group magnetic transition-colors bg-white px-3 py-1 rounded-lg">
+            <Link to={lp('/')} aria-label={language === 'ar' ? 'ويب وورك - الرئيسية' : 'Webwork - Home'} className="flex items-center gap-3 group magnetic transition-colors">
               <Logo className="h-8 w-auto" />
             </Link>
           </div>
@@ -229,7 +229,7 @@ export default function MainLayout() {
           
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 border-t border-white/10 pt-12">
             <div className="col-span-1 md:col-span-2">
-              <Link to={lp('/')} aria-label={language === 'ar' ? 'ويب وورك - الرئيسية' : 'Webwork - Home'} className="inline-flex items-center gap-3 mb-6 transition-colors bg-white px-3 py-1.5 rounded-lg w-fit">
+              <Link to={lp('/')} aria-label={language === 'ar' ? 'ويب وورك - الرئيسية' : 'Webwork - Home'} className="inline-flex items-center gap-3 mb-6 transition-colors w-fit">
                 <Logo className="h-10 w-auto" />
               </Link>
               <p className="text-slate-400 max-w-sm text-lg leading-relaxed">
