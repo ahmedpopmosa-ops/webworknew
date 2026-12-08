@@ -174,6 +174,38 @@ export default function ServiceTemplate({ service }: { service: ServiceView }) {
           )}
         </div>
 
+        {/* Live examples of this service (embedded) */}
+        {service.demos && service.demos.length > 0 && (
+          <section id="live-work" className="mb-16">
+            <h2 className="text-3xl font-bold mb-8 text-blue-400">{isAr ? 'سابقة أعمال: جرّب بنفسك' : 'Our work: try it yourself'}</h2>
+            <div className="space-y-10">
+              {service.demos.map(d => (
+                <div key={d.url}>
+                  <div className="rounded-3xl overflow-hidden border border-slate-800 bg-slate-900 aspect-video">
+                    <iframe
+                      src={d.url}
+                      title={isAr ? d.nameAr : d.nameEn}
+                      loading="lazy"
+                      allow="fullscreen; gyroscope; accelerometer; xr-spatial-tracking"
+                      allowFullScreen
+                      className="w-full h-full border-0"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-4 mt-4">
+                    <h3 className="text-xl font-bold text-slate-100 m-0">{isAr ? d.nameAr : d.nameEn}</h3>
+                    <div className="flex flex-wrap gap-4 text-sm font-bold">
+                      {d.portfolioSlug && <Link to={lp(`/portfolio/${d.portfolioSlug}`)} className="text-blue-400 hover:text-blue-300">{isAr ? 'تفاصيل المشروع' : 'Project details'}</Link>}
+                      <a href={d.url} target="_blank" rel="noopener" className="text-slate-300 hover:text-white inline-flex items-center gap-1">
+                        {isAr ? 'افتح الجولة بملء الشاشة' : 'Open full screen'} <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Related portfolio */}
         {related.length > 0 && (
           <section className="mb-16">

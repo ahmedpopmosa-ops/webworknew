@@ -120,5 +120,8 @@ export const vr360: ServiceDetail = {
       aAr: 'نعم، كجزء من خدماتنا، يمكننا دمج الصور البانورامية عالية الدقة 360 درجة مباشرة في ملفك الشخصي على (Google Business)، مما يعزز بشكل كبير السيو المحلي الخاص بك وظهورك على خرائط جوجل.'
     }
   ],
-  img: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?q=80&w=1200&auto=format&fit=crop'
+  img: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?q=80&w=1200&auto=format&fit=crop',
+  demos: [
+    { nameEn: 'Safa Lighting showroom — 360 virtual tour', nameAr: 'جولة 360 درجة في معرض صفا للإضاءة', url: 'https://safalighting.com/vr360/index.htm', portfolioSlug: 'safa-lighting' },
+  ],
 };

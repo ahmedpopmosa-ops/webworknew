@@ -76,6 +76,7 @@ const DEFAULT_RELATED: Record<string, string[]> = {
   'media-buying': ['saraya-marketing', 'catchy-adv', 'power-ride-sports'],
   'mobile-apps': ['qapool', 'softprimes', 'nexara'],
   'branding': ['catchy-adv', 'cepurity', 'folkoro'],
+  '360-vr': ['safa-lighting'],
   'e-commerce': ['clh-egypt', 'safa-lighting', 'jolie-gold'],
 };
 
