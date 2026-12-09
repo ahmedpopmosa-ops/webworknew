@@ -39,4 +39,13 @@ export interface ServiceDetail {
   whyUsAr: string[];
   faqs: ServiceFAQ[];
   img: string;
+  /** Live examples of this service (e.g. 360 tours) shown embedded on the service page. */
+  demos?: ServiceDemo[];
+}
+
+export interface ServiceDemo {
+  nameEn: string;
+  nameAr: string;
+  url: string;
+  portfolioSlug?: string;
 }
