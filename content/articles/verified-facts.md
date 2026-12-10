@@ -67,4 +67,5 @@ Use only these for figures and quotes. Anything else → [مصدر مطلوب] /
 
 ## Company facts confirmed by the owner
 
-- Webwork has 10 years of experience (confirmed by the owner in chat, 2026-12-10). Write it as "more than 10 years" / «أكثر من 10 سنوات». Founding year and project count are still unconfirmed, so never state them.
+- Webwork has 10 years of experience (confirmed by the owner in chat, 2026-12-10). Write it as "more than 10 years" / «أكثر من 10 سنوات». Founding year is still unconfirmed, so never state it.
+- Webwork has delivered 148 projects (confirmed by the owner in chat, 2026-12-10).
