@@ -121,7 +121,7 @@ Webwork is a Cairo-based digital agency specializing in web design, e-commerce, 
 
 One example of our work is [Seraj Bright](/portfolio/seraj-bright). [REAL CLIENT RESULT]
 
-Webwork was founded in [FOUNDING YEAR] and has delivered more than [NUMBER OF PROJECTS] projects.
+Webwork has been building websites and running digital marketing for more than 10 years.
 
 ## FAQ
 

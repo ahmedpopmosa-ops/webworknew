@@ -64,3 +64,7 @@ Use only these for figures and quotes. Anything else → [مصدر مطلوب] /
 - WordPress updating — https://wordpress.org/documentation/article/updating-wordpress/ ; WCAG — https://www.w3.org/WAI/standards-guidelines/wcag/
 - Apple App Review Guidelines — https://developer.apple.com/app-store/review/guidelines/ ; Play Console app setup — https://support.google.com/googleplay/android-developer/answer/9859152
 - HubSpot State of Marketing report (2026 edition exists; cite the report, not invented figures) — https://www.hubspot.com/state-of-marketing
+
+## Company facts confirmed by the owner
+
+- Webwork has 10 years of experience (confirmed by the owner in chat, 2026-12-10). Write it as "more than 10 years" / «أكثر من 10 سنوات». Founding year and project count are still unconfirmed, so never state them.
