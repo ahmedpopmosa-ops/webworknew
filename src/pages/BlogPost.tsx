@@ -13,6 +13,24 @@ import { useSiteData } from '../lib/siteData.tsx';
 import { getPost } from '../lib/content.ts';
 import { getConfig } from '../lib/siteConfig.ts';
 import NotFound from './NotFound.tsx';
+
+// Heading text -> anchor id (keeps Arabic letters).
+const headingId = (text: string) =>
+  'h-' + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
+const nodeText = (n: React.ReactNode): string =>
+  typeof n === 'string' || typeof n === 'number' ? String(n)
+  : Array.isArray(n) ? n.map(nodeText).join('')
+  : React.isValidElement(n) ? nodeText((n.props as { children?: React.ReactNode }).children) : '';
+
+// Table of contents for the guide with the hand-written layout.
+const RICH_GUIDE_TOC = [
+  { id: 'why-needed', text: 'لماذا تحتاج شركتك إلى تصميم موقع احترافي؟' },
+  { id: 'ui-vs-ux', text: 'الفرق بين تصميم وتطوير المواقع (UX vs UI)' },
+  { id: 'steps', text: 'أهم خطوات تصميم موقع ناجح خطوة بخطوة' },
+  { id: 'pricing', text: 'كم يبلغ سعر وتكلفة تصميم الموقع؟' },
+  { id: 'how-to-choose', text: 'كيف تختار أفضل شركة تصميم مواقع؟' },
+  { id: 'case-study', text: 'دراسة حالة واقعية ونتائج حقيقية' },
+];
 import { useLanguage } from '../lib/LanguageContext.tsx';
 
 export default function BlogPost() {
@@ -40,6 +58,14 @@ export default function BlogPost() {
   const isRichGuide = post.slug === 'professional-web-design-services';
   // Labels follow the article's own language (English articles can be opened from either URL).
   const en = post.lang === 'en';
+  // Sidebar index: the article's own H2s, in the article's language, then the FAQ.
+  const toc = [
+    ...(isRichGuide ? RICH_GUIDE_TOC : (post.content.match(/^## .+$/gm) || []).map(l => {
+      const text = l.slice(3).replace(/[*_`]/g, '').trim();
+      return { id: headingId(text), text };
+    })),
+    ...(post.faqs.length ? [{ id: 'faq', text: en ? 'FAQ' : 'الأسئلة الشائعة' }] : []),
+  ];
 
   return (
     <article className="min-h-screen bg-slate-950 text-slate-100 selection:bg-blue-600 selection:text-white pt-28 md:pt-36 pb-24" dir={dir}>
@@ -153,78 +179,11 @@ export default function BlogPost() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           
           {/* Table of Contents & Quick Navigation (Sidebar) */}
-          <aside className="lg:col-span-4 order-2 lg:order-1 space-y-8">
+          <aside className="lg:col-span-4 order-2 lg:order-1 space-y-8" dir={en ? 'ltr' : 'rtl'}>
             
-            {/* Quick Index Card */}
-            <div className="sticky top-28 bg-slate-900/90 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-xl">
-              <div className="flex items-center gap-3 text-white font-black text-lg mb-4 pb-3 border-b border-white/10">
-                <BookOpen className="w-5 h-5 text-blue-500" />
-                <span>فهرس محتويات الدليل</span>
-              </div>
-              
-              <ul className="space-y-3 text-sm text-slate-300">
-                <li>
-                  <a href="#why-needed" className="hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                    لماذا تحتاج شركتك إلى تصميم موقع احترافي؟
-                  </a>
-                </li>
-                <li>
-                  <a href="#ui-vs-ux" className="hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                    الفرق بين تصميم وتطوير المواقع (UX vs UI)
-                  </a>
-                </li>
-                <li>
-                  <a href="#steps" className="hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                    أهم خطوات تصميم موقع ناجح خطوة بخطوة
-                  </a>
-                </li>
-                <li>
-                  <a href="#pricing" className="hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                    كم يبلغ سعر وتكلفة تصميم الموقع؟
-                  </a>
-                </li>
-                <li>
-                  <a href="#how-to-choose" className="hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                    كيف تختار أفضل شركة تصميم مواقع؟
-                  </a>
-                </li>
-                <li>
-                  <a href="#case-study" className="hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                    دراسة حالة واقعية ونتائج حقيقية
-                  </a>
-                </li>
-                <li>
-                  <a href="#faq" className="hover:text-blue-400 transition-colors flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                    الأسئلة الشائعة (FAQ)
-                  </a>
-                </li>
-              </ul>
-
-              {/* Consultation Card */}
-              <div className="mt-8 pt-6 border-t border-white/10 bg-gradient-to-br from-blue-600/20 to-indigo-600/20 -mx-6 -mb-6 p-6 rounded-b-2xl">
-                <div className="text-white font-bold text-base mb-2">تريد تصميم موقع فريد لشركتك؟</div>
-                <p className="text-xs text-slate-300 mb-4 leading-relaxed">
-                  فريقنا مستعد لدراسة فكرتك وتقديم عرض فني ومالي مخصص مجاناً.
-                </p>
-                <Link 
-                  to={lp("/contact")} 
-                  className="block text-center w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-colors shadow-lg shadow-blue-600/30"
-                >
-                  اطلب استشارة مجانية الآن
-                </Link>
-              </div>
-            </div>
-
             {/* Target Keywords Highlights Badge Box */}
             <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-6">
-              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">الكلمات الدلالية للمقال:</div>
+              <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">{en ? 'Topics:' : 'الكلمات الدلالية للمقال:'}</div>
               <div className="flex flex-wrap gap-2">
                 {[
                   post.focusKeyword,
@@ -235,6 +194,39 @@ export default function BlogPost() {
                     {kw}
                   </span>
                 ))}
+              </div>
+            </div>
+
+            {/* Quick Index Card */}
+            <div className="sticky top-28 bg-slate-900/90 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-xl">
+              <div className="flex items-center gap-3 text-white font-black text-lg mb-4 pb-3 border-b border-white/10">
+                <BookOpen className="w-5 h-5 text-blue-500" />
+                <span>{en ? 'In this article' : 'فهرس المحتويات'}</span>
+              </div>
+              
+              <ul className="space-y-3 text-sm text-slate-300">
+                {toc.map(item => (
+                  <li key={item.id}>
+                    <a href={`#${item.id}`} className="hover:text-blue-400 transition-colors flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 mt-2 rounded-full bg-blue-500 shrink-0"></span>
+                      <span>{item.text}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Consultation Card */}
+              <div className="mt-8 pt-6 border-t border-white/10 bg-gradient-to-br from-blue-600/20 to-indigo-600/20 -mx-6 -mb-6 p-6 rounded-b-2xl">
+                <div className="text-white font-bold text-base mb-2">{en ? 'Planning a website for your business?' : 'تريد تصميم موقع فريد لشركتك؟'}</div>
+                <p className="text-xs text-slate-300 mb-4 leading-relaxed">
+                  {en ? 'Our team will study your idea and send a tailored technical and price proposal.' : 'فريقنا مستعد لدراسة فكرتك وتقديم عرض فني ومالي مخصص مجاناً.'}
+                </p>
+                <Link 
+                  to={lp("/contact")} 
+                  className="block text-center w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-colors shadow-lg shadow-blue-600/30"
+                >
+                  {en ? 'Request a consultation' : 'اطلب استشارة مجانية الآن'}
+                </Link>
               </div>
             </div>
 
@@ -530,12 +522,14 @@ export default function BlogPost() {
 
             </>) : (
               <section className="prose prose-invert prose-lg max-w-none prose-headings:font-black prose-a:text-blue-400">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
+                  h2: ({ children }) => <h2 id={headingId(nodeText(children))} className="scroll-mt-28">{children}</h2>,
+                }}>{post.content}</ReactMarkdown>
               </section>
             )}
 
             {/* Section 7: FAQ Accordion */}
-            <section id="faq" className="space-y-6 pt-6">
+            <section id="faq" className="space-y-6 pt-6 scroll-mt-28">
               <div className="flex items-center gap-3">
                 <HelpCircle className="w-8 h-8 text-blue-400" />
                 <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
