@@ -9,6 +9,7 @@ import HeroBackground from '../components/ui/HeroBackground.tsx';
 import TiltCard from '../components/ui/TiltCard.tsx';
 import InfiniteCards from '../components/ui/InfiniteCards.tsx';
 import { WordReveal, CountUp } from '../components/ui/GsapEffects.tsx';
+import { Eyebrow, HeroServiceCards, Capabilities, Platforms, CaseStudies, HowWeWork, HomeFaq, FinalCta } from '../components/home/HomeSections.tsx';
 import { RowData } from '../lib/builder-types.ts';
 
 const RevealText = ({ text, className = "", animate = true }: { text: string, className?: string, animate?: boolean }) => {
@@ -61,10 +62,8 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
   });
 
   const x = useTransform(horizontalProgress, [0, 1], ["0%", "-80%"]);
-  const heroY = useTransform(scrollYProgress, [0, 0.2], ["0%", "50%"]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
 
-  const [activeService, setActiveService] = useState(0);
 
   const services = [
     { slug: 'web-design', title: t('services.1.title'), desc: t('services.1.desc'), num: '01', img: 'https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=800&auto=format&fit=crop' },
@@ -81,6 +80,14 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
   ];
 
   const portfolio = getPortfolio(data).slice(0, 10);
+  const bySlug = (slug: string) => services.find(s => s.slug === slug)!;
+  const heroServices = ['web-design', 'seo-optimization', 'media-buying', 'mobile-apps', '360-vr', 'branding'].map(bySlug);
+  const isAr = language === 'ar';
+  const capabilityGroups = [
+    { title: isAr ? 'مواقع ومتاجر وتطبيقات' : 'Websites, stores & apps', lead: isAr ? 'مواقع شركات ومتاجر وتطبيقات وجولات 360، مبنية للسرعة والبيع.' : 'Company sites, online stores, apps and 360 tours, built for speed and sales.', items: ['web-design', 'mobile-apps', '360-vr', 'branding'].map(bySlug) },
+    { title: isAr ? 'السيو والمحتوى' : 'SEO & content', lead: isAr ? 'ظهور في جوجل بمحتوى بيجاوب على أسئلة عملائك، ونتايج بتتقاس من Search Console.' : 'Visibility on Google with content that answers your customers, measured in Search Console.', items: ['seo-optimization', 'content-creation', 'email-marketing', 'motion-graphic'].map(bySlug) },
+    { title: isAr ? 'الإعلانات والنمو' : 'Ads & growth', lead: isAr ? 'حملات على جوجل وميتا وتيك توك بميزانية واضحة وتتبع لكل جنيه.' : 'Google, Meta and TikTok campaigns with a clear budget and tracking for every pound.', items: ['digital-marketing', 'media-buying', 'marketing-strategy'].map(bySlug) },
+  ];
   const clientCards = getPortfolio(data).filter(p => p.img).map(p => ({ key: p.slug, title: p.name, subtitle: p.cat, img: p.img, to: lp(`/portfolio/${p.slug}`) }));
   const half = Math.ceil(clientCards.length / 2);
   const clientRowA = clientCards.slice(0, half);
@@ -101,7 +108,7 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
 
         <motion.div 
           className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col items-center text-center mt-20"
-          style={{ y: heroY, opacity: heroOpacity }}
+          style={{ opacity: heroOpacity }}
         >
           <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8">
             <span className="w-2 h-2 bg-blue-500 rounded-full animate-ping absolute"></span>
@@ -137,6 +144,8 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
               {t('hero.cta.portfolio')}
             </Link>
           </motion.div>
+
+          <HeroServiceCards services={heroServices} />
         </motion.div>
       </section>
 
@@ -152,6 +161,18 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
           <span>WEB DESIGN ✦ SEO OPTIMIZATION ✦ DIGITAL MARKETING ✦ MOBILE APPS ✦ BRANDING ✦ </span>
         </motion.div>
       </div>
+
+      {/* Clients: infinite moving cards */}
+      <section className="py-24 bg-slate-950 w-full overflow-hidden" aria-labelledby="clients-title">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12 mb-12" dir={dir}>
+          <Eyebrow>{language === 'ar' ? `عملاؤنا · ${clientCards.length}+ مشروع في سابقة الأعمال` : `Our clients · ${clientCards.length}+ projects in our portfolio`}</Eyebrow>
+          <WordReveal as="h2" text={language === 'ar' ? 'شركات وثقت في ويب وورك' : 'Brands that trust Webwork'} className="text-4xl md:text-6xl font-black tracking-tighter block" />
+        </div>
+        <div className="space-y-6">
+          <InfiniteCards items={clientRowA} speed={70} />
+          <InfiniteCards items={clientRowB} speed={80} reverse />
+        </div>
+      </section>
 
       {/* About Storytelling */}
       <section className="py-32 md:py-48 px-6 md:px-12 max-w-[1400px] mx-auto relative z-10 w-full" dir={dir}>
@@ -177,94 +198,11 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
         </div>
       </section>
 
-      {/* Interactive Services */}
-      <section className="py-24 md:py-32 relative bg-[#060913] border-y border-white/5 w-full">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <div className="mb-16 md:mb-24">
-            <p className="text-blue-500 font-bold tracking-widest uppercase mb-4">{t('services.label')}</p>
-            <WordReveal as="h2" text={t('services.title')} className="text-5xl md:text-7xl font-black tracking-tighter uppercase block" />
-          </div>
-          
-          <div className="flex flex-col md:flex-row gap-12 lg:gap-20 items-start relative">
-            {/* Services List (Left on Desktop) */}
-            <div className="w-full md:w-[55%] flex flex-col justify-center">
-              {services.map((s, i) => (
-                <div
-                  key={i}
-                  className={`group border-b border-white/10 py-6 lg:py-8 cursor-pointer transition-colors duration-500 ${
-                    activeService === i ? 'text-white' : 'text-slate-600 hover:text-slate-400'
-                  }`}
-                  onMouseEnter={() => setActiveService(i)}
-                  onClick={() => setActiveService(i)}
-                >
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black uppercase tracking-tighter transition-all duration-500">
-                      {s.title}
-                    </h3>
-                    <span className="text-lg md:text-xl font-bold font-mono ml-4">{s.num}</span>
-                  </div>
-                  
-                  {/* Mobile Accordion Content & Desktop Description */}
-                  <div 
-                    className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                      activeService === i ? 'max-h-[800px] opacity-100 mt-4 md:mt-6' : 'max-h-0 opacity-0 mt-0'
-                    }`}
-                  >
-                    <p className="text-lg md:text-xl text-slate-400 max-w-md" dir={dir}>
-                      {s.desc}
-                    </p>
-                    
-                    {/* Link to service details */}
-                    <Link to={dir === 'rtl' ? `/ar/services/${s.slug}` : `/services/${s.slug}`} className="inline-flex items-center gap-2 mt-4 text-blue-500 font-bold hover:text-blue-400 transition-colors uppercase tracking-widest text-sm">
-                      {dir === 'rtl' ? 'اكتشف المزيد' : 'Discover More'} {dir === 'rtl' ? <ArrowLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-                    </Link>
+      {/* Capabilities: numbered practices */}
+      <Capabilities groups={capabilityGroups} />
 
-                    {/* Mobile Image (Hidden on Desktop) */}
-                    <div className="md:hidden mt-8 w-full rounded-2xl overflow-hidden aspect-[4/3] relative">
-                      <img src={s.img} alt={s.title} width={800} height={600} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-slate-950/20" />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            
-            {/* Dynamic Image Area (Right on Desktop, Hidden on Mobile) */}
-            <div className="hidden md:block md:w-[45%] sticky top-32 h-[600px] lg:h-[750px]">
-              <TiltCard className="h-full rounded-[2.5rem]" max={6}>
-              <div className="relative h-full rounded-[2.5rem] overflow-hidden bg-slate-900 border border-white/5">
-              {/* Preload images implicitly by rendering them all, but hide non-active ones */}
-              {services.map((s, i) => (
-                <div 
-                  key={i}
-                  className={`absolute inset-0 w-full h-full transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] ${
-                    activeService === i 
-                      ? 'opacity-100 z-10 visible' 
-                      : 'opacity-0 z-0 invisible'
-                  }`}
-                >
-                  <img
-                    src={s.img}
-                    alt={s.title}
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    decoding="async"
-                    className={`w-full h-full object-cover transition-transform duration-[2000ms] ease-out ${
-                      activeService === i ? 'scale-100' : 'scale-110'
-                    }`}
-                  />
-                  {/* Subtle overlay to ensure the image sits well with the dark theme */}
-                  <div className="absolute inset-0 bg-slate-950/10 mix-blend-overlay" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
-                </div>
-              ))}
-              </div>
-              </TiltCard>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Platforms we build on */}
+      <Platforms />
 
       {/* Horizontal Portfolio Scroll */}
       <section ref={horizontalScrollRef} className="relative h-[300vh] bg-slate-950 w-full" dir="ltr">
@@ -348,39 +286,15 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
       {/* Sticky-on-scroll highlights: web, SEO, 360 */}
       <StickyShowcase />
 
-      {/* Clients: infinite moving cards */}
-      <section className="py-24 bg-slate-950 w-full overflow-hidden" aria-labelledby="clients-title">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 mb-12 text-center" dir={dir}>
-          <p className="text-blue-500 font-bold tracking-widest uppercase mb-4">{language === 'ar' ? 'عملاؤنا' : 'Our clients'}</p>
-          <WordReveal as="h2" text={language === 'ar' ? 'شركات وثقت في ويب وورك' : 'Brands that trust Webwork'} className="text-4xl md:text-6xl font-black tracking-tighter block" />
-        </div>
-        <div className="space-y-6">
-          <InfiniteCards items={clientRowA} speed={70} />
-          <InfiniteCards items={clientRowB} speed={80} reverse />
-        </div>
-      </section>
+      {/* Case studies with big numbers */}
+      <CaseStudies />
 
-      {/* Process Section */}
-      <section className="py-32 bg-blue-600 text-white relative overflow-hidden w-full">
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
-          <WordReveal as="h2" text={t('process.title')} className="text-5xl md:text-7xl font-black tracking-tighter uppercase mb-20 text-center block" />
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12" dir={dir}>
-            {[
-              { num: '01', title: t('process.1.title'), desc: t('process.1.desc') },
-              { num: '02', title: t('process.2.title'), desc: t('process.2.desc') },
-              { num: '03', title: t('process.3.title'), desc: t('process.3.desc') }
-            ].map((step, i) => (
-              <div key={i} className="flex flex-col items-center text-center">
-                <span className="text-8xl font-black text-white/20 mb-6" dir="ltr">{step.num}</span>
-                <h3 className="text-3xl font-black uppercase tracking-tighter mb-4">{step.title}</h3>
-                <p className="text-blue-100 text-lg max-w-sm">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* How we work (scroll-highlighted steps) */}
+      <HowWeWork steps={[1, 2, 3].map(n => ({ title: t(`process.${n}.title`), desc: t(`process.${n}.desc`) }))} />
+
+      {/* FAQ + final CTA */}
+      <HomeFaq />
+      <FinalCta />
 
       {/* Instant WhatsApp Inquiry Form */}
       <WhatsAppContactForm />
