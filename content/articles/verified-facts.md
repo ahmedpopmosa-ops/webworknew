@@ -45,3 +45,22 @@ Use only these for figures and quotes. Anything else → [مصدر مطلوب] /
 - PayTabs Egypt: Insta 2.5% + EGP 3; Startup EGP 1,000/month — https://ai.paytabs.com/en/egypt/
 - Paymob, Fawry, Geidea: no published fees
 - Couriers: Mylerz states Shopify + WooCommerce integrations (https://www.mylerz.com/services); Bosta has WooCommerce and Shopify plugin pages (https://bosta.co/en-eg/merged-integrations/woocommerce , https://bosta.co/en-eg/merged-integrations/shopify); Aramex not verified (blocked)
+
+## Added for campaign 2 (checked Dec 10, 2026)
+- Site moves: keep redirects "for as long as possible, generally at least 1 year"; expect temporary ranking fluctuation; medium sites "a few weeks or more" for new URLs to show — https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+- Redirects and Google Search (permanent server-side redirects preferred) — https://developers.google.com/search/docs/crawling-indexing/301-redirects
+- Enhanced conversions: "improve the accuracy of your conversion measurement", sends hashed first-party data — https://support.google.com/google-ads/answer/9888656
+- About conversion measurement (Google Ads) — https://support.google.com/google-ads/answer/1722022
+- GA4 key events: mark important events as key events — https://support.google.com/analytics/answer/13128484
+- Google Tag Manager — https://developers.google.com/tag-platform/tag-manager
+- Google Ads data segments (remarketing lists) — https://support.google.com/google-ads/answer/2453998 ; dynamic remarketing events — https://support.google.com/google-ads/answer/7305793
+- Meta custom audiences — https://www.facebook.com/business/help/744354708981227 ; Meta Ad Library — https://www.facebook.com/ads/library/ ; Google Ads Transparency Center — https://adstransparency.google.com/
+- Ecommerce SEO best practices — https://developers.google.com/search/docs/specialty/ecommerce ; Product structured data — https://developers.google.com/search/docs/appearance/structured-data/product ; Image SEO — https://developers.google.com/search/docs/appearance/google-images
+- LCP optimisation — https://web.dev/articles/optimize-lcp ; PageSpeed Insights — https://pagespeed.web.dev/
+- Multi-regional and multilingual sites — https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+- Egypt digital (DataReportal, Digital 2025: Egypt): 96.3 million internet users, 81.9% penetration (Jan 2025); 50.7 million social media user identities, 43.1% of population; 116 million cellular connections — https://datareportal.com/reports/digital-2025-egypt
+- Egypt market overview (US trade.gov country guide) — https://www.trade.gov/country-commercial-guides/egypt-market-overview
+- Business photos incl. 360 in Google Business Profile — https://support.google.com/business/answer/6103862 ; Street View for business — https://www.google.com/streetview/business/
+- WordPress updating — https://wordpress.org/documentation/article/updating-wordpress/ ; WCAG — https://www.w3.org/WAI/standards-guidelines/wcag/
+- Apple App Review Guidelines — https://developer.apple.com/app-store/review/guidelines/ ; Play Console app setup — https://support.google.com/googleplay/android-developer/answer/9859152
+- HubSpot State of Marketing report (2026 edition exists; cite the report, not invented figures) — https://www.hubspot.com/state-of-marketing

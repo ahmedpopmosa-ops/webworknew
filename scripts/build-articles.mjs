@@ -21,7 +21,8 @@ const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ما
 const arDate = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${AR_MONTHS[m - 1]} ${y}`; };
 
 // Publishing priority (highest commercial intent first); also the order on the blog page.
-const ORDER = [1, 9, 16, 28, 42, 7, 46, 30, 10, 11, 22, 29, 43, 3, 4, 35, 8, 12, 33, 44, 18, 19, 48, 50, 13, 31, 14, 32, 36, 37, 38, 34, 2, 6, 5, 17, 45, 47, 49, 39, 40, 15, 20, 21, 23, 24, 26, 27, 25, 41];
+// Campaign 2 (51-70, single-language articles) goes first, in its publishing-calendar order.
+const ORDER = [51, 61, 53, 62, 54, 63, 59, 69, 56, 66, 60, 64, 52, 68, 55, 70, 58, 65, 57, 67, 1, 9, 16, 28, 42, 7, 46, 30, 10, 11, 22, 29, 43, 3, 4, 35, 8, 12, 33, 44, 18, 19, 48, 50, 13, 31, 14, 32, 36, 37, 38, 34, 2, 6, 5, 17, 45, 47, 49, 39, 40, 15, 20, 21, 23, 24, 26, 27, 25, 41];
 
 // Cover photos already used on the site, checked to contain no people.
 const U = id => `https://images.unsplash.com/photo-${id}?w=1200&auto=format&fit=crop&q=80`;
@@ -47,6 +48,10 @@ const COVER = {
 };
 
 const CATEGORY = svc => {
+  if (/360-vr/.test(svc)) return { ar: 'الجولات الافتراضية 360', en: '360° VR' };
+  if (/branding|هوية|motion-graphic/.test(svc)) return { ar: 'التصميم والهوية البصرية', en: 'Branding & Design' };
+  if (/content-creation/.test(svc)) return { ar: 'صناعة المحتوى', en: 'Content Creation' };
+  if (/email-marketing/.test(svc)) return { ar: 'التسويق بالبريد الإلكتروني', en: 'Email Marketing' };
   if (/خدمات-سيو|seo/.test(svc)) return { ar: 'السيو والظهور في البحث', en: 'SEO & Growth' };
   if (/تصميم-متجر|ecommerce/.test(svc)) return { ar: 'المتاجر الإلكترونية', en: 'E-commerce & Web Design' };
   if (/تصميم-مواقع|web-design/.test(svc)) return { ar: 'تصميم وتطوير المواقع', en: 'Web Design & Dev' };
@@ -75,8 +80,9 @@ function clean(text, lang, where) {
     .replace(/\[WHATSAPP_LINK\]/g, '__WA__')
     .replace(/ ?\[(نتيجة حقيقية لعميل|REAL CLIENT RESULT)\]/g, '')
     .replace(/ ?\[(مصدر مطلوب|SOURCE NEEDED)[^\]]*\]/g, '')
-    .replace(/\[سنة التأسيس\]/g, 'سنة التأسيس').replace(/ ?\[(FOUNDING YEAR|YEAR FOUNDED)\]/g, '')
-    .replace(/\[عدد المشاريع\]/g, 'عدد المشاريع').replace(/\[NUMBER OF PROJECTS\]/g, 'number of projects')
+    // Company facts nobody has confirmed yet: drop the whole sentence, never show the blank.
+    .replace(/^تأسست ويب وورك عام \[سنة التأسيس\][^\n]*\n?/gm, '').replace(/^Webwork was founded in \[FOUNDING YEAR\][^\n]*\n?/gm, '')
+    .replace(/ ?\[(سنة التأسيس|عدد المشاريع|FOUNDING YEAR|YEAR FOUNDED|NUMBER OF PROJECTS)\]/g, '')
     // Phrases that need their own wording once the blank goes.
     .replace(/usually takes \[TIMELINE: ___ weeks\]/g, 'usually takes a few weeks')
     .replace(/تتراوح عادة بين \[المدة: ___ أسابيع\]/g, 'تستغرق عادة عدة أسابيع')
@@ -100,7 +106,7 @@ function clean(text, lang, where) {
     .replace(/_{3} يوم تقريبًا/g, 'عدة أيام عادةً').replace(/roughly _{3} days/g, 'usually a few days');
   // Blanks outside brackets (e.g. "خلال ___ أسبوع", "EGP ___"): replace with neutral wording.
   s = s.replace(/(?:EGP\s*)?_{3}(?:\s*(?:جنيه|EGP))?/g, m => /جنيه|EGP/.test(m) ? (ar ? 'X جنيه' : 'EGP X') : 'X');
-  if (/_{3}|\[[A-Z_ ]{4,}\]/.test(s)) leftovers.push(where);
+  if (/_{3}|\[[A-Z_ ]{4,}\](?!\()/.test(s)) leftovers.push(where);
   return s.trim();
 }
 
@@ -132,12 +138,13 @@ for (const dir of fs.readdirSync(SRC).filter(d => d.startsWith('batch-')).sort()
     const n = parseInt(f, 10);
     const { fm, h1, excerpt, content, faqs } = parse(path.join(SRC, dir, f), lang);
     const words = +fm.word_count || content.split(/\s+/).length;
-    const iso = PUBLISHED_ISO;
+    const iso = typeof fm.published === 'string' && fm.published ? fm.published : PUBLISHED_ISO;
     items.push({
       n,
       id: `article-${n}-${lang}`,
       slug: lang === 'ar' ? fm.slug_ar : fm.slug_en,
-      alternateSlug: lang === 'ar' ? fm.slug_en : fm.slug_ar,
+      // Campaign 2 articles have no translation, so there is no alternate.
+      alternateSlug: (lang === 'ar' ? fm.slug_en : fm.slug_ar) || '',
       lang,
       title: h1,
       h1,
@@ -147,7 +154,8 @@ for (const dir of fs.readdirSync(SRC).filter(d => d.startsWith('batch-')).sort()
       author: { name: lang === 'ar' ? 'فريق ويب وورك' : 'Webwork Team', role: '', avatar: '/logo.png' },
       publishedAt: lang === 'ar' ? arDate(iso) : iso,
       readTime: lang === 'ar' ? `${Math.max(1, Math.round(words / 200))} دقائق قراءة` : `${Math.max(1, Math.round(words / 200))} min read`,
-      coverImage: IMG[COVER[n]] || IMG.laptopCharts,
+      coverImage: (typeof fm.cover === 'string' && fm.cover) || IMG[COVER[n]] || IMG.laptopCharts,
+      coverAlt: typeof fm.image_alt === 'string' ? fm.image_alt : undefined,
       focusKeyword: fm.primary_keyword || '',
       secondaryKeywords: Array.isArray(fm.secondary_keywords) ? fm.secondary_keywords : [],
       longTailKeywords: [],
@@ -163,6 +171,6 @@ items.sort((a, b) => ORDER.indexOf(a.n) - ORDER.indexOf(b.n) || (a.lang === 'ar'
 const out = items.map(({ n, ...rest }) => rest);
 
 const header = `// GENERATED by scripts/build-articles.mjs from content/articles/. Do not edit by hand; edit the Markdown and re-run the script.\nimport type { BlogPostItem } from './blogData.ts';\n\n`;
-fs.writeFileSync(OUT, header + `export const articlePosts: (BlogPostItem & { lang: 'ar' | 'en'; alternateSlug: string })[] = ${JSON.stringify(out, null, 2)};\n`);
+fs.writeFileSync(OUT, header + `export const articlePosts: (BlogPostItem & { lang: 'ar' | 'en'; alternateSlug: string; coverAlt?: string })[] = ${JSON.stringify(out, null, 2)};\n`);
 console.log(`${out.length} posts -> ${path.relative(ROOT, OUT)}`);
 if (leftovers.length) console.log('Placeholders still present in:', [...new Set(leftovers)].join(', '));
