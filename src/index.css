@@ -25,3 +25,5 @@ html[lang="ar"] button {
 @media (prefers-reduced-motion: reduce) {
   .hero-beam, .infinite-track { animation: none; }
 }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
