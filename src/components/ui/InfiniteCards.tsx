@@ -6,6 +6,7 @@ export interface InfiniteCardItem {
   title: string;
   subtitle: string;
   img: string;
+  logo?: string; // client logo; shown on a white tile instead of the screenshot
   to: string;
 }
 
@@ -30,7 +31,13 @@ export default function InfiniteCards({ items, reverse = false, speed = 60, clas
               tabIndex={i >= items.length ? -1 : undefined}
               className="flex items-center gap-4 rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-900/40 p-3 hover:border-blue-500/50 transition-colors"
             >
-              <img src={it.img} alt="" width={120} height={75} loading="lazy" decoding="async" className="w-28 h-[70px] rounded-xl object-cover object-top shrink-0 bg-slate-800" />
+              {it.logo ? (
+                <span className="w-28 h-[70px] rounded-xl bg-white shrink-0 flex items-center justify-center p-2.5">
+                  <img src={it.logo} alt={`${it.title} logo`} loading="lazy" decoding="async" className="max-w-full max-h-full object-contain" />
+                </span>
+              ) : (
+                <img src={it.img} alt="" width={120} height={75} loading="lazy" decoding="async" className="w-28 h-[70px] rounded-xl object-cover object-top shrink-0 bg-slate-800" />
+              )}
               <div className="min-w-0">
                 <div className="font-black text-white truncate">{it.title}</div>
                 <div className="text-xs text-slate-400 uppercase tracking-widest truncate">{it.subtitle}</div>

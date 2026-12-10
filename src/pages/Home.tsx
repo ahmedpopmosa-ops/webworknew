@@ -8,6 +8,12 @@ import StickyShowcase from '../components/StickyShowcase.tsx';
 import HeroBackground from '../components/ui/HeroBackground.tsx';
 import TiltCard from '../components/ui/TiltCard.tsx';
 import InfiniteCards from '../components/ui/InfiniteCards.tsx';
+
+// Client logos (src/assets/logos/<portfolio-slug>.webp), taken from each client's own site.
+const clientLogos: Record<string, string> = Object.fromEntries(
+  Object.entries(import.meta.glob<string>('../assets/logos/*.webp', { eager: true, import: 'default' }))
+    .map(([path, url]) => [path.split('/').pop()!.replace('.webp', ''), url]),
+);
 import { WordReveal, CountUp } from '../components/ui/GsapEffects.tsx';
 import { Eyebrow, HeroServiceCards, Capabilities, Platforms, CaseStudies, HowWeWork, HomeFaq, FinalCta } from '../components/home/HomeSections.tsx';
 import { RowData } from '../lib/builder-types.ts';
@@ -88,7 +94,7 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
     { title: isAr ? 'السيو والمحتوى' : 'SEO & content', lead: isAr ? 'ظهور في جوجل بمحتوى بيجاوب على أسئلة عملائك، ونتايج بتتقاس من Search Console.' : 'Visibility on Google with content that answers your customers, measured in Search Console.', items: ['seo-optimization', 'content-creation', 'email-marketing', 'motion-graphic'].map(bySlug) },
     { title: isAr ? 'الإعلانات والنمو' : 'Ads & growth', lead: isAr ? 'حملات على جوجل وميتا وتيك توك بميزانية واضحة وتتبع لكل جنيه.' : 'Google, Meta and TikTok campaigns with a clear budget and tracking for every pound.', items: ['digital-marketing', 'media-buying', 'marketing-strategy'].map(bySlug) },
   ];
-  const clientCards = getPortfolio(data).filter(p => p.img).map(p => ({ key: p.slug, title: p.name, subtitle: p.cat, img: p.img, to: lp(`/portfolio/${p.slug}`) }));
+  const clientCards = getPortfolio(data).filter(p => p.img).map(p => ({ key: p.slug, title: p.name, subtitle: p.cat, img: p.img, logo: clientLogos[p.slug], to: lp(`/portfolio/${p.slug}`) }));
   const half = Math.ceil(clientCards.length / 2);
   const clientRowA = clientCards.slice(0, half);
   const clientRowB = clientCards.slice(half);
