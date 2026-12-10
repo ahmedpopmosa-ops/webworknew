@@ -296,7 +296,7 @@ export function getPosts(data: SiteData): PostView[] {
     .map(p => {
       const iso = toIsoDate(p.publishedAt);
       const lang = p.lang;
-      return { ...p, content: p.content.split('__WA__').join(wa), lang, publishedIso: iso, modifiedIso: iso, coverAlt: p.h1 };
+      return { ...p, content: p.content.split('__WA__').join(wa), lang, publishedIso: iso, modifiedIso: iso, coverAlt: p.coverAlt || p.h1 };
     });
   return [...fromDb, ...fromArticles, ...fromStatic];
 }
