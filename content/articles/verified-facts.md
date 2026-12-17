@@ -69,3 +69,29 @@ Use only these for figures and quotes. Anything else → [مصدر مطلوب] /
 
 - Webwork has 10 years of experience (confirmed by the owner in chat, 2026-12-10). Write it as "more than 10 years" / «أكثر من 10 سنوات». Founding year is still unconfirmed, so never state it.
 - Webwork has delivered 148 projects (confirmed by the owner in chat, 2026-12-10).
+
+## Added for campaign 3 (checked 2026-12-17)
+
+- Core Web Vitals "good" thresholds: LCP within 2.5 s, INP 200 ms or less, CLS 0.1 or less, measured at the 75th percentile: https://web.dev/articles/vitals
+- Apple App Store: app name up to 30 characters; subtitle up to 30 characters: https://developer.apple.com/app-store/product-page/
+- Gmail sender guidelines: from 1 Feb 2024 all senders to Gmail must meet base requirements; extra requirements above 5,000 messages/day (SPF, DKIM, DMARC, one-click unsubscribe): https://support.google.com/mail/answer/81126
+- WCAG 2 overview (current version 2.2; conformance levels A, AA, AAA): https://www.w3.org/WAI/standards-guidelines/wcag/ and intro https://www.w3.org/WAI/fundamentals/accessibility-intro/
+- Google spam policies (link spam: buying/selling links for ranking): https://developers.google.com/search/docs/essentials/spam-policies
+- Google link best practices (crawlable links, anchor text): https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Google helpful, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google SEO starter guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- Structured data intro and LocalBusiness: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data , https://developers.google.com/search/docs/appearance/structured-data/local-business
+- FAQ rich results limited to authoritative government and health sites since Aug 2023: https://developers.google.com/search/blog/2023/08/howto-faq-changes
+- About Search Console: https://support.google.com/webmasters/answer/9128668
+- Set up Google Analytics (GA4) for a website: https://support.google.com/analytics/answer/9304153
+- Google Ads Keyword Planner: https://support.google.com/google-ads/answer/7337243
+- Google Ads video ad formats (YouTube): https://support.google.com/google-ads/answer/2375464
+- YouTube paid promotion disclosure: https://support.google.com/youtube/answer/154235
+- Meta Conversions API (server-side, works alongside the Pixel): https://www.facebook.com/business/help/2041148702652965 and developer docs https://developers.facebook.com/docs/marketing-api/conversions-api
+- Instagram ads (Meta for Business): https://www.facebook.com/business/ads/instagram-ad
+- LinkedIn Ads: https://business.linkedin.com/advertise/ads
+- Google Play store discovery: https://support.google.com/googleplay/android-developer/answer/4448378
+- web.dev Progressive Web Apps: https://web.dev/explore/progressive-web-apps
+- Hardening WordPress: https://developer.wordpress.org/advanced-administration/security/hardening/
+- Google Business Profile links (menu, booking, order links): https://support.google.com/business/answer/6218037
+- Multi-regional and multilingual sites: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
