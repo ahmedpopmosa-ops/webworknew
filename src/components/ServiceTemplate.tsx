@@ -4,6 +4,10 @@ import { useLanguage } from '../lib/LanguageContext.tsx';
 import { useSiteData } from '../lib/siteData.tsx';
 import { getPortfolio, getRelatedPosts, nonEmpty, ServiceView } from '../lib/content.ts';
 import { whatsappLink } from '../lib/siteConfig.ts';
+import pagespeedImg from '../assets/showcase/pagespeed-webwork.webp';
+
+// Pages that show the PageSpeed result of this site as proof of build quality.
+const SPEED_PROOF_PAGES = ['web-design', 'تصميم-مواقع-القاهرة'];
 
 /**
  * Service page template (CMS-driven). Blocks:
@@ -204,6 +208,27 @@ export default function ServiceTemplate({ service }: { service: ServiceView }) {
                 </div>
               ))}
             </div>
+          </section>
+        )}
+
+        {/* Proof: this site's own Google PageSpeed result (web design pages only) */}
+        {SPEED_PROOF_PAGES.includes(service.slug) && (
+          <section className="mb-16" id="pagespeed">
+            <h2 className="text-3xl font-bold mb-4 text-blue-400">{isAr ? 'موقعنا نفسه على Google PageSpeed' : 'Our own site on Google PageSpeed'}</h2>
+            <p className="text-slate-300 mb-6 leading-relaxed">
+              {isAr
+                ? 'بنفس الطريقة التي نبني بها مواقع عملائنا: 95 في الأداء على الموبايل، و100 في سهولة الوصول والسيو، و96 في أفضل الممارسات، واجتياز فحص التصفح بوكلاء الذكاء الاصطناعي (اختبار webwork-eg.com في ديسمبر 2026).'
+                : 'Built the same way we build client sites: 95 for mobile performance, 100 for accessibility and SEO, 96 for best practices, and a pass on the agentic browsing checks (webwork-eg.com, tested December 2026).'}
+            </p>
+            <figure className="m-0">
+              <img src={pagespeedImg} alt={isAr ? 'نتيجة Google PageSpeed لموقع webwork-eg.com على الموبايل: الأداء 95، سهولة الوصول 100، أفضل الممارسات 96، السيو 100' : 'Google PageSpeed mobile result for webwork-eg.com: Performance 95, Accessibility 100, Best Practices 96, SEO 100'} width={1058} height={657} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl border border-slate-800 bg-white" />
+              <figcaption className="mt-3 text-sm text-slate-400">
+                {isAr ? 'المصدر: ' : 'Source: '}
+                <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwebwork-eg.com%2F" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">
+                  {isAr ? 'اختبر الموقع بنفسك على PageSpeed Insights' : 'run the test yourself on PageSpeed Insights'}
+                </a>
+              </figcaption>
+            </figure>
           </section>
         )}
 
