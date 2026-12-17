@@ -134,6 +134,7 @@ export function organizationLd(cfg: SiteConfig, lang: Lang) {
       { '@type': 'Country', name: b.countryEn },
     ],
     availableLanguage: ['en', 'ar'],
+    knowsAbout: b.knowsAbout,
   };
   if (b.geo) ld.geo = { '@type': 'GeoCoordinates', latitude: b.geo.latitude, longitude: b.geo.longitude };
   if (b.openingHours.length) {
