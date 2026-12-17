@@ -7,6 +7,7 @@ import { blogPosts, BlogPostItem } from '../data/blogData.ts';
 import { articlePosts } from '../data/articlesData.ts';
 import { whatsappLink } from './siteConfig.ts';
 import { landingDefaults } from '../data/landings.ts';
+import { getArticleBody } from './articleBodies.ts';
 import type { SiteData, PortfolioRow, PostRow } from './siteData.tsx';
 
 // ---------- text helpers ----------
@@ -251,6 +252,8 @@ export interface PostView extends BlogPostItem {
   coverAlt: string;
   metaTitle?: string;
   metaDescription?: string;
+  /** False only in the browser for a generated article whose body has not been loaded yet. */
+  hasBody?: boolean;
 }
 
 const AR_MONTHS: Record<string, number> = {
@@ -321,7 +324,9 @@ export function getPosts(data: SiteData): PostView[] {
     .map(p => {
       const iso = toIsoDate(p.publishedAt);
       const lang = p.lang;
-      return { ...p, content: p.content.split('__WA__').join(wa), lang, publishedIso: iso, modifiedIso: toIsoDate(p.updatedAt) || iso, coverAlt: p.coverAlt || p.h1 };
+      // Body is filled from the registry; empty in the browser until loaded (hasBody = false).
+      const body = getArticleBody(p.id);
+      return { ...p, content: (body?.content || '').split('__WA__').join(wa), faqs: body?.faqs || [], hasBody: !!body, lang, publishedIso: iso, modifiedIso: toIsoDate(p.updatedAt) || iso, coverAlt: p.coverAlt || p.h1 };
     });
   return [...fromDb, ...fromArticles, ...fromStatic];
 }

@@ -108,7 +108,7 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
         <div className="absolute inset-0 z-0">
           <div className="absolute top-1/4 left-1/4 w-[40vw] h-[40vw] bg-blue-600/30 rounded-full blur-[100px] animate-pulse mix-blend-screen" />
           <div className="absolute bottom-1/4 right-1/4 w-[30vw] h-[30vw] bg-indigo-600/20 rounded-full blur-[100px] animate-pulse mix-blend-screen" style={{ animationDelay: '2s' }} />
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
+          <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-20 mix-blend-overlay"></div>
         </div>
         <HeroBackground />
 

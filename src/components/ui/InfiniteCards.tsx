@@ -33,7 +33,7 @@ export default function InfiniteCards({ items, reverse = false, speed = 60, clas
             >
               {it.logo ? (
                 <span className="w-28 h-[70px] rounded-xl bg-white shrink-0 flex items-center justify-center p-2.5">
-                  <img src={it.logo} alt={`${it.title} logo`} loading="lazy" decoding="async" className="max-w-full max-h-full object-contain" />
+                  <img src={it.logo} alt={`${it.title} logo`} width={92} height={50} loading="lazy" decoding="async" className="w-full h-full object-contain" />
                 </span>
               ) : (
                 <img src={it.img} alt="" width={120} height={75} loading="lazy" decoding="async" className="w-28 h-[70px] rounded-xl object-cover object-top shrink-0 bg-slate-800" />
