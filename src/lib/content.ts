@@ -6,6 +6,7 @@ import { portfolioData } from '../data/portfolio.ts';
 import { blogPosts, BlogPostItem } from '../data/blogData.ts';
 import { articlePosts } from '../data/articlesData.ts';
 import { whatsappLink } from './siteConfig.ts';
+import { landingDefaults } from '../data/landings.ts';
 import type { SiteData, PortfolioRow, PostRow } from './siteData.tsx';
 
 // ---------- text helpers ----------
@@ -134,20 +135,26 @@ export function getLanding(data: SiteData, slug: string): ServiceView | null {
   const def = AR_LANDINGS.find(l => l.slug === slug);
   if (!def) return null;
   const { o, updatedAt } = overrideFor(data, def.slug);
-  // Empty placeholder page: copy is written in the CMS.
+  // Default copy lives in src/data/landings.ts; anything written in the CMS overrides it.
+  const d = landingDefaults(def.slug);
   const base: ServiceDetail = {
     slug: def.slug,
     titleEn: def.titleAr, titleAr: def.titleAr,
     descEn: '', descAr: '',
-    h1En: def.titleAr, h1Ar: def.titleAr,
-    introEn: [], introAr: [],
-    features: [], process: [],
-    benefitsEn: [], benefitsAr: [],
-    whyUsEn: [], whyUsAr: [],
-    faqs: [],
+    h1En: d?.h1Ar || def.titleAr, h1Ar: d?.h1Ar || def.titleAr,
+    introEn: d?.introAr || [], introAr: d?.introAr || [],
+    features: d?.features || [], process: d?.process || [],
+    benefitsEn: d?.benefitsAr || [], benefitsAr: d?.benefitsAr || [],
+    whyUsEn: d?.whyUsAr || [], whyUsAr: d?.whyUsAr || [],
+    faqs: d?.faqs || [],
     img: '',
   };
   const view = mergeService(base, 'landing', o, updatedAt);
+  if (d) {
+    if (!nonEmpty(view.answerAr)) view.answerAr = d.answerAr;
+    if (!nonEmpty(view.metaTitleAr)) view.metaTitleAr = d.metaTitleAr;
+    if (!nonEmpty(view.metaDescriptionAr)) view.metaDescriptionAr = d.metaDescriptionAr;
+  }
   if (!o.relatedPortfolio?.length) view.relatedPortfolio = DEFAULT_RELATED[def.relatedKey] || [];
   if (!nonEmpty(o.whatsappAr)) view.whatsappAr = def.whatsappAr;
   return view;
