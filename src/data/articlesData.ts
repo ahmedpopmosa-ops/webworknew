@@ -3,6 +3,1836 @@ import type { BlogPostItem } from './blogData.ts';
 
 export const articlePosts: (BlogPostItem & { lang: 'ar' | 'en'; alternateSlug: string; coverAlt?: string })[] = [
   {
+    "id": "article-71-ar",
+    "slug": "تصميم-موقع-مطعم",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "تصميم موقع مطعم: كيف تبني موقعًا يجلب طلبات وحجوزات؟",
+    "h1": "تصميم موقع مطعم: كيف تبني موقعًا يجلب طلبات وحجوزات؟",
+    "excerpt": "دليل تصميم موقع مطعم أو كافيه في مصر: منيو سهل على الموبايل، طلب عبر واتساب أو تطبيقات التوصيل، حجز طاولة، والظهور في خرائط جوجل.",
+    "content": "معظم الناس يقررون أين يأكلون وهم يمسكون الموبايل: يبحثون عن نوع الأكل والمنطقة، يفتحون المنيو، ينظرون للأسعار والصور، ثم يطلبون أو يحجزون. إن كان منيو مطعمك صورة PDF ثقيلة أو صفحة فيسبوك قديمة، فأنت تترك القرار لمطعم آخر. هذا الدليل يشرح ما يحتاجه موقع المطعم أو الكافيه ليخدم هذا القرار السريع.\n\n## الإجابة المختصرة\n\nموقع المطعم الجيد يعرض منيو نصيًا سريعًا على الموبايل بالأسعار والصور، ويتيح الطلب بخطوة واحدة عبر واتساب أو تطبيق التوصيل أو نظام طلب خاص، ويوفر حجز طاولة إن كان المطعم يستقبل حجوزات، ويعرض العنوان وساعات العمل وروابط الخريطة بوضوح. ويجب ربطه بملف جوجل التجاري حتى يظهر المطعم في البحث المحلي والخرائط.\n\n## هل يحتاج المطعم موقعًا إن كان موجودًا على تطبيقات التوصيل؟\n\nتطبيقات التوصيل مفيدة للوصول، لكنها لا تغني عن موقعك:\n\n- **أنت لا تملك العميل هناك:** التطبيق يملك بيانات الطلب والتواصل، وأنت تدفع عمولة على كل طلب.\n- **جوجل يبحث عن موقعك:** عندما يكتب شخص اسم مطعمك، الأفضل أن يجد موقعك الرسمي بمعلومات صحيحة.\n- **الحجز والمناسبات والكاترينج:** هذه طلبات لا تمر عادة عبر تطبيقات التوصيل.\n- **هوية المطعم:** الموقع مساحتك لعرض القصة والأجواء والشيف، لا مجرد قائمة أسعار.\n\nالحل العملي غالبًا مزيج: الموقع هو المرجع الرسمي، وفيه أزرار للطلب المباشر وروابط لتطبيقات التوصيل التي تعمل معها.\n\n## ما الصفحات والأقسام الأساسية في موقع المطعم؟\n\n| القسم | ما يجب أن يحتويه |\n|---|---|\n| الرئيسية | صورة قوية للأكل أو المكان، نوع المطبخ، أزرار \"اطلب\" و\"احجز\" و\"المنيو\" |\n| المنيو | أقسام واضحة، اسم الطبق، وصف قصير، السعر، صورة للأطباق الأهم، علامات مثل \"حار\" أو \"نباتي\" |\n| الطلب | واتساب برسالة جاهزة، أو روابط تطبيقات التوصيل، أو نظام طلب خاص |\n| الحجز | نموذج أو رابط حجز، وعدد الأفراد، والتاريخ، وسياسة الإلغاء |\n| الفروع | عنوان كل فرع، خريطة، ساعات العمل، رقم الهاتف |\n| من نحن | قصة المطعم، الشيف، الصور الحقيقية للمكان |\n| المناسبات والكاترينج | إن كنت تقدمها: الباقات، الحد الأدنى، طريقة الطلب |\n\n## لماذا يجب أن يكون المنيو نصًا وليس صورة أو PDF؟\n\n- **السرعة:** ملف PDF أو صورة كبيرة تستغرق وقتًا على باقات الموبايل، وجوجل يقيس تجربة التحميل ويعتبر ظهور أكبر عنصر خلال 2.5 ثانية تجربة جيدة ([web.dev](https://web.dev/articles/vitals)).\n- **القراءة على الموبايل:** النص يتكيف مع الشاشة، أما الصورة فتحتاج تكبيرًا.\n- **التحديث:** تغيير سعر في منيو نصي يأخذ دقيقة. تعديل صورة أو PDF يحتاج مصممًا.\n- **البحث:** جوجل يفهم النص. إن بحث شخص عن \"كشري في المعادي\" أو \"برجر سموك\"، فالنص يساعد صفحتك على الظهور.\n\nاجعل لكل طبق رئيسي صورة حقيقية جيدة الإضاءة، وتجنب الصور الجاهزة التي لا تشبه ما سيصل للعميل.\n\n## ما أفضل طريقة للطلب أونلاين؟\n\n| الطريقة | مناسبة لـ | انتبه إلى |\n|---|---|---|\n| واتساب برسالة جاهزة | المطاعم الصغيرة والمتوسطة | تحتاج شخصًا يرد بسرعة وقت الذروة |\n| روابط تطبيقات التوصيل | من يعمل مع تطبيقات بالفعل | العمولة، وعدم امتلاك بيانات العميل |\n| نظام طلب خاص بالدفع | المطاعم ذات الطلبات الكثيرة | تكلفة التطوير وربط الدفع وإدارة التوصيل |\n\nابدأ بالأبسط الذي يستطيع فريقك تشغيله جيدًا. نظام طلب متقدم بلا فريق يتابعه أسوأ من زر واتساب يرد عليه شخص خلال دقائق. لبناء طلب واتساب منظم راجع [قمع المبيعات على واتساب](/ar/blog/قمع-المبيعات-واتساب).\n\n## كيف يظهر المطعم في خرائط جوجل؟\n\nالبحث المحلي هو مصدر رئيسي لعملاء المطاعم. أساسيات الظهور:\n\n1. **ملف جوجل التجاري موثق** بالاسم الحقيقي والعنوان والهاتف وساعات العمل، بما فيها ساعات رمضان والأعياد.\n2. **روابط المنيو والطلب والحجز** داخل الملف، فجوجل يسمح بإضافة هذه الروابط للأنشطة المحلية ([مساعدة Google Business Profile](https://support.google.com/business/answer/6218037)).\n3. **صور حديثة** للأطباق والمكان من الداخل والخارج.\n4. **الرد على التقييمات** الجيدة والسيئة بأسلوب محترم.\n5. **بيانات منظمة** من نوع LocalBusiness أو Restaurant على الموقع، فهي تساعد جوجل على فهم العنوان والساعات ونوع المطبخ ([Google Search Central](https://developers.google.com/search/docs/appearance/structured-data/local-business)).\n\nالتفاصيل الكاملة في [الظهور في خرائط جوجل](/ar/blog/الظهور-في-خرائط-جوجل) و[إنشاء حساب جوجل بيزنس](/ar/blog/انشاء-حساب-جوجل-بيزنس).\n\n## ما الأخطاء الشائعة في مواقع المطاعم؟\n\n- منيو بصيغة PDF أو صور ثقيلة.\n- أسعار قديمة تسبب خلافًا مع العميل عند الطلب.\n- ساعات عمل غير محدثة، خصوصًا في المواسم.\n- موسيقى أو فيديو يعمل تلقائيًا ويبطئ الصفحة.\n- رقم هاتف مكتوب كصورة لا يمكن الضغط عليه.\n- عدم وجود زر طلب أو حجز ظاهر دون تمرير.\n- صور أطباق من الإنترنت لا تمثل ما يقدمه المطعم.\n\n## كيف تعمل ويب وورك على مواقع المطاعم؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nنبدأ بفهم طريقة تشغيل المطعم: هل الطلب عبر واتساب أم تطبيقات أم الاثنين؟ هل تستقبلون حجوزات؟ كم فرعًا؟ ثم نصمم منيو نصيًا سهل التحديث من لوحة التحكم، ونضع أزرار الطلب والحجز في المكان الذي يراه العميل فورًا، ونربط الموقع بملف جوجل التجاري وبأدوات القياس لمعرفة عدد الطلبات القادمة من الموقع.\n\n\n## ابدأ موقع مطعمك\n\nأرسل لنا اسم المطعم وعدد الفروع وطريقة الطلب الحالية، ونرد عليك بخطة صفحات وعرض سعر مكتوب.\n\n- **واتساب:** [اطلب عرض سعر لموقع مطعم](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D9%85%D8%B7%D8%B9%D9%85)\n- **صفحة الخدمة:** [تصميم مواقع في القاهرة](/ar/تصميم-مواقع-القاهرة) · [خدمات السيو](/ar/خدمات-سيو)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [تصميم موقع عيادة](/ar/blog/تصميم-موقع-عيادة) · [تحسين سرعة الموقع](/ar/blog/تحسين-سرعة-الموقع) · [أسعار تصميم المواقع في مصر](/ar/blog/اسعار-تصميم-المواقع-مصر)",
+    "category": {
+      "ar": "تصميم وتطوير المواقع",
+      "en": "Web Design & Dev"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "5 دقائق قراءة",
+    "coverImage": "/blog/covers/restaurant-website-ar.webp",
+    "coverAlt": "هاتف يعرض منيو مطعم بصور أطباق وزر طلب برتقالي بجانب طبق ودبوس موقع على خريطة",
+    "focusKeyword": "تصميم موقع مطعم",
+    "secondaryKeywords": [
+      "تصميم منيو مطعم اونلاين",
+      "موقع مطعم بالطلب اونلاين",
+      "حجز طاولة اونلاين",
+      "مطعم على خرائط جوجل"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "تصميم موقع مطعم: المنيو والطلب والحجز | ويب وورك",
+    "seoDescription": "دليل تصميم موقع مطعم أو كافيه في مصر: منيو سهل على الموبايل، طلب عبر واتساب أو تطبيقات التوصيل، حجز طاولة، والظهور في خرائط جوجل.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "هل أحتاج نظام طلب خاص أم يكفي واتساب؟",
+        "answer": "ابدأ بواتساب إن كان عدد الطلبات يمكن لفريقك متابعته. انتقل لنظام طلب خاص عندما يصبح الرد اليدوي سببًا في ضياع الطلبات."
+      },
+      {
+        "question": "هل أضع الأسعار في المنيو؟",
+        "answer": "نعم في الغالب. العميل يقارن بسرعة، وغياب السعر يدفعه للسؤال أو للمغادرة. حدّث الأسعار من لوحة التحكم عند تغييرها."
+      },
+      {
+        "question": "كم يستغرق تصميم موقع مطعم؟",
+        "answer": "يعتمد على عدد الأقسام والفروع ووجود نظام طلب أو حجز وجاهزية الصور والمنيو. موقع بمنيو وطلب واتساب أبسط بكثير من نظام طلب بالدفع."
+      },
+      {
+        "question": "هل يحتاج المطعم نسخة إنجليزية من الموقع؟",
+        "answer": "إن كان المطعم في منطقة سياحية أو يستقبل جاليات أجنبية فنعم. غير ذلك ابدأ بالعربية."
+      },
+      {
+        "question": "هل أحتاج تصويرًا احترافيًا للأطباق؟",
+        "answer": "الصور الحقيقية الجيدة تؤثر في قرار الطلب أكثر من التصميم نفسه. صوّر الأطباق الأكثر مبيعًا على الأقل بإضاءة جيدة."
+      },
+      {
+        "question": "كيف أعرف أن الموقع يجلب طلبات؟",
+        "answer": "تتبّع الضغط على أزرار واتساب والاتصال والحجز وروابط تطبيقات التوصيل في Google Analytics، واسأل العميل كيف وصل إليك."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-86-en",
+    "slug": "manufacturing-website-design",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "Manufacturing Website Design: What Industrial Buyers Need to See",
+    "h1": "Manufacturing Website Design: What Industrial Buyers Need to See",
+    "excerpt": "Manufacturing website design for factories and industrial suppliers in Egypt: catalogues, spec sheets, RFQ forms, export buyers and SEO.",
+    "content": "A procurement manager comparing suppliers rarely calls first. They search, open three or four websites, look for the product range, technical specifications, certifications and production capacity, and shortlist the suppliers who make that easy. Many factories in Egypt still have a homepage with a slideshow and a \"Contact us\" page. That website isn't neutral; it quietly removes you from shortlists.\n\n## Quick answer\n\nA good manufacturing website gives industrial buyers what they need to shortlist you: a structured product catalogue with technical specifications and downloadable datasheets, clear information on capacity, materials, quality certifications and industries served, a request-for-quote form that captures the details sales needs, and proof such as facility photos and project references. For export buyers, add an English (or other language) version written for them, not a literal translation. Pages should be optimised for the product and application terms engineers actually search.\n\n## Who visits a manufacturing website?\n\n| Visitor | What they want | What to give them |\n|---|---|---|\n| Procurement / purchasing | Range, lead times, MOQ, certifications | Catalogue, RFQ form, compliance info |\n| Engineers | Specs, tolerances, materials, drawings | Datasheets, technical tables, CAD on request |\n| Export buyers and agents | Capability, export experience, communication | English pages, logistics info, contact person |\n| Distributors | Terms, territories, support | Distributor page and enquiry form |\n| Job applicants | Roles and working environment | Careers page |\n\n## What pages does a manufacturing website need?\n\n1. **Home:** what you make, for which industries, and one clear call to action (\"Request a quote\").\n2. **Product catalogue:** categories and individual product pages with specs.\n3. **Industries / applications:** how your products serve construction, food, energy, automotive and so on.\n4. **Capabilities:** machinery, processes, capacity, materials, in-house testing.\n5. **Quality and certifications:** list only certifications you hold, with scope and validity.\n6. **Projects / references:** real installations or clients, with permission.\n7. **About and facility:** real photos of the plant, team and location.\n8. **Request for quote:** a focused form.\n9. **Downloads:** catalogues and datasheets.\n\n## How should product pages be structured?\n\nA product page for an industrial buyer should include:\n\n- A descriptive title (type, key spec, material), not just a model code.\n- A short summary of use cases.\n- A specification table with units.\n- Available sizes, finishes, options.\n- Standards the product is tested against, where applicable.\n- Downloadable datasheet (PDF) *in addition to* the HTML specs, so search engines and buyers can read them on the page.\n- Related products and a \"Request a quote for this product\" button that pre-fills the product name.\n\nGoogle's [Product structured data](https://developers.google.com/search/docs/appearance/structured-data/product) is designed for products with offers; for quote-only industrial products, use it carefully and only with information that matches the page.\n\n## What makes a good RFQ form?\n\nAsk what sales actually needs to respond, and nothing more:\n\n- Company, name, email, phone, country.\n- Product or category.\n- Quantity and required delivery date.\n- Specifications or drawing upload.\n- Free-text notes.\n\nRoute enquiries to the right person by product line or country, send an automatic confirmation, and respond quickly. A slow reply to an RFQ often means a lost deal.\n\n## How do you reach export buyers?\n\n- **Write English pages for buyers**, using the terms used in target markets.\n- **Show export readiness:** Incoterms you work with, ports, packaging and documentation you can provide.\n- **Use proper multilingual setup** with separate URLs per language and hreflang where relevant ([Google Search Central](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)).\n- **Make contact easy across time zones:** named contact person, WhatsApp Business and email.\n\nThe U.S. International Trade Administration's [Egypt market overview](https://www.trade.gov/country-commercial-guides/egypt-market-overview) is a useful outside view of how Egypt is positioned for trade. For bilingual setup details, see our guide to [bilingual website design](/blog/bilingual-website-design).\n\n## What about SEO for manufacturers?\n\nIndustrial search is specific. Engineers search for \"stainless steel cable tray 300mm\", \"CNC laser cutting service Egypt\" or \"PVC compound supplier\", not \"best factory\". So:\n\n- Build one page per product family and important application.\n- Use real technical terms and units in headings and tables.\n- Publish helpful content: selection guides, comparison of materials, installation notes.\n- Keep a Google Business Profile for the plant and sales office.\n\nSee [what is SEO](/blog/what-is-seo) and [technical SEO audit](/blog/technical-seo-audit) for the foundations.\n\n## Common mistakes on factory websites\n\n- Catalogue only as a large PDF.\n- Stock photos instead of real plant and product photos.\n- Certifications listed without scope, or ones that have expired.\n- No English version, or an unreviewed machine translation.\n- Contact form that asks for nothing useful, so sales has to start from zero.\n- Slow pages full of uncompressed images.\n\n## How Webwork builds manufacturing websites\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development, with more than 10 years in web design and digital marketing.\n\nWe start with your sales team: who buys, what they ask before quoting, and which products matter most. Then we design a catalogue structure your team can update, product page templates with spec tables, an RFQ flow routed to the right person, and English pages for export buyers. Industrial clients in our portfolio include [Sun Laser CNC](/portfolio/sun-laser-cnc), [Bremco](/portfolio/bremco) and [Chongwei Electric](/portfolio/chongwei-electric).\n\n\n## Talk to us about your factory website\n\nSend us your current website (if any), product range and target markets. We'll suggest a page structure and send a written quote.\n\n- **WhatsApp:** [Ask about a manufacturing website](__WA__?text=Hello%2C%20I%20need%20a%20website%20for%20our%20factory)\n- **Service pages:** [Web design](/services/web-design) · [SEO services](/services/seo-optimization)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [Company website checklist](/blog/company-website-checklist) · [Company profile design](/blog/company-profile-design) · [B2B lead generation](/blog/b2b-lead-generation)",
+    "category": {
+      "ar": "تصميم وتطوير المواقع",
+      "en": "Web Design & Dev"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "6 min read",
+    "coverImage": "/blog/covers/manufacturing-website-en.webp",
+    "coverAlt": "Factory building with gears and a conveyor beside a laptop showing a product catalogue and a request-for-quote form",
+    "focusKeyword": "manufacturing website design",
+    "secondaryKeywords": [
+      "industrial website design",
+      "factory website design",
+      "B2B manufacturer website",
+      "product catalogue website"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "Manufacturing Website Design: What Buyers Need to See",
+    "seoDescription": "Manufacturing website design for factories and industrial suppliers in Egypt: catalogues, spec sheets, RFQ forms, export buyers and SEO.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "Should a manufacturer show prices on the website?",
+        "answer": "Usually not for custom or volume products, because prices depend on quantity, specs and delivery. Show what drives the price and make requesting a quote easy."
+      },
+      {
+        "question": "Is a PDF catalogue enough?",
+        "answer": "No. Keep the PDF for download, but put key specs on HTML pages so buyers can read them on mobile and search engines can index them."
+      },
+      {
+        "question": "Do we need an English website if we sell mostly in Egypt?",
+        "answer": "If you export, sell to multinational companies or want agents abroad, yes. Otherwise start with Arabic and add English when needed."
+      },
+      {
+        "question": "How many products should we add at launch?",
+        "answer": "Start with your most important product families and best-sellers, then add the rest in phases."
+      },
+      {
+        "question": "Can the website connect to our ERP or CRM?",
+        "answer": "Often yes. RFQ forms can send leads to a CRM, and product data can sometimes be synced from your ERP."
+      },
+      {
+        "question": "How do we show quality without overclaiming?",
+        "answer": "List certifications you actually hold with their scope, show your testing equipment and processes, and use real project references with permission."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-75-ar",
+    "slug": "اختيار-الكلمات-المفتاحية",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "كيفية اختيار الكلمات المفتاحية لموقعك: طريقة عملية خطوة بخطوة",
+    "h1": "كيفية اختيار الكلمات المفتاحية لموقعك: طريقة عملية خطوة بخطوة",
+    "excerpt": "طريقة عملية لاختيار الكلمات المفتاحية لموقع شركتك أو متجرك: نية البحث، الأدوات المجانية، الكلمات الطويلة، توزيع الكلمات على الصفحات، والأخطاء الشائعة.",
+    "content": "الخطأ الأشهر في السيو هو اختيار كلمة لأنها \"عليها بحث كثير\". شركة تصميم داخلي في التجمع لا تستفيد كثيرًا من الظهور لكلمة \"ديكور\" العامة التي يبحث عنها طلاب وهواة ومن يريد صورًا للإلهام، لكنها تستفيد جدًا من \"شركة تشطيب شقق في التجمع الخامس\" حتى لو كان البحث عليها أقل. اختيار الكلمات المفتاحية يعني اختيار الأشخاص الذين تريد أن يجدوك.\n\n## الإجابة المختصرة\n\nلاختيار الكلمات المفتاحية: ابدأ بقائمة خدماتك ومنتجاتك كما يصفها العملاء لا كما تسميها داخليًا، ثم وسّعها باقتراحات جوجل وأداة مخطط الكلمات الرئيسية وبيانات Search Console. صنّف كل كلمة حسب نية البحث (معلومة، مقارنة، شراء)، وفضّل الكلمات الأطول والأكثر تحديدًا التي تقترب من قرار الشراء. ثم خصص كلمة رئيسية واحدة لكل صفحة حتى لا تتنافس صفحات موقعك مع بعضها.\n\n## ما هي نية البحث ولماذا هي أهم من حجم البحث؟\n\nنية البحث هي ما يريده الشخص فعلًا من كتابته للكلمة:\n\n| النية | مثال | الصفحة المناسبة |\n|---|---|---|\n| معلوماتية | ما هو السيو | مقال تعليمي |\n| مقارنة | شوبيفاي ولا ووكومرس | مقال مقارنة |\n| تجارية | شركة سيو في القاهرة | صفحة خدمة |\n| شرائية | سعر تصميم موقع متجر | صفحة خدمة بأسعار أو عرض سعر |\n| محلية | مطعم سمك في الإسكندرية | ملف جوجل التجاري وصفحة الفرع |\n\nانظر لنتائج جوجل الأولى لأي كلمة قبل اختيارها: إن كانت كلها مقالات فجوجل يرى النية معلوماتية، وصفحة خدمة لن تنافس بسهولة. وإن كانت صفحات شركات فالنية تجارية.\n\n## ما خطوات اختيار الكلمات المفتاحية؟\n\n### 1. اكتب قائمة البداية\nاكتب كل خدمة ومنتج، ثم اسأل فريق المبيعات وخدمة العملاء: بأي كلمات يسأل العملاء؟ في مصر يكتب الناس كثيرًا بالعامية أو يخلطون العربي بالإنجليزي، مثل \"تصميم لوجو\" و\"عمل ويب سايت\".\n\n### 2. وسّع القائمة\n- **اقتراحات جوجل:** اكتب الكلمة في خانة البحث وسجّل ما يقترحه جوجل.\n- **مخطط الكلمات الرئيسية:** أداة مجانية داخل Google Ads تعطي أفكارًا ونطاقات تقريبية لحجم البحث ([مساعدة Google Ads](https://support.google.com/google-ads/answer/7337243)).\n- **Search Console:** إن كان لديك موقع، تقرير الأداء يعرض الكلمات التي ظهرت لها بالفعل.\n- **أسئلة \"يسأل الناس أيضًا\"** في نتائج جوجل.\n\n### 3. صنّف حسب النية والقيمة\nلكل كلمة اسأل: هل الباحث قريب من الشراء؟ هل أقدم ما يبحث عنه فعلًا؟ ضع الكلمات التجارية لصفحات الخدمات، والمعلوماتية للمقالات.\n\n### 4. فضّل الكلمات الطويلة\n\"تصميم موقع\" عامة جدًا ومنافستها عالية. \"تصميم موقع عيادة أسنان\" أقل بحثًا لكنها أوضح نية وأسهل ترتيبًا، وغالبًا تجلب عملاء أنسب.\n\n### 5. وزّع الكلمات على الصفحات\n| الصفحة | الكلمة الرئيسية | كلمات داعمة |\n|---|---|---|\n| صفحة خدمة تصميم المواقع | تصميم مواقع في القاهرة | شركة تصميم مواقع، عمل موقع شركة |\n| مقال | أسعار تصميم المواقع | تكلفة عمل موقع، سعر موقع ووردبريس |\n| مقال | موقع جاهز أم تصميم خاص | قالب جاهز، تصميم مخصص |\n\nكلمة رئيسية واحدة لكل صفحة. إن استهدفت صفحتان نفس الكلمة، يتشتت جوجل بينهما ويضعف الاثنان.\n\n## كيف تستخدم الكلمة المفتاحية في الصفحة؟\n\n- في عنوان الصفحة (Title) والعنوان الرئيسي H1 بصياغة طبيعية.\n- في أول فقرة وفي بعض العناوين الفرعية حيث يكون ذلك منطقيًا.\n- في رابط الصفحة (Slug) بشكل قصير.\n- في وصف الصفحة (Meta Description) لتشجيع النقر.\n\nلا تكرر الكلمة بشكل مصطنع. جوجل ينصح بكتابة المحتوى للناس أولًا ([Google Search Central](https://developers.google.com/search/docs/fundamentals/creating-helpful-content))، واستخدام الكلمات المرادفة والمرتبطة يساعده على فهم الموضوع أفضل من التكرار.\n\n## ما الأخطاء الشائعة؟\n\n- اختيار كلمات عامة جدًا لموقع جديد بلا قوة.\n- استهداف كلمات بالإنجليزية بينما العملاء يبحثون بالعربية، أو العكس.\n- استهداف نفس الكلمة في أكثر من صفحة.\n- الاعتماد على أرقام حجم البحث وحدها دون فحص نتائج جوجل.\n- نسيان الكلمات المحلية مثل اسم المدينة أو الحي.\n- عدم مراجعة الكلمات بعد أشهر من النشر بناءً على بيانات Search Console.\n\n## كيف تعمل ويب وورك على بحث الكلمات المفتاحية؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nنبدأ بجلسة مع فريقك لفهم الخدمات الأعلى ربحًا وأسئلة العملاء، ثم نبني خريطة كلمات تربط كل كلمة بصفحة واحدة، ونحدد الصفحات التي تحتاج إنشاء أو تعديل، ونتابع الأداء شهريًا في Search Console. لمعرفة ما يدخل في خدمة السيو وتكلفتها راجع [أسعار السيو في مصر](/ar/blog/اسعار-السيو-مصر).\n\n\n## ابدأ خريطة كلماتك\n\nأرسل لنا رابط موقعك وأهم ثلاث خدمات تريد بيعها، ونرسل لك مقترحًا أوليًا للكلمات وتوزيعها على الصفحات.\n\n- **واتساب:** [اطلب خريطة كلمات مفتاحية](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%B7%D8%A9%20%D9%83%D9%84%D9%85%D8%A7%D8%AA%20%D9%85%D9%81%D8%AA%D8%A7%D8%AD%D9%8A%D8%A9%20%D9%84%D9%85%D9%88%D9%82%D8%B9%D9%8A)\n- **صفحة الخدمة:** [خدمات السيو](/ar/خدمات-سيو)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [ما هو السيو](/ar/blog/ما-هو-السيو) · [كتابة مقالات سيو](/ar/blog/كتابة-مقالات-سيو) · [سيو المواقع العربية](/ar/blog/سيو-المواقع-العربية)",
+    "category": {
+      "ar": "السيو والظهور في البحث",
+      "en": "SEO & Growth"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/keyword-research-ar.webp",
+    "coverAlt": "شريط بحث كبير تتفرع منه بطاقات كلمات بأحجام مختلفة متصلة بصفحات موقع",
+    "focusKeyword": "كيفية اختيار الكلمات المفتاحية",
+    "secondaryKeywords": [
+      "البحث عن الكلمات المفتاحية",
+      "نية البحث",
+      "مخطط الكلمات الرئيسية جوجل",
+      "الكلمات المفتاحية الطويلة"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "كيفية اختيار الكلمات المفتاحية لموقعك خطوة بخطوة | ويب وورك",
+    "seoDescription": "طريقة عملية لاختيار الكلمات المفتاحية لموقع شركتك أو متجرك: نية البحث، الأدوات المجانية، الكلمات الطويلة، توزيع الكلمات على الصفحات، والأخطاء الشائعة.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "هل أحتاج أدوات مدفوعة لاختيار الكلمات المفتاحية؟",
+        "answer": "لا في البداية. اقتراحات جوجل ومخطط الكلمات الرئيسية وSearch Console تكفي لمعظم مواقع الشركات الصغيرة والمتوسطة."
+      },
+      {
+        "question": "كم كلمة مفتاحية أستهدف في الصفحة؟",
+        "answer": "كلمة رئيسية واحدة مع عدة كلمات داعمة ومرادفات تخدم نفس النية."
+      },
+      {
+        "question": "هل أستهدف كلمات بالعامية المصرية؟",
+        "answer": "إن كان العملاء يبحثون بها فنعم. استخدمها بشكل طبيعي في العناوين أو الأسئلة الشائعة دون أن تفقد الصفحة احترافيتها."
+      },
+      {
+        "question": "لماذا تختلف أرقام حجم البحث بين الأدوات؟",
+        "answer": "كل أداة تقدّر بطريقتها، والأرقام تقريبية. استخدمها للمقارنة بين الكلمات لا كأرقام دقيقة."
+      },
+      {
+        "question": "متى أغير الكلمات المستهدفة؟",
+        "answer": "بعد ثلاثة إلى ستة أشهر من النشر إن أظهرت Search Console أن الصفحة تظهر لكلمات أخرى أقرب لعملائك."
+      },
+      {
+        "question": "هل الكلمات المفتاحية مهمة مع ظهور إجابات الذكاء الاصطناعي؟",
+        "answer": "نعم، لكن الأهم أصبح تغطية الأسئلة المرتبطة بالموضوع كاملة. راجع الفرق بين SEO وGEO وAEO."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-89-en",
+    "slug": "schema-markup-for-seo",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "Schema Markup for SEO: What to Add, What to Skip, and How to Test It",
+    "h1": "Schema Markup for SEO: What to Add, What to Skip, and How to Test It",
+    "excerpt": "Schema markup for business websites: which structured data types matter, JSON-LD examples, rich results, testing and common mistakes.",
+    "content": "Search engines can read your page, but they still have to guess what parts of it mean. Is \"10:00–22:00\" your opening hours? Is \"4.8\" a rating, a version number or a price? Schema markup, also called structured data, removes the guesswork by describing the page in a standard vocabulary. It won't rescue weak content, but on a good page it can make your results clearer and eligible for enhanced displays.\n\n## Quick answer\n\nSchema markup is code, usually in JSON-LD format, that describes a page's content using the Schema.org vocabulary, such as an organisation, a local business, a product, an article or breadcrumbs. Google uses it to understand pages and to make them eligible for rich results ([Google Search Central](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)). For most business websites, the priorities are Organization or LocalBusiness, BreadcrumbList, Article for blog posts, and Product for e-commerce. Markup must match visible content, and eligibility doesn't guarantee a rich result.\n\n## Why does schema markup matter?\n\n- **Understanding:** it clarifies entities such as your business name, address, products and authors.\n- **Rich results:** eligible pages may show extras such as breadcrumbs, product price and availability, or review stars where allowed.\n- **Consistency for AI and answer engines:** clear, structured facts about your business support accurate summaries. Structured data isn't a shortcut to being cited by AI tools, but consistent facts across your site help. See [what is GEO](/blog/what-is-geo).\n\n## Which schema types should a business website use?\n\n| Page | Schema type | Key properties |\n|---|---|---|\n| Home / About | Organization | name, url, logo, sameAs (social profiles), contactPoint |\n| Contact / branch pages | LocalBusiness (or a subtype) | name, address, telephone, openingHours, geo |\n| Blog posts | Article / BlogPosting | headline, author, datePublished, image |\n| All inner pages | BreadcrumbList | the path from home to the page |\n| Product pages | Product with Offer | name, image, price, priceCurrency, availability |\n| Service pages | Service (optional) | name, provider, areaServed |\n| Events | Event | name, startDate, location |\n\nGoogle documents which properties are required and recommended for each supported type, for example for [LocalBusiness](https://developers.google.com/search/docs/appearance/structured-data/local-business).\n\n## What does JSON-LD look like?\n\nA simplified LocalBusiness example:\n\n```json\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"LocalBusiness\",\n  \"name\": \"Example Company\",\n  \"url\": \"https://example.com\",\n  \"telephone\": \"+20-000-000-0000\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"Street name and number\",\n    \"addressLocality\": \"Cairo\",\n    \"addressCountry\": \"EG\"\n  },\n  \"openingHours\": \"Su-Th 09:00-17:00\"\n}\n```\n\nJSON-LD sits in a script tag and doesn't change how the page looks, which makes it easier to maintain than inline markup. Replace every value with your real details; never publish placeholder data.\n\n## What about FAQ markup?\n\nFAQPage markup is still valid Schema.org, but since August 2023 Google shows FAQ rich results only for well-known, authoritative government and health websites ([Google Search Central](https://developers.google.com/search/blog/2023/08/howto-faq-changes)). For other sites, FAQ sections remain useful for readers and for answer engines; just don't expect FAQ dropdowns in Google results.\n\n## What are the rules you must not break?\n\n- **Mark up only what's visible.** Don't add ratings, prices or FAQs that aren't on the page.\n- **Don't mark up fake or self-written reviews** as third-party reviews.\n- **Keep data current.** Prices, availability and opening hours must match reality.\n- **Use the most specific type** that fits (for example, Dentist or Restaurant instead of generic LocalBusiness when relevant).\n- **One business, consistent details:** name, address and phone should match your Google Business Profile.\n\nMisleading structured data can make a page ineligible for rich results.\n\n## How do you test schema markup?\n\n1. **Rich Results Test (Google):** checks eligibility for Google's rich result types.\n2. **Schema Markup Validator (schema.org):** checks general Schema.org validity.\n3. **Search Console enhancement reports:** show errors and warnings across your site after Google crawls it.\n\nTest templates, not just one page: a product template error affects every product.\n\n## Common mistakes\n\n- Plugins adding duplicate or conflicting schema (two Organization blocks with different names).\n- Product markup on category pages listing many products.\n- Review stars marked up from testimonials the business wrote itself.\n- Breadcrumb markup that doesn't match the visible breadcrumb.\n- Arabic pages with English-only structured data values.\n\n## How Webwork implements structured data\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development.\n\nOn the sites we build, structured data is generated from the same content your team edits, so it stays in sync: Organization and LocalBusiness from company settings, Article and BreadcrumbList on every post, Product on store pages. For existing sites, we audit current markup, remove duplicates and fix errors as part of a [technical SEO audit](/blog/technical-seo-audit). Our own blog articles, including this one, publish Article, BreadcrumbList and FAQPage markup automatically.\n\n\n## Get your structured data right\n\nSend us your website and we'll check your current structured data and list errors and missing opportunities.\n\n- **WhatsApp:** [Ask for a schema review](__WA__?text=Hello%2C%20I%20would%20like%20a%20structured%20data%20review%20of%20my%20website)\n- **Service page:** [SEO services](/services/seo-optimization)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [Topic clusters for SEO](/blog/topic-clusters-seo) · [Google Search Console guide](/blog/google-search-console-guide) · [llms.txt file](/blog/llms-txt)",
+    "category": {
+      "ar": "السيو والظهور في البحث",
+      "en": "SEO & Growth"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/schema-markup-en.webp",
+    "coverAlt": "Code panel with curly-brace JSON blocks connected to a search result card showing stars, breadcrumbs and a business pin",
+    "focusKeyword": "schema markup for SEO",
+    "secondaryKeywords": [
+      "structured data",
+      "schema markup for website",
+      "LocalBusiness schema",
+      "schema markup for AI search"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "Schema Markup for SEO: What to Add and What to Skip",
+    "seoDescription": "Schema markup for business websites: which structured data types matter, JSON-LD examples, rich results, testing and common mistakes.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "Does schema markup improve rankings directly?",
+        "answer": "Google treats structured data mainly as a way to understand content and enable rich results, not as a direct ranking boost. Better understanding and richer results can still improve clicks."
+      },
+      {
+        "question": "Do I need a developer to add schema?",
+        "answer": "On WordPress, SEO plugins handle common types. Custom types or custom sites usually need a developer to add markup to templates."
+      },
+      {
+        "question": "Which format should I use?",
+        "answer": "JSON-LD. Google recommends it where possible, and it's easier to maintain."
+      },
+      {
+        "question": "Can schema markup get my business into AI answers?",
+        "answer": "It helps clarify facts about your business, but being cited depends mostly on having helpful, consistent and trustworthy content."
+      },
+      {
+        "question": "Should Arabic pages have their own structured data?",
+        "answer": "Yes. Use Arabic values on Arabic pages and English values on English pages."
+      },
+      {
+        "question": "How long until rich results appear?",
+        "answer": "After Google recrawls the pages, and only if they're eligible. Rich results are never guaranteed."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-78-ar",
+    "slug": "اعلانات-انستجرام",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "إعلانات انستجرام للشركات في مصر: الأنواع والإعداد والقياس",
+    "h1": "إعلانات انستجرام للشركات في مصر: الأنواع والإعداد والقياس",
+    "excerpt": "دليل إعلانات انستجرام للشركات والمتاجر في مصر: أماكن الظهور (ريلز، ستوري، فيد)، الأهداف، الاستهداف، التصميم، قياس النتائج، وأخطاء الترويج من التطبيق.",
+    "content": "انستجرام منصة بصرية بامتياز: الملابس، الإكسسوارات، المطاعم، الديكور، التجميل، والعقارات تجد فيه جمهورًا مستعدًا للتصفح والشراء. لكن كثيرًا من الشركات تكتفي بالضغط على زر \"ترويج\" لبوست قديم، ثم تستغرب من النتائج. إعلانات انستجرام الفعالة تحتاج هدفًا واضحًا، وتصميمًا مخصصًا لشكل المنصة، وقياسًا يربط الإعلان بالمبيعات.\n\n## الإجابة المختصرة\n\nإعلانات انستجرام تُدار من مدير إعلانات ميتا (نفس أداة إعلانات فيسبوك)، وتظهر في الريلز والستوري والفيد والاستكشاف. للحصول على نتائج: اختر هدفًا يطابق ما تريده (رسائل، زيارات، مبيعات)، وصمم إعلانات عمودية قصيرة بأول ثانيتين قويتين، واستهدف جمهورًا مبنيًا على اهتمامات واضحة أو عملائك الحاليين، واربط الموقع بالبيكسل وواجهة التحويلات لقياس النتائج الحقيقية. زر الترويج من التطبيق أسهل لكنه يعطي تحكمًا أقل.\n\n## أين تظهر إعلانات انستجرام؟\n\n| مكان الظهور | الشكل المناسب | مناسب لـ |\n|---|---|---|\n| الريلز | فيديو عمودي 9:16 قصير | الوصول والتعريف بالمنتج وعرضه أثناء الاستخدام |\n| الستوري | صورة أو فيديو عمودي بملء الشاشة | العروض السريعة، الرسائل، زيارة الموقع |\n| الفيد | صورة مربعة أو عمودية 4:5 أو كاروسيل | عرض المنتجات والتفاصيل |\n| الاستكشاف | صورة أو فيديو | الوصول لجمهور جديد يتصفح المحتوى |\n\nميتا تعرض هذه الأماكن والأشكال في صفحة [إعلانات انستجرام](https://www.facebook.com/business/ads/instagram-ad). يمكنك ترك الأماكن تلقائية، لكن جهّز تصميمًا مناسبًا لكل شكل بدل قص تصميم واحد.\n\n## ما الفرق بين زر الترويج ومدير الإعلانات؟\n\n- **زر الترويج من التطبيق:** سريع ومناسب لتجربة بسيطة، لكن خيارات الاستهداف والأهداف والقياس محدودة.\n- **مدير الإعلانات:** يسمح باختيار الهدف بدقة، واختبار أكثر من إعلان، والجماهير المخصصة، وإعادة الاستهداف، وقياس التحويلات من الموقع.\n\nللشركات التي تنفق ميزانية منتظمة، مدير الإعلانات هو الخيار الصحيح.\n\n## كيف تختار هدف الحملة؟\n\n| ما تريده | الهدف المناسب |\n|---|---|\n| رسائل على الدايركت أو واتساب | التفاعل أو الرسائل |\n| زيارات للموقع | حركة المرور |\n| مبيعات من المتجر | المبيعات مع تتبع الشراء |\n| بيانات عملاء محتملين | العملاء المحتملون (نموذج) |\n| انتشار للعلامة | الوعي أو الوصول |\n\nاختيار الهدف مهم لأن ميتا تعرض الإعلان لمن يُرجح أن يقوم بالفعل الذي اخترته. حملة \"وصول\" لن تجلب مبيعات بنفس كفاءة حملة \"مبيعات\".\n\n## ما الذي يجعل إعلان انستجرام ناجحًا؟\n\n- **أول ثانيتين:** المنتج أو المشكلة تظهر فورًا، لا شعار ومقدمة طويلة.\n- **مصمم للموبايل:** عمودي، نص كبير، ترجمة نصية للفيديو لأن كثيرين يشاهدون بدون صوت.\n- **محتوى يشبه المنصة:** فيديو حقيقي لاستخدام المنتج أو تجربة العميل غالبًا يؤدي أفضل من تصميم إعلاني مصقول.\n- **عرض واضح:** ماذا يحصل العميل؟ بكم؟ ماذا يفعل الآن؟\n- **عدة نسخ:** اختبر 3 إلى 5 تصميمات وأبقِ الأفضل أداءً.\n\nللأفكار والتصميم راجع [تصميم بوستات سوشيال ميديا](/ar/blog/تصميم-بوستات-سوشيال-ميديا).\n\n## كيف تستهدف الجمهور المناسب؟\n\n- **جمهور واسع مع اهتمامات أساسية:** خوارزمية ميتا أصبحت قوية في إيجاد المهتمين إذا كان الإعلان والهدف واضحين.\n- **جماهير مخصصة:** زوار الموقع، المتفاعلون مع الحساب، قوائم العملاء.\n- **جماهير مشابهة:** أشخاص يشبهون عملاءك الحاليين.\n- **الموقع الجغرافي:** إن كنت تخدم مدنًا محددة أو التوصيل محدود.\n\nفي مصر، يقدّر تقرير DataReportal 2025 عدد هويات مستخدمي السوشيال ميديا بنحو 50.7 مليون ([DataReportal](https://datareportal.com/reports/digital-2025-egypt))، لذلك المشكلة نادرًا ما تكون حجم الجمهور، بل وضوح الرسالة والاستهداف.\n\n## كيف تقيس نتائج إعلانات انستجرام؟\n\n- **الرسائل:** عدد المحادثات الجديدة، وكم منها تحول لطلب.\n- **المتجر:** ركّب بيكسل ميتا واربطه بواجهة التحويلات (Conversions API) حتى تُسجل المشتريات بدقة أعلى ([مساعدة ميتا](https://www.facebook.com/business/help/2041148702652965)).\n- **التكلفة الحقيقية:** تكلفة الطلب أو العميل، لا تكلفة الإعجاب أو المشاهدة.\n\nالتفاصيل في [قياس عائد التسويق](/ar/blog/قياس-عائد-التسويق)، ولأسباب ضعف النتائج راجع [لماذا لا تجلب إعلانات فيسبوك عملاء](/ar/blog/لماذا-لا-تجلب-اعلانات-فيسبوك-عملاء)، فأغلب الأسباب تنطبق على انستجرام.\n\n## كيف تعمل ويب وورك على إعلانات انستجرام؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nنبدأ بتحديد الهدف ومسار العميل بعد الضغط على الإعلان (دايركت، واتساب، أو الموقع)، ثم نجهز تصميمات مناسبة لكل مكان ظهور، ونضبط البيكسل وواجهة التحويلات، ونختبر عدة نسخ ونقلل الإنفاق على الضعيف. ونرسل تقريرًا دوريًا بالتكلفة لكل نتيجة فعلية.\n\n\n## ابدأ إعلانات انستجرام\n\nأرسل لنا حسابك ونوع منتجك والنتيجة التي تريدها، ونقترح عليك خطة حملة وميزانية تجريبية.\n\n- **واتساب:** [اطلب خطة إعلانات انستجرام](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%86%D8%B3%D8%AA%D8%AC%D8%B1%D8%A7%D9%85)\n- **صفحة الخدمة:** [إدارة إعلانات فيسبوك وجوجل](/ar/ادارة-اعلانات-فيسبوك-جوجل)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [إعلانات تيك توك](/ar/blog/اعلانات-تيك-توك) · [حملات إعادة الاستهداف](/ar/blog/حملات-اعادة-الاستهداف) · [إدارة صفحات السوشيال ميديا](/ar/blog/ادارة-صفحات-السوشيال-ميديا)",
+    "category": {
+      "ar": "التسويق الرقمي",
+      "en": "Digital Marketing"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/instagram-ads-ar.webp",
+    "coverAlt": "هاتف يعرض ريلز إعلاني عمودي بجانب ستوري وبوست مربع ومؤشرات أداء بألوان بنفسجية وبرتقالية",
+    "focusKeyword": "اعلانات انستجرام",
+    "secondaryKeywords": [
+      "اعلانات instagram",
+      "مدير اعلانات انستقرام",
+      "اعلانات الريلز",
+      "اعلانات الستوري"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "إعلانات انستجرام للشركات في مصر: الأنواع والإعداد | ويب وورك",
+    "seoDescription": "دليل إعلانات انستجرام للشركات والمتاجر في مصر: أماكن الظهور (ريلز، ستوري، فيد)، الأهداف، الاستهداف، التصميم، قياس النتائج، وأخطاء الترويج من التطبيق.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "هل إعلانات انستجرام منفصلة عن فيسبوك؟",
+        "answer": "لا. الاثنان يُداران من مدير إعلانات ميتا، ويمكن عرض نفس الحملة على المنصتين أو اختيار انستجرام فقط."
+      },
+      {
+        "question": "ما أقل ميزانية لإعلانات انستجرام؟",
+        "answer": "يمكن البدء بميزانية صغيرة للتجربة، لكن الميزانية يجب أن تكفي لجمع نتائج كافية لاتخاذ قرار. راجع تكلفة إعلانات فيسبوك في مصر."
+      },
+      {
+        "question": "هل الريلز أفضل من الستوري؟",
+        "answer": "يعتمد على المنتج والهدف. الريلز قوي في الوصول والتعريف، والستوري جيد للعروض والرسائل السريعة. اختبر الاثنين."
+      },
+      {
+        "question": "هل أحتاج حساب انستجرام نشط لعمل إعلانات؟",
+        "answer": "يفضل ذلك، لأن الناس يزورون الحساب قبل الشراء. حساب فارغ يضعف الثقة حتى لو كان الإعلان جيدًا."
+      },
+      {
+        "question": "لماذا الإعجابات كثيرة والمبيعات قليلة؟",
+        "answer": "غالبًا لأن هدف الحملة تفاعل لا مبيعات، أو لأن الخطوة بعد الإعلان (الرد، الموقع، السعر) فيها مشكلة."
+      },
+      {
+        "question": "هل يمكن الإعلان لمنتجات من الموقع مباشرة؟",
+        "answer": "نعم، عبر كتالوج منتجات مربوط بالمتجر وإعلانات ديناميكية تعرض المنتجات التي شاهدها العميل."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-93-en",
+    "slug": "meta-conversions-api",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "Meta Conversions API: What It Is and How to Set It Up",
+    "h1": "Meta Conversions API: What It Is and How to Set It Up",
+    "excerpt": "Meta Conversions API explained: why it matters alongside the Pixel, setup options, deduplication, and sending CRM lead outcomes.",
+    "content": "If you run Facebook and Instagram ads to a website, you probably rely on the Meta Pixel to tell the ad system who bought or submitted a form. But browser-based tracking misses events: ad blockers, browser privacy features, slow pages and users closing the tab before the pixel fires. When Meta sees fewer conversions than really happened, it reports worse results and optimises on incomplete data. The Conversions API is Meta's way to close that gap.\n\n## Quick answer\n\nThe Meta Conversions API (CAPI) sends conversion events from your server, website platform or CRM directly to Meta, instead of only from the visitor's browser. Meta recommends using it together with the Pixel ([Meta Business Help](https://www.facebook.com/business/help/2041148702652965)). Both send the same events with a shared event ID so Meta can deduplicate them. Setup options include partner integrations (Shopify, WooCommerce plugins), the Conversions API Gateway, Google Tag Manager server-side, or a direct developer integration. It can also send offline outcomes, such as a lead becoming a customer in your CRM.\n\n## Why is the Pixel alone not enough?\n\n| Problem | Effect |\n|---|---|\n| Ad blockers and privacy features | Some browser events never reach Meta |\n| Users leave before the pixel loads | Missed purchases or leads |\n| Conversions happen offline | Sale closes on WhatsApp or in-store; the pixel never sees it |\n| Long sales cycles | The valuable event (contract) happens weeks after the click |\n\nFewer recorded conversions means higher reported cost per result and weaker optimisation. That's especially relevant in [retargeting](/ar/blog/حملات-اعادة-الاستهداف) and lead generation campaigns.\n\n## How does the Conversions API work?\n\n1. A visitor performs an action (purchase, lead, add to cart).\n2. Your server or platform sends an event to Meta with event name, time, value, and customer information parameters that are **hashed** before sending (such as email or phone).\n3. The Pixel sends the same event from the browser.\n4. Both carry the same `event_id`, so Meta counts it once ([developer docs](https://developers.facebook.com/docs/marketing-api/conversions-api)).\n\n## What are the setup options?\n\n| Option | Best for | Effort |\n|---|---|---|\n| Platform integration (Shopify, WooCommerce and others) | Stores on supported platforms | Low |\n| Conversions API Gateway | Businesses wanting a managed setup without custom code | Low to medium |\n| Server-side Google Tag Manager | Teams already using GTM | Medium |\n| Direct API integration | Custom websites, CRMs, apps | Higher, needs a developer |\n\nStart with your platform's native integration if one exists, then check event quality in Events Manager.\n\n## What is deduplication and why does it matter?\n\nIf the Pixel and server both send a purchase without a shared ID, Meta may count two purchases. Deduplication uses `event_name` plus `event_id` to merge them ([Meta for Developers](https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events)). Check in Events Manager that deduplication is working; inflated conversions are as misleading as missing ones.\n\n## Can you send CRM and WhatsApp outcomes?\n\nYes, and this is where CAPI gets powerful for lead-based businesses in Egypt. Example for real estate or B2B:\n\n1. Someone submits a lead form from an ad.\n2. Sales qualifies them in the CRM, or the conversation happens on WhatsApp.\n3. When the lead becomes \"qualified\" or \"customer\", your CRM sends that event to Meta through the Conversions API.\n4. Meta can optimise for people more likely to become qualified leads, not just people who fill forms.\n\nSee [real estate marketing](/ar/blog/التسويق-العقاري-الالكتروني) (Arabic) and [B2B lead generation](/blog/b2b-lead-generation) for how this fits into the funnel.\n\n## How do you check event quality?\n\nIn Events Manager:\n\n- **Event match quality:** how well customer information helps Meta match events to accounts. Sending more of the allowed hashed parameters (email, phone, external ID) usually improves it.\n- **Deduplication:** confirm browser and server events are merged.\n- **Event volume:** compare with your actual orders or leads.\n- **Diagnostics:** fix warnings about missing parameters or delays.\n\n## What about privacy?\n\n- Hash customer information before sending, as Meta's documentation requires.\n- Send only what you're permitted to under your privacy policy and applicable law.\n- Respect consent choices where required.\n- Update your privacy policy to explain advertising measurement.\n\n## Common mistakes\n\n- Sending server events without event IDs, causing double counting.\n- Different event names in Pixel and server (`Purchase` vs `purchase_complete`).\n- Missing value and currency on purchase events.\n- Testing in production without the Test Events tool.\n- Setting it up once and never checking diagnostics again.\n\n## How Webwork sets up Conversions API\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development.\n\nFor stores, we connect the platform's Conversions API integration and verify deduplication and event match quality. For lead-based businesses, we connect forms and CRM stages so Meta learns which leads turn into customers. Combined with [GA4 setup](/blog/ga4-setup-guide) and [Google Ads conversion tracking](/blog/google-ads-conversion-tracking), this gives you consistent measurement across channels.\n\n\n## Improve your Meta tracking\n\nTell us your website platform and how leads or sales are recorded, and we'll recommend the right Conversions API setup.\n\n- **WhatsApp:** [Ask about Conversions API](__WA__?text=Hello%2C%20I%20need%20help%20setting%20up%20Meta%20Conversions%20API)\n- **Service pages:** [Media buying](/services/media-buying) · [Digital marketing](/services/digital-marketing)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [Why Facebook ads don't convert](/blog/why-facebook-ads-dont-convert) · [Facebook ads cost in Egypt](/blog/facebook-ads-cost-egypt) · [GA4 setup guide](/blog/ga4-setup-guide)",
+    "category": {
+      "ar": "التسويق الرقمي",
+      "en": "Digital Marketing"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/meta-conversions-api-en.webp",
+    "coverAlt": "Browser pixel icon and a server rack both sending event arrows to an ads platform, merging into one verified conversion",
+    "focusKeyword": "Meta Conversions API",
+    "secondaryKeywords": [
+      "Conversions API setup",
+      "Meta Pixel and CAPI",
+      "event deduplication",
+      "Conversions API for CRM"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "Meta Conversions API: What It Is and How to Set It Up",
+    "seoDescription": "Meta Conversions API explained: why it matters alongside the Pixel, setup options, deduplication, and sending CRM lead outcomes.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "Does the Conversions API replace the Pixel?",
+        "answer": "No. Meta recommends using both together, with deduplication."
+      },
+      {
+        "question": "Is the Conversions API free?",
+        "answer": "Meta doesn't charge for the API itself. Costs come from the setup work or any server or gateway hosting you use."
+      },
+      {
+        "question": "Will CAPI lower my cost per result?",
+        "answer": "It can improve measurement and optimisation, which often helps performance, but results depend on your offer, creative and targeting too."
+      },
+      {
+        "question": "Do I need a developer?",
+        "answer": "Not if your platform has a native integration or you use the Gateway. Custom sites and CRM integrations usually need one."
+      },
+      {
+        "question": "Can I send WhatsApp sales to Meta?",
+        "answer": "Yes, if you record them in a system that can send events, such as a CRM, with the information needed for matching."
+      },
+      {
+        "question": "How do I know it's working?",
+        "answer": "Use the Test Events tool, then compare event counts in Events Manager with your real orders or leads."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-73-ar",
+    "slug": "اختيار-استضافة-المواقع",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "أفضل استضافة مواقع: كيف تختار الاستضافة المناسبة لموقعك؟",
+    "h1": "أفضل استضافة مواقع: كيف تختار الاستضافة المناسبة لموقعك؟",
+    "excerpt": "كيف تختار أفضل استضافة لموقعك في مصر: أنواع الاستضافة، المواصفات المهمة، موقع السيرفر، النسخ الاحتياطي والأمان، والأخطاء الشائعة.",
+    "content": "سؤال \"ما أفضل استضافة؟\" ليس له إجابة واحدة. الاستضافة المناسبة لموقع شركة صغيرة من خمس صفحات تختلف عن استضافة متجر إلكتروني فيه آلاف المنتجات وحملات إعلانية تجلب زيارات مفاجئة. هذا الدليل يساعدك تختار على أساس احتياج موقعك، لا على أساس الإعلان الأعلى صوتًا أو السعر الأقل.\n\n## الإجابة المختصرة\n\nاختر الاستضافة حسب نوع موقعك وحجم زياراته: الاستضافة المشتركة تكفي غالبًا لمواقع الشركات الصغيرة، بينما تحتاج المتاجر والمواقع كثيرة الزيارات إلى استضافة VPS أو سحابية بموارد مضمونة. أهم المعايير هي سرعة السيرفر وقربه من جمهورك، والنسخ الاحتياطي التلقائي، وشهادة SSL، والدعم الفني الفعلي، وسهولة التوسع لاحقًا. لا تحكم بالسعر وحده، فالاستضافة الرخيصة جدًا تظهر تكلفتها في البطء والتوقف.\n\n## ما أنواع استضافة المواقع؟\n\n| النوع | ما هو | مناسب لـ | ملاحظات |\n|---|---|---|---|\n| مشتركة (Shared) | موقعك يشارك سيرفرًا مع مواقع كثيرة | مواقع الشركات الصغيرة والمدونات | أرخص، لكن أداؤك يتأثر بجيرانك |\n| ووردبريس مُدارة | استضافة مُهيأة لووردبريس مع تحديثات ونسخ احتياطي | مواقع ووردبريس المهمة | أغلى من المشتركة، وأقل مجهودًا |\n| VPS | جزء مخصص من سيرفر بموارد مضمونة | المتاجر والمواقع المتوسطة | يحتاج إدارة تقنية أو خدمة مُدارة |\n| سحابية (Cloud) | موارد قابلة للتوسع حسب الحاجة | المواقع ذات الزيارات المتغيرة | مرنة، والتكلفة تتغير مع الاستهلاك |\n| سيرفر مخصص | سيرفر كامل لك | المواقع الكبيرة جدًا | تكلفة وإدارة أعلى |\n\n## ما المواصفات التي تهمك فعلًا؟\n\n- **نوع التخزين:** أقراص SSD أو NVMe أسرع بوضوح من الأقراص التقليدية.\n- **الذاكرة والمعالج:** مهمة للمتاجر ولوحات التحكم أكثر من مواقع الصفحات الثابتة.\n- **موقع السيرفر:** كلما كان أقرب لجمهورك كان أسرع في الاستجابة. استخدام شبكة توزيع محتوى (CDN) يقلل أثر المسافة.\n- **إصدار PHP وقاعدة البيانات:** الإصدارات الحديثة أسرع وأكثر أمانًا، وووردبريس يوصي بتحديثها ([WordPress](https://developer.wordpress.org/advanced-administration/security/hardening/)).\n- **SSL مجاني:** أساسي اليوم لكل موقع.\n- **البريد الإلكتروني:** هل البريد مع الاستضافة أم على خدمة منفصلة؟ فصل البريد غالبًا أفضل للاعتمادية.\n\n\"مساحة غير محدودة\" و\"زيارات غير محدودة\" عبارات تسويقية غالبًا، فاقرأ سياسة الاستخدام العادل لتعرف الحدود الحقيقية.\n\n## هل الاستضافة تؤثر على السيو؟\n\nبشكل غير مباشر نعم. الاستضافة البطيئة ترفع زمن استجابة السيرفر، وهذا يؤخر ظهور المحتوى ويؤثر على مؤشرات تجربة الصفحة التي يقيسها جوجل، ومنها أن يظهر أكبر عنصر في الصفحة خلال 2.5 ثانية ([web.dev](https://web.dev/articles/vitals)). والتوقف المتكرر قد يمنع جوجل من الزحف للموقع. يمكنك قياس سرعة موقعك الحالي على [PageSpeed Insights](https://pagespeed.web.dev/)، وراجع [تحسين سرعة الموقع](/ar/blog/تحسين-سرعة-الموقع) لبقية العوامل.\n\n## ماذا عن الأمان والنسخ الاحتياطي؟\n\nاسأل مزود الاستضافة قبل الشراء:\n\n1. هل يوجد نسخ احتياطي يومي تلقائي؟ وكم يومًا يحتفظ به؟\n2. هل يمكنني استرجاع نسخة بنفسي أم أحتاج تذكرة دعم؟\n3. هل توجد حماية من البرمجيات الخبيثة وجدار حماية؟\n4. هل كل موقع معزول عن المواقع الأخرى على نفس الحساب؟\n\nولا تعتمد على نسخ الاستضافة وحدها. احتفظ بنسخة خارجية دورية في مكان آخر. للتفاصيل راجع [حماية الموقع من الاختراق](/ar/blog/حماية-الموقع-من-الاختراق).\n\n## استضافة مصرية أم خارجية؟\n\n| المعيار | استضافة محلية | استضافة عالمية |\n|---|---|---|\n| الدفع | بالجنيه غالبًا وبطرق محلية | بالدولار غالبًا ببطاقة دولية |\n| الدعم | بالعربية وفي نفس التوقيت | قد يكون بالإنجليزية فقط |\n| مواقع السيرفرات | تختلف؛ اسأل أين السيرفر فعلًا | خيارات كثيرة بينها أوروبا والشرق الأوسط |\n| التوسع | يختلف حسب المزود | غالبًا أسهل في السحابية الكبيرة |\n\nاسأل دائمًا عن موقع السيرفر الفعلي، فبعض المزودين المحليين يعيدون بيع سيرفرات في الخارج، وهذا ليس عيبًا لكن يجب أن تعرفه.\n\n## ما الأخطاء الشائعة عند اختيار الاستضافة؟\n\n- تسجيل الدومين والاستضافة باسم المبرمج أو الوكالة بدل اسم الشركة.\n- عدم حفظ بيانات الدخول في مكان آمن داخل الشركة.\n- اختيار أرخص باقة لمتجر إلكتروني ثم الشكوى من البطء وقت العروض.\n- تجاهل تجديد الاستضافة والدومين حتى يتوقف الموقع.\n- عدم اختبار استرجاع النسخة الاحتياطية ولو مرة.\n\n## كيف تساعدك ويب وورك؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nعند تنفيذ موقع نرشح الاستضافة المناسبة لحجمه وميزانيته، ونسجل الحسابات باسم شركتك، ونضبط SSL والنسخ الاحتياطي وأدوات المراقبة قبل الإطلاق. وإن كان موقعك الحالي بطيئًا نراجع إن كانت المشكلة في الاستضافة أم في الموقع نفسه قبل اقتراح النقل.\n\n\n## اختر الاستضافة المناسبة\n\nأرسل لنا رابط موقعك ونوعه وعدد زياراته التقريبي، ونرشح لك نوع الاستضافة المناسب.\n\n- **واتساب:** [اسأل عن استضافة موقعك](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%B6%D8%A7%D9%81%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%D9%8A)\n- **صفحة الخدمة:** [تصميم مواقع في القاهرة](/ar/تصميم-مواقع-القاهرة)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [تحسين سرعة الموقع](/ar/blog/تحسين-سرعة-الموقع) · [ووردبريس أم برمجة خاصة](/ar/blog/ووردبريس-ام-برمجة-خاصة) · [حماية الموقع من الاختراق](/ar/blog/حماية-الموقع-من-الاختراق)",
+    "category": {
+      "ar": "تصميم وتطوير المواقع",
+      "en": "Web Design & Dev"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/web-hosting-ar.webp",
+    "coverAlt": "خوادم بإضاءة زرقاء متصلة بسحابة ومؤشر سرعة ودرع حماية برتقالي",
+    "focusKeyword": "افضل استضافة مواقع",
+    "secondaryKeywords": [
+      "افضل استضافة مواقع مصرية",
+      "انواع استضافة المواقع",
+      "استضافة مشتركة ام سحابية",
+      "استضافة ووردبريس"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "أفضل استضافة مواقع: كيف تختار الاستضافة المناسبة | ويب وورك",
+    "seoDescription": "كيف تختار أفضل استضافة لموقعك في مصر: أنواع الاستضافة، المواصفات المهمة، موقع السيرفر، النسخ الاحتياطي والأمان، والأخطاء الشائعة.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "ما أفضل استضافة لموقع شركة صغيرة؟",
+        "answer": "استضافة مشتركة جيدة أو ووردبريس مُدارة تكفي غالبًا، بشرط أن تكون بأقراص SSD ونسخ احتياطي يومي ودعم سريع."
+      },
+      {
+        "question": "متى أنتقل إلى VPS أو استضافة سحابية؟",
+        "answer": "عندما يصبح الموقع بطيئًا رغم تحسينه، أو عند إطلاق متجر بزيارات كبيرة أو حملات إعلانية تجلب ضغطًا مفاجئًا."
+      },
+      {
+        "question": "هل نقل الاستضافة يضر السيو؟",
+        "answer": "النقل الصحيح دون تغيير الروابط لا يضر عادة. المهم تجنب التوقف ونقل كل الملفات وقاعدة البيانات واختبار الموقع قبل تحويل الدومين."
+      },
+      {
+        "question": "هل أحتاج CDN؟",
+        "answer": "إن كان جمهورك موزعًا جغرافيًا أو موقعك مليئًا بالصور فغالبًا يفيد. وكثير من خدمات CDN لها خطط مجانية مناسبة للبداية."
+      },
+      {
+        "question": "هل البريد الإلكتروني يجب أن يكون على نفس الاستضافة؟",
+        "answer": "ليس ضروريًا. فصل البريد على خدمة متخصصة يحميه إن تعطلت الاستضافة ويحسن وصول الرسائل."
+      },
+      {
+        "question": "من يجب أن يملك حساب الاستضافة؟",
+        "answer": "شركتك دائمًا، مع إعطاء صلاحيات للمطور. هذا يحميك إن تغير المطور أو الوكالة."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-91-en",
+    "slug": "google-search-console-guide",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "Google Search Console Guide for Business Owners",
+    "h1": "Google Search Console Guide for Business Owners",
+    "excerpt": "How to use Google Search Console: setup, performance report, page indexing, Core Web Vitals, security issues and a monthly checklist.",
+    "content": "If you have a website and you're not using Google Search Console, you're missing the only free source of data that shows how Google itself sees your site: which searches you appear for, which pages are indexed, and what's broken. You don't need to be technical to get value from it. This guide covers the reports that matter for a business owner and a simple monthly routine.\n\n## Quick answer\n\nGoogle Search Console is a free Google tool that shows how your site performs in Google Search: the queries that trigger your pages, impressions, clicks and average position, which pages are indexed or excluded and why, Core Web Vitals, mobile usability issues, security problems and manual actions ([Search Console Help](https://support.google.com/webmasters/answer/9128668)). Verify your domain, submit your sitemap, then review the Performance and Page indexing reports monthly. It complements Google Analytics, which shows what visitors do after they arrive.\n\n## How do you set up Search Console?\n\n1. Go to Search Console and add a property.\n2. Choose **Domain property** if you can add a DNS record: it covers all subdomains and both http/https.\n3. Verify ownership (DNS record for domain properties; HTML file or tag for URL-prefix properties).\n4. Submit your XML sitemap under **Sitemaps**.\n5. Add team members with appropriate permissions rather than sharing one login.\n\nMake sure the property is owned by a company account, not only by a former developer or agency.\n\n## What does the Performance report tell you?\n\n| Metric | Meaning |\n|---|---|\n| Impressions | How many times your pages appeared in results |\n| Clicks | How many times someone clicked through |\n| CTR | Clicks divided by impressions |\n| Average position | Your average ranking for those impressions |\n\nUseful ways to read it:\n\n- **Queries tab:** the real words people use. Often different from the keywords you assumed. Feed them into [topic clusters](/blog/topic-clusters-seo).\n- **Pages tab:** which pages bring search traffic, and which get none.\n- **High impressions, low CTR:** your title or description isn't compelling, or the page doesn't match intent. Rewrite the title and meta description.\n- **Position 8–20:** pages close to page one; improving content and internal links here often pays off fastest.\n- **Compare date ranges:** spot drops after a site change or redesign. See [website redesign without losing SEO](/blog/website-redesign-without-losing-seo).\n\n## How do you read the Page indexing report?\n\nThis report shows which pages Google indexed and why others aren't indexed. Common reasons:\n\n| Status | What it usually means | Action |\n|---|---|---|\n| Crawled – currently not indexed | Google saw it but didn't find it valuable enough yet | Improve content, add internal links |\n| Discovered – currently not indexed | Google knows the URL but hasn't crawled it | Internal links, sitemap, be patient |\n| Duplicate without user-selected canonical | Similar pages exist | Set canonicals or merge pages |\n| Not found (404) | Broken or deleted URLs | Redirect if they had value or links |\n| Excluded by noindex | A noindex tag is present | Check it's intentional |\n| Page with redirect | URL redirects elsewhere | Normal if intended |\n\nNot every excluded page is a problem. Focus on important pages that should be indexed but aren't. Use **URL inspection** to check a specific page and request indexing after important updates.\n\n## What other reports matter?\n\n- **Core Web Vitals:** groups URLs as good, need improvement or poor based on real-user data. \"Good\" means LCP within 2.5 s, INP at or under 200 ms and CLS at or under 0.1 ([web.dev](https://web.dev/articles/vitals)).\n- **HTTPS:** confirms pages are served securely.\n- **Enhancements:** errors in structured data such as breadcrumbs or products. See [schema markup for SEO](/blog/schema-markup-for-seo).\n- **Links:** top linking sites and most-linked pages.\n- **Security issues and Manual actions:** should be empty. If not, act immediately.\n\n## Search Console vs Google Analytics\n\n| | Search Console | Google Analytics (GA4) |\n|---|---|---|\n| Focus | Before the click: visibility in Google Search | After the click: behaviour on your site |\n| Data | Queries, impressions, positions, indexing | Sessions, engagement, conversions, all channels |\n| Best for | SEO health and opportunities | Measuring marketing results |\n\nUse both, and link them. Our [GA4 setup guide](/blog/ga4-setup-guide) covers the analytics side ([Analytics Help](https://support.google.com/analytics/answer/9304153)).\n\n## A monthly Search Console checklist\n\n1. Performance: compare last 28 days with the previous period and the same period last year.\n2. Note top rising and falling queries and pages.\n3. Find pages with high impressions and low CTR; rewrite titles.\n4. Page indexing: check important pages are indexed.\n5. Core Web Vitals: any new poor URLs?\n6. Enhancements: any new structured data errors?\n7. Security and Manual actions: confirm both are clear.\n8. Write down actions and check their effect next month.\n\n## How Webwork uses Search Console\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development.\n\nEvery site we launch is verified in Search Console under the client's own account, with the sitemap submitted from day one. Our monthly SEO reports are built on Search Console data: queries gained and lost, pages to improve, indexing issues fixed, and what we'll change next. See [how to choose an SEO company in Egypt](/blog/choose-seo-company-egypt) for what a good SEO report should include.\n\n\n## Get help reading your data\n\nShare access to your Search Console property and we'll walk you through what's working, what's broken and what to fix first.\n\n- **WhatsApp:** [Ask for a Search Console review](__WA__?text=Hello%2C%20I%20would%20like%20a%20Google%20Search%20Console%20review)\n- **Service page:** [SEO services](/services/seo-optimization)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [Technical SEO audit](/blog/technical-seo-audit) · [How long does SEO take?](/blog/how-long-does-seo-take) · [GA4 setup guide](/blog/ga4-setup-guide)",
+    "category": {
+      "ar": "السيو والظهور في البحث",
+      "en": "SEO & Growth"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/google-search-console-en.webp",
+    "coverAlt": "Dashboard with a clicks and impressions line chart, a list of search queries and green and red indexing status bars",
+    "focusKeyword": "Google Search Console guide",
+    "secondaryKeywords": [
+      "how to use Google Search Console",
+      "Search Console performance report",
+      "page indexing report",
+      "Google Search Console vs Google Analytics"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "Google Search Console Guide for Business Owners (2026)",
+    "seoDescription": "How to use Google Search Console: setup, performance report, page indexing, Core Web Vitals, security issues and a monthly checklist.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "Is Google Search Console free?",
+        "answer": "Yes, it's free for any site owner who verifies ownership."
+      },
+      {
+        "question": "Why don't Search Console clicks match Google Analytics sessions?",
+        "answer": "They measure different things in different ways: clicks from Google Search vs sessions from all sources, with different tracking and privacy filtering."
+      },
+      {
+        "question": "Should I request indexing for every new page?",
+        "answer": "Not necessary for normal pages if your sitemap and internal links are working. Use it for important new or updated pages."
+      },
+      {
+        "question": "Why is my average position going down while clicks go up?",
+        "answer": "Often because you're appearing for more queries, including some where you rank lower, which lowers the average."
+      },
+      {
+        "question": "What should I do if I see a manual action?",
+        "answer": "Read the description, fix the issue it names (for example unnatural links or spam), then submit a reconsideration request."
+      },
+      {
+        "question": "How long does Search Console keep data?",
+        "answer": "Performance data covers a limited historical window, so export important reports regularly if you want long-term records."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-81-ar",
+    "slug": "التسويق-العقاري-الالكتروني",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "التسويق العقاري الإلكتروني في مصر: دليل عملي للمطورين والوسطاء",
+    "h1": "التسويق العقاري الإلكتروني في مصر: دليل عملي للمطورين والوسطاء",
+    "excerpt": "كيف تسوق مشروعًا عقاريًا أونلاين في مصر: الجمهور، الإعلانات والنماذج، صفحات الهبوط، الجولات 360، متابعة العملاء المحتملين، وقياس تكلفة البيعة.",
+    "content": "السوق العقاري في مصر يعتمد كثيرًا على الإعلانات الرقمية: حملات على فيسبوك وانستجرام ونماذج تسجيل تجمع مئات الأرقام يوميًا. والشكوى الأشهر واحدة: \"الأرقام كتير بس مفيش بيع\". المشكلة غالبًا ليست في الإعلان وحده، بل في الرحلة كلها: من يرى الإعلان، وماذا يحدث بعد التسجيل، ومتى يتصل فريق المبيعات، وكيف تقاس النتيجة.\n\n## الإجابة المختصرة\n\nالتسويق العقاري الإلكتروني الناجح يبدأ بتحديد الجمهور الحقيقي للمشروع (سكن أول، استثمار، مصريون بالخارج)، ثم رسالة واضحة عن الموقع والمساحات ونظام السداد، وإعلانات تقود لنموذج أو صفحة هبوط بأسئلة تفلتر الجادين، مع متابعة سريعة من المبيعات خلال دقائق أو ساعات. أدوات مثل الجولات الافتراضية 360 والفيديو تساعد المشتري على اتخاذ قرار المعاينة. والأهم قياس تكلفة المعاينة والتعاقد، لا تكلفة الرقم فقط.\n\n## من هو جمهور مشروعك العقاري؟\n\n| الشريحة | ما يهمها | الرسالة المناسبة |\n|---|---|---|\n| سكن أول للعائلات | المدارس، الخدمات، الأمان، القسط الشهري | الحياة اليومية في الكمبوند ونظام السداد |\n| مستثمر | العائد المتوقع، الموقع، سمعة المطور | موقع المشروع ومرحلة التسليم وسجل المطور |\n| مصريون بالخارج | الثقة، المتابعة عن بعد، التسليم | جولات افتراضية، تحديثات إنشاء، تواصل سهل |\n| مصيف أو عطلات | القرب من البحر، الإيجار الموسمي | التجربة والمكان والخدمات |\n\nنفس المشروع قد يحتاج رسائل وإعلانات مختلفة لكل شريحة. إعلان واحد للجميع يجلب أرقامًا كثيرة غير مناسبة.\n\n## ما القنوات الأنسب للتسويق العقاري؟\n\n- **إعلانات ميتا (فيسبوك وانستجرام):** وصول واسع ونماذج تسجيل سهلة. في مصر يقدّر DataReportal نحو 50.7 مليون هوية مستخدم على السوشيال ميديا في 2025 ([DataReportal](https://datareportal.com/reports/digital-2025-egypt)).\n- **إعلانات بحث جوجل:** تلتقط من يبحث بالفعل عن \"شقق في التجمع\" أو اسم الكمبوند.\n- **يوتيوب والفيديو:** جولات في المشروع والموقع ولقاءات مع فريق المطور.\n- **الموقع وصفحات الهبوط:** المرجع الرسمي بالتفاصيل والمخططات.\n- **واتساب:** قناة المتابعة الرئيسية بعد التسجيل.\n- **ملف جوجل التجاري لمركز المبيعات:** للظهور في الخرائط ([مساعدة جوجل](https://support.google.com/business/answer/6218037)).\n\n## لماذا الأرقام كثيرة والمبيعات قليلة؟\n\n1. **نماذج سهلة جدًا:** النموذج الفوري بالبيانات المعبأة تلقائيًا يجمع أرقامًا كثيرة، بعضها ضغط بالخطأ.\n2. **غياب سؤال تأهيلي:** لا يوجد سؤال عن الميزانية أو نوع الوحدة أو موعد الشراء.\n3. **متابعة متأخرة:** الاتصال بعد يومين، والعميل نسي أو تكلم مع مطور آخر.\n4. **رسالة غير واضحة:** \"أقل مقدم\" دون موقع واضح أو سعر تقريبي يجذب فضوليين.\n5. **عدم ربط النتيجة بالإعلان:** لا أحد يعرف أي إعلان جاء منه العميل الذي اشترى.\n\n## كيف تبني حملة عقارية تقاس بالمبيعات؟\n\n### 1. صفحة هبوط أو نموذج بأسئلة تأهيل\nاسأل سؤالًا أو اثنين: نوع الوحدة، الميزانية التقريبية، الموعد المتوقع للشراء. هذا يقلل العدد قليلًا ويرفع الجودة كثيرًا. راجع [تصميم موقع عقارات](/ar/blog/تصميم-موقع-عقارات) لمكونات الموقع وصفحات المشاريع.\n\n### 2. متابعة خلال وقت قصير\nوزع العملاء المحتملين على فريق المبيعات فورًا، مع رسالة واتساب تلقائية ترحب وتعرض الكتيب أو الجولة. انظر [قمع المبيعات على واتساب](/ar/blog/قمع-المبيعات-واتساب).\n\n### 3. محتوى يقرّب قرار المعاينة\n- فيديو حقيقي للموقع وتقدم الإنشاء.\n- جولة افتراضية 360 للوحدة النموذجية أو مركز المبيعات. راجع [الجولات الافتراضية 360](/ar/blog/الجولات-الافتراضية-360).\n- مخططات الوحدات والمساحات بوضوح.\n\n### 4. إعادة الاستهداف\nمن زار صفحة المشروع أو شاهد الفيديو ولم يسجل، اعرض له إعلانًا مختلفًا. التفاصيل في [حملات إعادة الاستهداف](/ar/blog/حملات-اعادة-الاستهداف).\n\n### 5. ربط الإعلان بالنتيجة\nسجّل مصدر كل عميل محتمل، وأرسل لميتا وجوجل حالة العميل (مؤهل، معاينة، تعاقد) عبر واجهة التحويلات حتى تتعلم المنصة نوع العملاء الذين تريدهم ([مساعدة ميتا](https://www.facebook.com/business/help/2041148702652965)).\n\n## ما المقاييس التي يجب متابعتها؟\n\n| المقياس | لماذا يهم |\n|---|---|\n| تكلفة العميل المحتمل | مؤشر أولي فقط |\n| نسبة العملاء المؤهلين | جودة الاستهداف والرسالة |\n| تكلفة المعاينة | أقرب لقرار الشراء |\n| تكلفة التعاقد | المقياس الحقيقي للحملة |\n| زمن الرد على العميل | أكبر عامل تحت سيطرتك |\n\n## ما الذي يجب تجنبه؟\n\n- وعود بعوائد استثمارية مضمونة أو أسعار غير حقيقية لجذب الأرقام.\n- صور مولدة أو مأخوذة من مشاريع أخرى تمثل المشروع بشكل مضلل.\n- إرسال رسائل جماعية لأرقام لم توافق على التواصل.\n\nالثقة هي أصل التسويق العقاري، وخسارتها أغلى من أي حملة.\n\n## كيف تعمل ويب وورك في التسويق العقاري؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nنعمل مع فريق المبيعات لتحديد الشرائح ورسائل كل منها، ونبني صفحات المشاريع ونماذج التأهيل، وندير الإعلانات على ميتا وجوجل، ونضيف الجولات الافتراضية 360 عند الحاجة، ونربط مصدر كل عميل بنتيجته حتى نخفض تكلفة المعاينة والتعاقد لا تكلفة الرقم فقط.\n\n\n## ابدأ حملتك العقارية\n\nأرسل لنا اسم المشروع وموقعه والشرائح المستهدفة، ونقترح خطة حملة ومسار متابعة واضحًا.\n\n- **واتساب:** [اطلب خطة تسويق عقاري](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%B7%D8%A9%20%D8%AA%D8%B3%D9%88%D9%8A%D9%82%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%B9%D9%82%D8%A7%D8%B1%D9%8A)\n- **صفحة الخدمة:** [التسويق الرقمي](/ar/services/digital-marketing) · [الجولات الافتراضية 360](/ar/services/360-vr)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [تصميم موقع عقارات](/ar/blog/تصميم-موقع-عقارات) · [حملات إعادة الاستهداف](/ar/blog/حملات-اعادة-الاستهداف) · [تكلفة إعلانات فيسبوك في مصر](/ar/blog/تكلفة-اعلانات-فيسبوك-مصر)",
+    "category": {
+      "ar": "التسويق الرقمي",
+      "en": "Digital Marketing"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/real-estate-marketing-ar.webp",
+    "coverAlt": "مبنى سكني حديث بجانب هاتف يعرض إعلانًا عقاريًا ونموذج تسجيل وقمع من العملاء إلى عقد",
+    "focusKeyword": "التسويق العقاري",
+    "secondaryKeywords": [
+      "التسويق العقاري في مصر",
+      "التسويق العقاري الالكتروني",
+      "اعلانات العقارات",
+      "جمع عملاء محتملين للعقارات"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "التسويق العقاري الإلكتروني في مصر: دليل عملي | ويب وورك",
+    "seoDescription": "كيف تسوق مشروعًا عقاريًا أونلاين في مصر: الجمهور، الإعلانات والنماذج، صفحات الهبوط، الجولات 360، متابعة العملاء المحتملين، وقياس تكلفة البيعة.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "ما أفضل منصة لإعلانات العقارات في مصر؟",
+        "answer": "لا توجد منصة واحدة. ميتا للوصول الواسع، وجوجل لمن يبحث بالفعل، ويوتيوب للفيديو. الأفضل مزيج حسب الشريحة والميزانية."
+      },
+      {
+        "question": "هل نماذج فيسبوك الفورية أفضل من صفحة الهبوط؟",
+        "answer": "النماذج الفورية تجمع أرقامًا أكثر وأرخص، وصفحة الهبوط تجمع أقل لكن غالبًا أكثر جدية. اختبر الاثنين وقارن تكلفة المعاينة."
+      },
+      {
+        "question": "كم يجب أن يكون زمن الرد على العميل المحتمل؟",
+        "answer": "كلما كان أسرع كان أفضل. الرد خلال دقائق أو ساعات قليلة يزيد فرصة الحديث مع العميل وهو ما زال مهتمًا."
+      },
+      {
+        "question": "هل الجولة الافتراضية تغني عن المعاينة؟",
+        "answer": "لا، لكنها تفلتر المهتمين وتساعد المشتري من الخارج على اتخاذ قرار المعاينة أو الحجز."
+      },
+      {
+        "question": "هل أحتاج موقعًا إن كنت أعتمد على الإعلانات فقط؟",
+        "answer": "الموقع يزيد الثقة ويقدم التفاصيل الرسمية، ويسمح بإعادة الاستهداف وقياس أدق للنتائج."
+      },
+      {
+        "question": "كيف أعرف أي إعلان جاء بالعميل الذي اشترى؟",
+        "answer": "سجّل مصدر كل عميل محتمل في نظام إدارة العملاء أو جدول منظم، واستخدم روابط تتبع ونماذج مختلفة لكل حملة."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-94-en",
+    "slug": "b2b-lead-generation",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "B2B Lead Generation in Egypt: Channels, Funnel and Follow-up",
+    "h1": "B2B Lead Generation in Egypt: Channels, Funnel and Follow-up",
+    "excerpt": "A practical B2B lead generation system for Egypt and the Gulf: ideal customer profile, channels, offers, qualification and follow-up.",
+    "content": "Selling to businesses is different from selling to consumers. There are fewer buyers, more people involved in each decision, longer timelines and bigger deals. A B2B company doesn't need thousands of leads; it needs a steady flow of the right companies talking to sales. Yet many B2B marketing efforts in Egypt still copy consumer tactics: boosted posts, cheap lead forms, and a sales team complaining that \"the leads are bad\".\n\n## Quick answer\n\nB2B lead generation works as a system: define your ideal customer profile (industry, company size, decision-makers), choose channels where those people search or spend time (Google search, LinkedIn, industry events, referrals, email), offer something valuable enough to start a conversation (a guide, assessment, case study or demo), qualify leads before they reach sales, follow up fast, and nurture those who aren't ready. Measure cost per qualified opportunity and pipeline value, not cost per lead.\n\n## Step 1: Define your ideal customer profile\n\n| Element | Example |\n|---|---|\n| Industry | Construction contractors, FMCG manufacturers |\n| Company size | 50+ employees, or a revenue band |\n| Location | Greater Cairo, Gulf markets |\n| Decision-makers | Procurement manager, operations director, CFO |\n| Trigger events | New project, expansion, regulation change, new branch |\n| Pain points | Delays, compliance, cost overruns, manual processes |\n\nWrite it with your sales team, based on your best current customers. Everything else follows from this.\n\n## Step 2: Choose the right channels\n\n| Channel | Strength | Watch out for |\n|---|---|---|\n| Google Search (SEO and ads) | Captures active demand: people already searching | Needs pages that answer buyer questions |\n| LinkedIn | Precise targeting by role and company ([LinkedIn Ads](https://business.linkedin.com/advertise/ads)) | Higher cost per click; needs a strong offer |\n| Email and newsletters | Nurtures long sales cycles | Requires permission and useful content |\n| Referrals and partners | High trust | Hard to scale without a process |\n| Events and exhibitions | Face-to-face credibility | Follow-up often neglected |\n| Content and case studies | Builds trust over time | Takes months to compound |\n\nMost B2B companies do best with two or three channels done well. See [LinkedIn ads](/ar/blog/اعلانات-لينكد-ان) (Arabic) and [B2B content marketing strategy](/blog/b2b-content-marketing-strategy).\n\n## Step 3: Create an offer worth responding to\n\n\"Contact us for a quote\" asks a lot from someone who doesn't know you yet. Better offers:\n\n- A practical guide or checklist for their industry.\n- A free assessment or audit with a clear scope.\n- A case study with real, permitted results.\n- A product demo or site visit.\n- A calculator that helps them estimate cost or savings.\n\nPair each offer with a focused [landing page](/blog/landing-page-design).\n\n## Step 4: Qualify before handing to sales\n\nUse a simple framework your sales team agrees on:\n\n- **Fit:** does the company match the ideal customer profile?\n- **Need:** do they have the problem you solve?\n- **Authority:** is the contact a decision-maker or influencer?\n- **Timing:** are they planning to act in the coming months?\n\nMarketing-qualified leads go to sales; others go into nurturing. Agree definitions in writing so marketing and sales stop arguing about \"lead quality\".\n\n## Step 5: Follow up fast and consistently\n\n- Respond to inbound enquiries quickly, ideally the same working day.\n- Personalise the first message: mention what they downloaded or asked.\n- Use a sequence: call, email, WhatsApp Business message where appropriate, then a useful follow-up.\n- Log every lead and outcome in a CRM, even a simple one.\n\n## Step 6: Nurture the not-yet-ready\n\nMost B2B leads aren't ready to buy today. A monthly email with useful content keeps you in mind until they are. See [how to build an email list](/blog/build-an-email-list) and [email marketing in Egypt](/blog/email-marketing-egypt).\n\n## What should you measure?\n\n| Metric | Why it matters |\n|---|---|\n| Leads by source | Which channels generate interest |\n| Qualified lead rate | Fit and quality of targeting and offer |\n| Cost per qualified opportunity | The real efficiency measure |\n| Pipeline value created | Business impact |\n| Win rate and sales cycle length | Where the funnel leaks |\n\nTrack form submissions and calls as key events in analytics ([GA4 key events](https://support.google.com/analytics/answer/13128484)), and connect them to CRM outcomes so you know which channels produce revenue. See [how to measure marketing ROI](/blog/marketing-roi-metrics).\n\n## Common B2B lead generation mistakes\n\n- Targeting \"everyone\" instead of a defined profile.\n- Running consumer-style lead forms with no qualification.\n- Slow follow-up after an enquiry.\n- Judging campaigns after two weeks in a six-month sales cycle.\n- No shared definition of a qualified lead.\n- Buying contact lists and sending unsolicited bulk email.\n\n## How Webwork builds B2B lead generation\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development.\n\nWe start with a workshop with your sales team to define the ideal customer profile and what a qualified lead looks like. Then we build the pages and offers, run the right mix of search, LinkedIn and content, set up tracking from first click to CRM stage, and report on qualified opportunities rather than raw lead counts. B2B clients in our portfolio include [Xpert](/portfolio/xpert) and [Control Tech SA](/portfolio/control-tech-sa).\n\n\n## Build your B2B pipeline\n\nTell us what you sell, to whom, and your average deal size. We'll propose a lead generation plan with realistic channels and metrics.\n\n- **WhatsApp:** [Ask about B2B lead generation](__WA__?text=Hello%2C%20I%20need%20help%20with%20B2B%20lead%20generation)\n- **Service pages:** [Marketing strategy](/services/marketing-strategy) · [Media buying](/services/media-buying)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [Manufacturing website design](/blog/manufacturing-website-design) · [Company profile design](/blog/company-profile-design) · [In-house vs agency](/blog/in-house-vs-agency)",
+    "category": {
+      "ar": "التسويق الرقمي",
+      "en": "Digital Marketing"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/b2b-lead-generation-en.webp",
+    "coverAlt": "Funnel with company building icons at the top narrowing to a handshake, with search, LinkedIn-style and email icons feeding in",
+    "focusKeyword": "B2B lead generation",
+    "secondaryKeywords": [
+      "B2B lead generation Egypt",
+      "lead qualification",
+      "B2B sales funnel",
+      "lead generation channels"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "B2B Lead Generation in Egypt: Channels and Follow-up",
+    "seoDescription": "A practical B2B lead generation system for Egypt and the Gulf: ideal customer profile, channels, offers, qualification and follow-up.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "How many leads does a B2B company need?",
+        "answer": "It depends on deal size and win rate. Work backwards from your revenue target: deals needed, opportunities needed, then qualified leads needed."
+      },
+      {
+        "question": "Is LinkedIn always the best B2B channel?",
+        "answer": "Not always. If buyers actively search for what you sell, Google search may be more efficient. LinkedIn is strongest for reaching decision-makers who aren't searching yet."
+      },
+      {
+        "question": "Should marketing or sales qualify leads?",
+        "answer": "Both, with clear rules. Marketing filters by fit and intent; sales confirms need, authority and timing."
+      },
+      {
+        "question": "Can we buy lead lists?",
+        "answer": "Buying lists and sending unsolicited bulk messages risks your reputation and email deliverability. Build permission-based lists instead."
+      },
+      {
+        "question": "How long before B2B lead generation shows results?",
+        "answer": "Paid channels can generate leads within weeks; SEO and content usually take months. Deals follow your normal sales cycle."
+      },
+      {
+        "question": "Do we need a CRM?",
+        "answer": "Yes, even a simple one. Without it you can't connect marketing activity to revenue."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-84-ar",
+    "slug": "تصميم-واجهة-المستخدم",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "تصميم واجهة المستخدم UI/UX: الفرق بينهما ومراحل التصميم والأخطاء الشائعة",
+    "h1": "تصميم واجهة المستخدم UI/UX: الفرق بينهما ومراحل التصميم والأخطاء الشائعة",
+    "excerpt": "شرح تصميم واجهة المستخدم وتجربة المستخدم للمواقع والتطبيقات: الفرق بين UI وUX، مراحل التصميم، النماذج الأولية، تصميم الواجهات العربية، وسهولة الوصول.",
+    "content": "قد يكون التطبيق جميلًا جدًا في الصور، ثم يفتحه المستخدم فلا يعرف أين زر الطلب، أو يملأ نموذجًا طويلًا ثم يضيع ما كتبه بسبب خطأ صغير. هنا الفرق بين تصميم يبدو جيدًا وتصميم يعمل جيدًا. تصميم واجهة المستخدم وتجربة المستخدم هما ما يحدد إن كان الزائر سيكمل الشراء أو التسجيل، أم سيغلق الصفحة.\n\n## الإجابة المختصرة\n\nتجربة المستخدم (UX) هي تصميم الرحلة التي يمر بها المستخدم لإنجاز هدفه: الخطوات، وترتيب المعلومات، ومنطق التنقل. أما واجهة المستخدم (UI) فهي الشكل البصري لهذه الرحلة: الألوان، والخطوط، والأزرار، والمسافات. التصميم الجيد يبدأ بفهم المستخدم وهدفه، ثم رسم المسارات والإطارات السلكية، ثم بناء نموذج أولي قابل للتجربة، ثم التصميم البصري المتسق، مع اختبار مستخدمين حقيقيين قبل البرمجة. وفي الواجهات العربية يجب تصميم الاتجاه من اليمين لليسار من البداية لا كترجمة لاحقة.\n\n## ما الفرق بين UI وUX؟\n\n| | تجربة المستخدم UX | واجهة المستخدم UI |\n|---|---|---|\n| السؤال | هل يستطيع المستخدم إنجاز هدفه بسهولة؟ | هل الواجهة واضحة وجذابة ومتسقة؟ |\n| المخرجات | أبحاث، مسارات، إطارات سلكية، نماذج أولية | تصميمات نهائية، نظام ألوان وخطوط، مكتبة مكونات |\n| أمثلة | تقليل خطوات الدفع، ترتيب القائمة | شكل الأزرار، تباين الألوان، الأيقونات |\n| يقاس بـ | نسبة إكمال المهام، الأخطاء، الوقت | الوضوح، الاتساق، الانطباع |\n\nالاثنان مترابطان. أفضل الألوان لن تنقذ رحلة معقدة، وأفضل رحلة تضعف بواجهة غير مقروءة.\n\n## ما مراحل تصميم واجهة المستخدم؟\n\n### 1. الفهم\nمن المستخدمون؟ ما هدفهم؟ ما الذي يزعجهم في الحل الحالي أو في تطبيقات المنافسين؟ مقابلات قصيرة مع عملاء حقيقيين ومراجعة رسائل خدمة العملاء تكشف الكثير.\n\n### 2. هيكل المعلومات والمسارات\nترتيب الأقسام والصفحات، ورسم مسار كل مهمة رئيسية: التسجيل، البحث، الطلب، الدفع.\n\n### 3. الإطارات السلكية (Wireframes)\nرسومات بسيطة بالأبيض والأسود تحدد مكان كل عنصر دون الانشغال بالألوان. سهلة التعديل وتركز النقاش على الوظيفة.\n\n### 4. النموذج الأولي (Prototype)\nتصميم قابل للنقر في أداة مثل Figma، يمكن تجربته على الهاتف قبل كتابة أي كود.\n\n### 5. اختبار المستخدمين\nاطلب من خمسة أشخاص من الجمهور المستهدف تنفيذ مهام محددة ولاحظ أين يتعثرون. هذا يكشف أغلب المشكلات الكبيرة قبل البرمجة.\n\n### 6. التصميم البصري ونظام التصميم\nالألوان والخطوط والمكونات الموحدة مثل الأزرار والحقول والبطاقات، بما يتسق مع الهوية البصرية. راجع [مكونات الهوية البصرية](/ar/blog/مكونات-الهوية-البصرية).\n\n### 7. التسليم للمطورين والمتابعة\nملفات منظمة بالمقاسات والحالات المختلفة (خطأ، تحميل، فارغ)، ومراجعة التنفيذ للتأكد من مطابقته للتصميم.\n\n## ما خصوصية تصميم الواجهات العربية؟\n\n- **الاتجاه من اليمين لليسار:** القوائم، والأيقونات الاتجاهية مثل الأسهم، وترتيب الخطوات.\n- **الخطوط العربية:** اختر خطًا مقروءًا على الشاشات الصغيرة، وانتبه لارتفاع السطر لأن الحروف العربية تحتاج مسافة أكبر.\n- **النصوص المختلطة:** الأرقام وأسماء المنتجات الإنجليزية داخل نص عربي تحتاج اختبارًا.\n- **طول النص:** الترجمة قد تجعل النص أطول أو أقصر، فصمم مساحات مرنة.\n\n## لماذا تهم سهولة الوصول؟\n\nسهولة الوصول تعني أن يستطيع كل الناس استخدام الموقع أو التطبيق، بمن فيهم ضعاف البصر ومن يستخدمون قارئات الشاشة ([W3C](https://www.w3.org/WAI/fundamentals/accessibility-intro/)). معايير WCAG هي المرجع الدولي في ذلك ([WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/)). أساسيات يمكن تطبيقها دائمًا:\n\n- تباين كافٍ بين النص والخلفية.\n- أزرار بحجم مناسب للمس.\n- نصوص بديلة للصور المهمة.\n- عدم الاعتماد على اللون وحده لنقل المعلومة.\n- رسائل خطأ واضحة تشرح ما يجب تصحيحه.\n\n## ما الأخطاء الشائعة في تصميم الواجهات؟\n\n- البدء بالألوان قبل فهم المستخدم والمسارات.\n- نماذج طويلة تطلب معلومات غير ضرورية.\n- أزرار متشابهة لا يُعرف أيها الأساسي.\n- تصميم للكمبيوتر ثم ضغطه للموبايل.\n- تجاهل حالات الخطأ والتحميل والقوائم الفارغة.\n- تقليد تطبيق مشهور دون التفكير في اختلاف المستخدمين.\n\n## كيف تعمل ويب وورك على تصميم الواجهات؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nنبدأ كل مشروع موقع أو تطبيق بتحديد المهام الرئيسية للمستخدم، ونرسم المسارات والإطارات السلكية، ثم نبني نموذجًا أوليًا قابلًا للتجربة على الهاتف قبل البرمجة، ونصمم الواجهات العربية والإنجليزية بنظام مكونات موحد يسهل التطوير والتوسع لاحقًا.\n\n\n## ابدأ تصميم واجهتك\n\nأرسل لنا فكرة الموقع أو التطبيق والمستخدمين المستهدفين، ونقترح عليك المسارات الأساسية وخطة التصميم.\n\n- **واتساب:** [اسأل عن تصميم واجهات المستخدم](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%A7%D8%AC%D9%87%D8%A9%20%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%20%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A3%D9%88%20%D9%85%D9%88%D9%82%D8%B9)\n- **صفحة الخدمة:** [برمجة تطبيقات الموبايل](/ar/services/mobile-apps) · [تصميم المواقع](/ar/services/web-design)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [برمجة تطبيق توصيل](/ar/blog/برمجة-تطبيق-توصيل) · [أخطاء تصميم المواقع](/ar/blog/اخطاء-تصميم-المواقع) · [مراحل تطوير تطبيق موبايل](/ar/blog/مراحل-تطوير-تطبيق)",
+    "category": {
+      "ar": "برمجة التطبيقات",
+      "en": "Apps & Web Development"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/ui-ux-design-ar.webp",
+    "coverAlt": "إطار سلكي رمادي يتحول إلى واجهة تطبيق ملونة، مع مؤشر ماوس ومخطط مسار مستخدم",
+    "focusKeyword": "تصميم واجهة المستخدم",
+    "secondaryKeywords": [
+      "تصميم واجهة المستخدم ui/ux",
+      "الفرق بين ui و ux",
+      "تصميم تجربة المستخدم",
+      "تصميم واجهات التطبيقات figma"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "تصميم واجهة المستخدم UI/UX: الفرق والمراحل والأخطاء | ويب وورك",
+    "seoDescription": "شرح تصميم واجهة المستخدم وتجربة المستخدم للمواقع والتطبيقات: الفرق بين UI وUX، مراحل التصميم، النماذج الأولية، تصميم الواجهات العربية، وسهولة الوصول.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "هل أحتاج مصمم UX إن كان لدي مصمم جرافيك؟",
+        "answer": "تصميم الواجهات مهارة مختلفة عن تصميم الإعلانات والهوية. بعض المصممين يجيدون الاثنين، لكن تأكد من خبرته في المواقع والتطبيقات."
+      },
+      {
+        "question": "كم يستغرق تصميم واجهات تطبيق؟",
+        "answer": "يعتمد على عدد الشاشات والمسارات. تطبيق بسيط أسرع بكثير من نظام متعدد الأدوار مثل تطبيق توصيل بعميل ومندوب."
+      },
+      {
+        "question": "هل النموذج الأولي ضروري؟",
+        "answer": "يوفر وقتًا وتكلفة كبيرة، لأن تعديل التصميم أرخص بكثير من تعديل الكود بعد البرمجة."
+      },
+      {
+        "question": "ما الأداة المستخدمة في التصميم؟",
+        "answer": "Figma هي الأكثر شيوعًا حاليًا لأنها تسمح بالعمل المشترك والنماذج الأولية ومشاركة الملفات مع المطورين."
+      },
+      {
+        "question": "هل يؤثر التصميم على السيو؟",
+        "answer": "بشكل غير مباشر نعم: سهولة التصفح والسرعة ووضوح المحتوى تؤثر على تجربة الزائر وبقائه في الموقع."
+      },
+      {
+        "question": "هل أستخدم قالبًا جاهزًا للواجهات؟",
+        "answer": "قد يناسب المشاريع البسيطة. راجع موقع جاهز أم تصميم خاص لمعرفة متى يكفي القالب."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-96-en",
+    "slug": "pwa-vs-native-app",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "PWA vs Native App: Which Should Your Business Build?",
+    "h1": "PWA vs Native App: Which Should Your Business Build?",
+    "excerpt": "Progressive web app vs native app for businesses: installability, offline use, notifications, device features, cost and when to choose each.",
+    "content": "\"We need an app\" is one of the most common requests we hear. Often the real need is narrower: customers should be able to reorder quickly, get notified about their order, or use a service on their phone without a clunky website. A progressive web app (PWA) can meet many of these needs at lower cost. In other cases, only a native app will do. Here's how to tell the difference.\n\n## Quick answer\n\nA progressive web app is a website built with modern web capabilities so it can be installed to the home screen, work with poor connections and, on supported platforms, send push notifications ([web.dev](https://web.dev/explore/progressive-web-apps)). It uses one codebase, needs no app store approval and is found through search. A native (or cross-platform) app is built for iOS and Android, distributed through app stores, and gets fuller access to device features and the most consistent performance. Choose a PWA when reach, speed to market and budget matter most; choose native when you need deep device integration, heavy offline use, store presence or maximum performance.\n\n## What is a progressive web app?\n\nA PWA is a website that:\n\n- Loads fast and works on any device with a modern browser.\n- Can be **installed** to the home screen and open in its own window.\n- Uses a **service worker** to cache content and work offline or on weak connections.\n- Can send **push notifications** where the browser and operating system support it.\n- Is updated instantly when you deploy, without store review.\n\n## How do they compare?\n\n| Factor | PWA | Native / cross-platform app |\n|---|---|---|\n| Codebase | One web codebase | iOS + Android (or one cross-platform codebase like Flutter) |\n| Distribution | Website link, search engines, install prompt | App Store and Google Play |\n| Discovery | Google Search, SEO | Store search, ASO, ads |\n| Installation friction | Low: no store, small size | Higher: store page, download |\n| Updates | Instant on deploy | Store review for each release |\n| Device features | Growing but limited (varies by browser and OS) | Full access: Bluetooth, background tasks, advanced camera, widgets |\n| Offline | Good for cached content | Strongest |\n| Push notifications | Supported on many platforms; iOS support has conditions | Fully supported |\n| Performance | Very good for most business apps | Best for heavy graphics and complex interactions |\n| Cost | Usually lower | Usually higher |\n\n## When is a PWA the better choice?\n\n- **E-commerce and catalogues:** browsing, ordering and reordering.\n- **Booking and service portals:** appointments, account management, tracking.\n- **Content and media:** news, learning content, menus.\n- **Internal tools:** field forms, dashboards, staff portals.\n- **Validating an idea:** launch quickly, learn, then decide on native. See [MVP app development](/blog/mvp-app-development).\n\nIf your customers find you through Google, a PWA keeps that discoverability, since every screen can be a crawlable page.\n\n## When do you need a native app?\n\n- Heavy use of device hardware (Bluetooth devices, NFC, advanced camera, sensors).\n- Reliable background tasks (location tracking for drivers, continuous sync).\n- Complex offline workflows.\n- High-performance graphics, games, AR.\n- When app store presence itself matters to your customers or investors.\n- When you rely heavily on push notifications to iPhone users and need full control.\n\nA delivery driver app, for example, usually needs native capabilities for background location. See our Arabic guide to [delivery app development](/ar/blog/برمجة-تطبيق-توصيل).\n\n## What about cross-platform frameworks?\n\nFrameworks like Flutter and React Native build iOS and Android apps from one codebase. They sit between PWA and fully native: store distribution and wide device access, with lower cost than two separate native apps. See [Flutter vs native](/blog/flutter-vs-native).\n\n## Can you have both?\n\nYes, and many businesses do: a PWA for broad reach and first-time users, and a native app for loyal, frequent users. Share the same backend and design system to keep costs down. Keep features consistent so users don't feel they're missing out on one platform.\n\n## What does the decision look like in practice?\n\nAsk these questions:\n\n1. How often will a typical customer use it: daily, weekly, occasionally?\n2. Which device features are essential, not nice-to-have?\n3. Do customers find you through search or through the app stores?\n4. How quickly do you need to launch, and what's the budget?\n5. Who will maintain two store listings and release cycles?\n\nOccasional use, search-driven discovery and limited device needs point to a PWA. Frequent use, deep device features and store-driven discovery point to native. Our [mobile app vs website](/blog/app-vs-website) guide covers the broader question.\n\n## Common mistakes\n\n- Building a native app that customers download once and never open.\n- Building a PWA and expecting identical capabilities on every iPhone and Android device.\n- Forgetting app store review requirements and timelines ([App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)).\n- Ignoring SEO for a PWA, losing the main advantage of the web.\n- Separate backends for web and app, doubling maintenance.\n\n## How Webwork helps you decide\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development.\n\nWe start from usage patterns and must-have features, not from the technology. For many clients, a fast, installable web app delivers what they need at a fraction of the cost; for others, we build cross-platform apps with Flutter and publish them to both stores, with proper [store listings](/blog/app-store-optimization) from day one.\n\n\n## Choose the right approach\n\nTell us what your users need to do and how often, and we'll recommend PWA, cross-platform or native with a written estimate.\n\n- **WhatsApp:** [Ask about PWA vs native](__WA__?text=Hello%2C%20I%20need%20advice%20on%20PWA%20vs%20native%20app)\n- **Service pages:** [Mobile apps](/services/mobile-apps) · [Web design](/services/web-design)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [App development process](/blog/app-development-process) · [App development cost in Egypt](/blog/app-development-cost-egypt) · [App store optimization](/blog/app-store-optimization)",
+    "category": {
+      "ar": "برمجة التطبيقات",
+      "en": "Apps & Web Development"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "6 min read",
+    "coverImage": "/blog/covers/pwa-vs-native-en.webp",
+    "coverAlt": "Split view: a browser window turning into an installed home-screen icon on the left, and a native app with store badge on the right",
+    "focusKeyword": "PWA vs native app",
+    "secondaryKeywords": [
+      "progressive web app",
+      "PWA pros and cons",
+      "PWA on iOS",
+      "should I build a PWA"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "PWA vs Native App: Which Should Your Business Build?",
+    "seoDescription": "Progressive web app vs native app for businesses: installability, offline use, notifications, device features, cost and when to choose each.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "Can a PWA be published on Google Play?",
+        "answer": "Yes, PWAs can be packaged for Google Play using Trusted Web Activities. The Apple App Store generally requires a native or wrapped app that provides real app functionality."
+      },
+      {
+        "question": "Do PWAs work on iPhone?",
+        "answer": "Yes, PWAs can be added to the iPhone home screen from Safari, and support for features like notifications has improved, with some conditions and limits compared with Android."
+      },
+      {
+        "question": "Is a PWA cheaper than a native app?",
+        "answer": "Usually, because you build and maintain one codebase and skip store releases."
+      },
+      {
+        "question": "Do PWAs help SEO?",
+        "answer": "Yes, if built correctly. Each screen can be a crawlable, indexable page, unlike content inside a native app."
+      },
+      {
+        "question": "Can a PWA work offline?",
+        "answer": "Yes, for content and actions you design for offline use, using a service worker to cache resources."
+      },
+      {
+        "question": "Should a startup begin with a PWA?",
+        "answer": "Often, yes, to validate demand quickly. Move to native when usage and features justify it."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-76-ar",
+    "slug": "ما-هو-الباك-لينك",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "ما هو الباك لينك؟ أنواعه ولماذا يهم وكيف تحصل عليه بأمان",
+    "h1": "ما هو الباك لينك؟ أنواعه ولماذا يهم وكيف تحصل عليه بأمان",
+    "excerpt": "شرح الباك لينك ببساطة: لماذا يهم في السيو، الروابط الجيدة والضارة، لماذا شراء الروابط مخاطرة، وطرق آمنة للحصول على روابط لموقع شركتك في مصر.",
+    "content": "إذا سألت أي شخص عن السيو ستسمع كلمة \"باك لينك\" خلال دقيقة، وستجد عروضًا مثل \"ألف باك لينك بمئة جنيه\". هذه العروض هي أسرع طريق لإيذاء موقعك. الروابط الخارجية مهمة فعلًا، لكن بالطريقة الصحيحة. هذا المقال يشرح ما هو الباك لينك، وما الذي يجعله مفيدًا أو ضارًا، وكيف تبني روابط حقيقية لموقع شركتك.\n\n## الإجابة المختصرة\n\nالباك لينك هو رابط من موقع آخر يشير إلى موقعك. جوجل يستخدم الروابط لاكتشاف الصفحات ولفهم أهميتها، لذلك الرابط من موقع موثوق في مجالك يساعد ظهورك. لكن شراء الروابط أو تبادلها بكثرة بهدف التلاعب بالترتيب يعتبره جوجل سبامًا ([سياسات جوجل](https://developers.google.com/search/docs/essentials/spam-policies)). الطريقة الآمنة هي كسب الروابط بمحتوى مفيد، وعلاقات حقيقية مع الموردين والشركاء والإعلام، والظهور في الأدلة المحلية المعروفة.\n\n## لماذا يهتم جوجل بالروابط؟\n\n- **الاكتشاف:** جوجل يتنقل بين الصفحات عبر الروابط، فالرابط يساعده على الوصول لصفحات جديدة ([Google Search Central](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)).\n- **الثقة:** عندما يشير موقع معروف إلى صفحتك، فهذه إشارة أن المحتوى يستحق.\n- **السياق:** نص الرابط (Anchor Text) والصفحة المحيطة به يساعدان جوجل على فهم موضوع صفحتك.\n\nلكن الروابط ليست العامل الوحيد. موقع بمحتوى ضعيف وتجربة سيئة لن تنقذه الروابط.\n\n## ما الذي يجعل الباك لينك جيدًا؟\n\n| رابط جيد | رابط ضعيف أو ضار |\n|---|---|\n| من موقع حقيقي له زوار في مجالك أو منطقتك | من مواقع مجهولة بلا زوار أنشئت للروابط |\n| داخل محتوى مرتبط بموضوع صفحتك | في تذييل أو قائمة مئات الروابط |\n| وُضع لأن المحتوى مفيد أو لعلاقة حقيقية | مدفوع دون إفصاح بهدف رفع الترتيب |\n| نص الرابط طبيعي ومتنوع | نص الرابط نفس الكلمة المفتاحية في كل مرة |\n| يجلب زيارات حقيقية | لا يضغط عليه أحد |\n\nاختبار بسيط: لو لم يكن جوجل موجودًا، هل كنت ستريد هذا الرابط لأنه يجلب عملاء أو ثقة؟ إن كانت الإجابة لا، فغالبًا لا يستحق.\n\n## ما أنواع الباك لينك؟\n\n- **Dofollow:** الرابط العادي الذي يمرر الإشارة للصفحة.\n- **Nofollow:** رابط يطلب من جوجل عدم اعتباره توصية، ويُستخدم في التعليقات والمحتوى غير الموثوق.\n- **Sponsored:** للروابط المدفوعة والإعلانية، والإفصاح بها هو الطريقة الصحيحة.\n- **UGC:** لمحتوى المستخدمين مثل المنتديات.\n\nالروابط بعلامة nofollow أو sponsored ليست بلا قيمة؛ قد تجلب زيارات وعملاء ومعرفة بالعلامة التجارية.\n\n## لماذا شراء الباك لينك مخاطرة؟\n\nسياسات جوجل تذكر صراحة أن بيع أو شراء الروابط بهدف التأثير على الترتيب يعد من الروابط المزعجة ([Google Search Central](https://developers.google.com/search/docs/essentials/spam-policies)). النتائج المحتملة:\n\n- تجاهل جوجل للروابط فتضيع الأموال.\n- إجراء يدوي على الموقع يظهر في Search Console ويضعف الظهور.\n- روابط من مواقع مخترقة أو مشبوهة ترتبط باسم شركتك.\n\nحزم \"آلاف الروابط\" تأتي غالبًا من شبكات مواقع آلية أو تعليقات مزعجة، وهي أسوأ أنواع الروابط.\n\n## كيف تحصل على باك لينك بطريقة آمنة؟\n\n1. **الشركاء والموردون:** اطلب إدراجك في صفحة \"شركاؤنا\" أو \"الموزعون المعتمدون\" لدى الموردين والعلامات التي تعمل معها.\n2. **الأدلة المحلية والغرف التجارية:** أدلة الأعمال المعروفة والاتحادات المهنية التي تنتمي إليها فعلًا.\n3. **المحتوى المرجعي:** أدلة، دراسات حالة حقيقية، أدوات حساب، قوائم تحقق. هذا ما يشير إليه الناس طبيعيًا.\n4. **الإعلام والمقابلات:** التعليق على أخبار قطاعك أو مشاركة خبرة في مقال.\n5. **الفعاليات والرعايات:** الفعاليات التي تشارك فيها غالبًا تضع روابط للرعاة.\n6. **العملاء:** بعض العملاء يذكرون موردهم أو شركة التصميم في موقعهم بموافقتهم.\n7. **إصلاح الإشارات بلا رابط:** إن ذكرك موقع دون رابط، اطلب منه إضافته بلطف.\n\n## كيف تفحص الباك لينك لموقعك؟\n\nتقرير \"الروابط\" في Google Search Console يعرض أهم المواقع التي تشير إليك والصفحات الأكثر ربطًا ([عن Search Console](https://support.google.com/webmasters/answer/9128668)). راجعه كل بضعة أشهر لمعرفة مصادر الروابط، وأي صفحات تجذب الروابط لتصنع مثلها.\n\n## كيف تعمل ويب وورك على بناء الروابط؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nلا نبيع حزم روابط. نبدأ بإصلاح الأساس التقني والمحتوى، ثم نبحث معك عن مصادر الروابط الحقيقية المتاحة لشركتك: شركاء، أدلة، محتوى مرجعي، وعلاقات إعلامية. ونتابع الروابط الجديدة في Search Console ضمن تقرير السيو الشهري. لاختيار شركة سيو بأمان راجع [كيف تختار شركة سيو](/ar/blog/اختيار-شركة-سيو).\n\n\n## ابنِ روابط حقيقية لموقعك\n\nأرسل لنا رابط موقعك وأسماء منافسيك، ونحدد لك فرص الروابط الواقعية المتاحة لشركتك.\n\n- **واتساب:** [اسأل عن بناء الروابط](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%83%20%D9%84%D9%8A%D9%86%D9%83%20%D9%84%D9%85%D9%88%D9%82%D8%B9%D9%8A)\n- **صفحة الخدمة:** [خدمات السيو](/ar/خدمات-سيو)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [اختيار الكلمات المفتاحية](/ar/blog/اختيار-الكلمات-المفتاحية) · [فحص السيو التقني](/ar/blog/فحص-السيو-التقني) · [ما هو السيو](/ar/blog/ما-هو-السيو)",
+    "category": {
+      "ar": "السيو والظهور في البحث",
+      "en": "SEO & Growth"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/backlinks-ar.webp",
+    "coverAlt": "مواقع متعددة على شكل بطاقات متصلة بخطوط زرقاء بموقع مركزي أكبر، مع رابط مكسور باللون البرتقالي",
+    "focusKeyword": "الباك لينك",
+    "secondaryKeywords": [
+      "ما هو الباك لينك",
+      "انواع الباك لينك",
+      "فحص الباك لينك",
+      "شراء باك لينك"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "ما هو الباك لينك؟ أنواعه وكيف تحصل عليه بأمان | ويب وورك",
+    "seoDescription": "شرح الباك لينك ببساطة: لماذا يهم في السيو، الروابط الجيدة والضارة، لماذا شراء الروابط مخاطرة، وطرق آمنة للحصول على روابط لموقع شركتك في مصر.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "كم باك لينك يحتاج موقعي؟",
+        "answer": "لا يوجد رقم. رابط واحد من موقع قوي في مجالك قد يفيد أكثر من مئات الروابط الضعيفة. قارن نفسك بالمنافسين الذين يتصدرون نتائج كلماتك."
+      },
+      {
+        "question": "هل روابط السوشيال ميديا باك لينك؟",
+        "answer": "تقنيًا هي روابط، لكنها غالبًا nofollow. فائدتها الأساسية في الزيارات والانتشار، لا في الترتيب مباشرة."
+      },
+      {
+        "question": "هل الروابط الداخلية مهمة مثل الخارجية؟",
+        "answer": "مهمة بطريقة مختلفة. الروابط الداخلية تساعد جوجل والزوار على الوصول لصفحاتك المهمة، وأنت تتحكم فيها بالكامل."
+      },
+      {
+        "question": "هل أحتاج لرفض الروابط السيئة (Disavow)؟",
+        "answer": "غالبًا لا. جوجل يتجاهل معظم الروابط العشوائية. أداة الرفض مخصصة لحالات خاصة مثل وجود إجراء يدوي بسبب روابط."
+      },
+      {
+        "question": "هل المقالات الضيفة (Guest Posts) آمنة؟",
+        "answer": "إن كانت في موقع حقيقي بمحتوى مفيد ولقراء حقيقيين فهي مفيدة. أما نشر مقالات ضعيفة في شبكات مواقع مقابل المال لمجرد الرابط فهو مخاطرة."
+      },
+      {
+        "question": "متى يظهر أثر الروابط؟",
+        "answer": "يختلف حسب المنافسة وقوة الموقع. الروابط جزء من عمل سيو طويل، وراجع كم يستغرق السيو."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-90-en",
+    "slug": "topic-clusters-seo",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "Topic Clusters for SEO: How to Plan Pillars and Supporting Content",
+    "h1": "Topic Clusters for SEO: How to Plan Pillars and Supporting Content",
+    "excerpt": "How to plan topic clusters for SEO: pillar topics, supporting articles, internal linking rules and avoiding cannibalisation.",
+    "content": "Many company blogs grow one idea at a time: a post about social media this month, one about SEO next month, one about a trade show after that. Each post stands alone, links to nothing, and competes for attention with no clear theme. Topic clusters fix this by organising content around the subjects you want to be known for, so both readers and search engines can see the depth of your expertise.\n\n## Quick answer\n\nA topic cluster is a group of pages about one subject: a broad pillar page that covers the topic as a whole, and several supporting articles that each answer a specific question in depth. The pillar links to every supporting article, and each article links back to the pillar and to closely related articles. Plan clusters around the services you sell, give each page one distinct search intent to avoid cannibalisation, and use descriptive anchor text so Google understands how pages relate ([Google Search Central](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)).\n\n## Why do topic clusters work?\n\n- **For readers:** someone who reads one article can easily find the next question they'll have.\n- **For search engines:** consistent internal links help crawling and show how pages relate.\n- **For your expertise:** many helpful pages on one subject demonstrate depth, which aligns with Google's guidance to create content that shows first-hand expertise ([Google Search Central](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)).\n- **For your team:** a cluster plan turns \"what should we write this month?\" into a list.\n\n## What does a topic cluster look like?\n\nExample cluster for a web design agency:\n\n| Role | Page | Search intent |\n|---|---|---|\n| Pillar | Web design services in Cairo | Commercial |\n| Supporting | Website design cost in Egypt | Commercial investigation |\n| Supporting | Template vs custom website | Comparison |\n| Supporting | WordPress vs custom development | Comparison |\n| Supporting | Company website checklist | Informational |\n| Supporting | Website design mistakes | Informational |\n| Supporting | Website maintenance services | Commercial |\n\nEach supporting page targets a different question. Together they cover what a buyer wants to know before choosing a web design company.\n\n## How do you build a topic cluster?\n\n### 1. Choose pillar topics from your services\nStart with what you sell. A clinic might choose \"dental implants\", \"orthodontics\" and \"teeth whitening\". An industrial supplier might choose product families.\n\n### 2. List the questions buyers ask\nUse sales calls, WhatsApp chats, Google autocomplete, \"People also ask\" and Search Console queries. Group the questions by subject.\n\n### 3. Assign one intent per page\nIf two questions have the same intent (\"website cost\" and \"how much is a website\"), they belong on one page. Separate pages competing for the same query is cannibalisation, and it weakens both.\n\n### 4. Decide pillar vs supporting\nThe pillar covers the topic broadly and links out. Supporting articles go deep on one question. Often your service page is the natural pillar.\n\n### 5. Plan internal links before writing\n- Pillar → every supporting article (in context, not just a list at the bottom).\n- Supporting article → pillar, with descriptive anchor text.\n- Supporting article → two or three closely related articles in the same cluster.\n\n### 6. Publish, measure, extend\nTrack impressions and clicks per page in Search Console. Add articles for questions that appear in queries but don't yet have a page. See our [Google Search Console guide](/blog/google-search-console-guide).\n\n## How should internal links be written?\n\nGoogle recommends anchor text that describes the linked page and makes sense out of context ([link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)). Compare:\n\n- Weak: \"To learn more, [click here](/blog/website-design-cost-egypt).\"\n- Better: \"See our breakdown of [website design cost in Egypt](/blog/website-design-cost-egypt).\"\n\nUse normal HTML links, not JavaScript-only navigation, so crawlers can follow them.\n\n## How do topic clusters help with AI answers?\n\nAnswer engines and AI overviews favour sources that answer specific questions clearly. A cluster of pages, each with a direct answer near the top and FAQs underneath, gives these systems precise passages to draw from, while the pillar provides context. See [SEO vs GEO vs AEO](/blog/seo-vs-geo-vs-aeo) and [Google AI Overviews](/blog/google-ai-overviews).\n\n## Common mistakes\n\n- Clusters built around keywords with no connection to what you sell.\n- Several thin posts on the same question instead of one strong page.\n- Pillar pages that are just a list of links with no substance.\n- Supporting articles that never link back to the service page.\n- Publishing a cluster and never updating it.\n\n## How Webwork plans topic clusters\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development.\n\nOur own blog is organised this way: service pages act as pillars, and each article answers one buyer question and links back to the relevant service and to related articles. For clients, we map clusters from sales questions and keyword research, check every planned page against existing content to avoid cannibalisation, and plan internal links before writing. The approach also suits [B2B content marketing](/blog/b2b-content-marketing-strategy).\n\n\n## Plan your topic clusters\n\nSend us your website and your main services. We'll map your existing content into clusters and show the gaps worth filling first.\n\n- **WhatsApp:** [Ask for a content cluster plan](__WA__?text=Hello%2C%20I%20would%20like%20a%20topic%20cluster%20plan%20for%20my%20website)\n- **Service pages:** [SEO services](/services/seo-optimization) · [Content creation](/services/content-creation)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [Schema markup for SEO](/blog/schema-markup-for-seo) · [Website copywriting](/blog/website-copywriting) · [Does AI content hurt SEO?](/blog/ai-content-seo)",
+    "category": {
+      "ar": "السيو والظهور في البحث",
+      "en": "SEO & Growth"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/topic-clusters-en.webp",
+    "coverAlt": "Central pillar page card connected by lines to smaller article cards arranged in a circle around it",
+    "focusKeyword": "topic clusters SEO",
+    "secondaryKeywords": [
+      "pillar pages",
+      "topic cluster examples",
+      "content hub",
+      "internal linking strategy"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "Topic Clusters for SEO: Pillars and Supporting Content",
+    "seoDescription": "How to plan topic clusters for SEO: pillar topics, supporting articles, internal linking rules and avoiding cannibalisation.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "How many articles should a topic cluster have?",
+        "answer": "Enough to cover the main questions buyers ask. That could be five or twenty depending on the subject."
+      },
+      {
+        "question": "Is the pillar page always a blog post?",
+        "answer": "No. For service businesses, the service page is often the best pillar, supported by blog articles."
+      },
+      {
+        "question": "Can one article belong to two clusters?",
+        "answer": "It can link to both, but give it one primary cluster so its purpose stays clear."
+      },
+      {
+        "question": "What if I already have many unrelated posts?",
+        "answer": "Audit them: merge overlapping posts, redirect weak duplicates to the stronger page, and add internal links to fit them into clusters."
+      },
+      {
+        "question": "How long before topic clusters show results?",
+        "answer": "Like most SEO work, it usually takes months, depending on competition and your site's existing strength."
+      },
+      {
+        "question": "Do topic clusters work in Arabic too?",
+        "answer": "Yes. Plan Arabic clusters from Arabic search behaviour; they don't need to mirror the English ones."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-79-ar",
+    "slug": "اعلانات-يوتيوب",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "إعلانات يوتيوب للشركات: الأنواع والتكلفة وكيف تبدأ",
+    "h1": "إعلانات يوتيوب للشركات: الأنواع والتكلفة وكيف تبدأ",
+    "excerpt": "دليل إعلانات يوتيوب الممولة للشركات في مصر: أنواع الإعلانات، متى تستخدمها، كيف تكتب فيديو إعلاني لا يُتخطى، الاستهداف، وقياس النتائج.",
+    "content": "يوتيوب ليس فقط منصة فيديوهات طويلة؛ هو محرك بحث ضخم يذهب إليه الناس ليتعلموا ويقارنوا ويشاهدوا مراجعات قبل الشراء. الإعلان عليه يسمح لك بالظهور قبل أو أثناء فيديو يشاهده عميلك المحتمل، أو في نتائج البحث داخل يوتيوب. لكن الإعلان الذي يبدو كإعلان تلفزيوني تقليدي يُتخطى بسرعة. هذا الدليل يشرح متى يفيد يوتيوب وكيف تستخدمه بشكل صحيح.\n\n## الإجابة المختصرة\n\nإعلانات يوتيوب تُدار من Google Ads، وأشهر أنواعها: الإعلانات القابلة للتخطي التي تظهر قبل الفيديو أو أثناءه، وإعلانات المصدّات القصيرة غير القابلة للتخطي، وإعلانات الظهور في نتائج البحث والاقتراحات، وإعلانات الشورتس ([مساعدة Google Ads](https://support.google.com/google-ads/answer/2375464)). تناسب يوتيوب الحملات التي تحتاج شرحًا أو عرضًا بصريًا للمنتج. سر النجاح هو أول خمس ثوانٍ: اعرض المشكلة أو المنتج فورًا، واستهدف حسب الاهتمامات أو الكلمات أو زوار موقعك، وقِس النتائج بالتحويلات لا بعدد المشاهدات فقط.\n\n## ما أنواع إعلانات يوتيوب؟\n\n| النوع | كيف يعمل | مناسب لـ |\n|---|---|---|\n| قابل للتخطي (In-stream) | يظهر قبل الفيديو أو أثناءه، ويمكن تخطيه بعد 5 ثوانٍ | معظم الشركات؛ الإعلان المشاهد بالكامل غالبًا أعلى قيمة |\n| غير قابل للتخطي | إعلان قصير يجب مشاهدته | رسالة قصيرة واحدة، وعي واسع |\n| مصدّات (Bumper) | 6 ثوانٍ غير قابلة للتخطي | التذكير بالعلامة أو العرض |\n| إعلانات الظهور (In-feed) | تظهر في نتائج البحث والاقتراحات | فيديوهات تعليمية أو مراجعات يختار الناس مشاهدتها |\n| الشورتس | فيديو عمودي قصير بين الشورتس | الوصول لجمهور الموبايل الأصغر سنًا |\n\nالمواصفات الدقيقة لكل نوع قد تتغير، وتجدها في [صفحة أشكال إعلانات الفيديو](https://support.google.com/google-ads/answer/2375464).\n\n## متى يكون يوتيوب مناسبًا لشركتك؟\n\n- **منتج يحتاج شرحًا:** برنامج، جهاز، خدمة جديدة، عقار.\n- **قرار شراء أطول:** الناس يبحثون عن مراجعات ومقارنات قبل الشراء.\n- **عندك محتوى فيديو جيد** أو يمكنك إنتاجه.\n- **إعادة استهداف:** عرض فيديو لمن زار موقعك ولم يشترِ.\n\nإن كان هدفك طلبات سريعة لمنتج بسيط بميزانية صغيرة، فإعلانات البحث أو إعلانات ميتا قد تكون بداية أنسب. راجع [إعلانات جوجل ولا فيسبوك](/ar/blog/اعلانات-جوجل-ام-فيسبوك).\n\n## كيف تكتب إعلان يوتيوب لا يُتخطى؟\n\n1. **الثواني الخمس الأولى:** ابدأ بالمشكلة أو النتيجة أو المنتج في الاستخدام. لا شعار طويل ولا مقدمة.\n2. **اذكر اسم العلامة مبكرًا:** حتى من يتخطى يعرف من أنت.\n3. **رسالة واحدة:** إعلان يحاول قول خمس أشياء لا يقول شيئًا.\n4. **دليل بصري:** اعرض المنتج يعمل، أو قبل وبعد، أو تجربة عميل حقيقي بموافقته.\n5. **دعوة واضحة:** ماذا يفعل المشاهد الآن؟ زيارة الموقع، واتساب، تحميل التطبيق.\n6. **نسخ بأطوال مختلفة:** 6 ثوانٍ و15 ثانية و30 ثانية أو أكثر.\n\nلكتابة السيناريو بالتفصيل راجع [كتابة سيناريو موشن جرافيك](/ar/blog/كتابة-سيناريو-موشن-جرافيك)، فالمبادئ نفسها تنطبق على الإعلانات المصورة.\n\n## كيف تستهدف الجمهور على يوتيوب؟\n\n- **الاهتمامات والجماهير الجاهزة:** أشخاص مهتمون بمجالات أو في مرحلة شراء معينة.\n- **الكلمات والمواضيع:** الظهور على فيديوهات مرتبطة بموضوع منتجك.\n- **أماكن محددة:** قنوات أو فيديوهات بعينها.\n- **بياناتك:** زوار الموقع، قوائم العملاء، من شاهد فيديوهاتك.\n- **الموقع واللغة والعمر.**\n\n## ماذا عن الإعلان داخل فيديوهات المؤثرين؟\n\nهذا مختلف عن إعلانات Google Ads: هو اتفاق مباشر مع صانع المحتوى. يوتيوب يطلب الإفصاح عن الترويج المدفوع عبر خيار مخصص عند رفع الفيديو ([مساعدة يوتيوب](https://support.google.com/youtube/answer/154235)). للتفاصيل راجع [التسويق عبر المؤثرين](/ar/blog/التسويق-عبر-المؤثرين).\n\n## كيف تقيس نجاح إعلانات يوتيوب؟\n\n- **المشاهدات ونسبة المشاهدة:** تقيس جودة الإعلان نفسه.\n- **الزيارات والتحويلات:** اربط Google Ads بتتبع التحويلات على موقعك.\n- **زيادة البحث عن اسمك:** بعد حملات الوعي، قد يزيد البحث عن علامتك التجارية في جوجل.\n- **التحويلات بعد المشاهدة:** بعض العملاء يشاهدون الإعلان ثم يشترون لاحقًا دون الضغط عليه، وGoogle Ads يمكنه احتساب ذلك ضمن إعدادات القياس.\n\nلضبط القياس راجع [Google Ads conversion tracking](/blog/google-ads-conversion-tracking) (بالإنجليزية).\n\n## كيف تعمل ويب وورك على إعلانات يوتيوب؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nنحدد معك الهدف ونوع الإعلان المناسب، ونساعد في كتابة السيناريو وإنتاج الفيديو بالموشن جرافيك أو التصوير، ثم نضبط الاستهداف وتتبع التحويلات، ونختبر نسخًا مختلفة من أول خمس ثوانٍ لأنها الجزء الأكثر تأثيرًا.\n\n\n## ابدأ إعلانات يوتيوب\n\nأرسل لنا منتجك والهدف من الحملة، ونقترح نوع الإعلان وفكرة الفيديو وميزانية تجريبية.\n\n- **واتساب:** [اسأل عن إعلانات يوتيوب](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D9%85%D9%84%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D9%8A%D9%88%D8%AA%D9%8A%D9%88%D8%A8)\n- **صفحة الخدمة:** [إدارة إعلانات فيسبوك وجوجل](/ar/ادارة-اعلانات-فيسبوك-جوجل) · [الموشن جرافيك](/ar/services/motion-graphic)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [إعلانات بحث جوجل](/ar/blog/اعلانات-بحث-جوجل) · [إعلانات انستجرام](/ar/blog/اعلانات-انستجرام) · [حملات إعادة الاستهداف](/ar/blog/حملات-اعادة-الاستهداف)",
+    "category": {
+      "ar": "التسويق الرقمي",
+      "en": "Digital Marketing"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/youtube-ads-ar.webp",
+    "coverAlt": "مشغل فيديو كبير بزر تشغيل أحمر وزر تخطي الإعلان وعداد ثوانٍ وخط زمني برتقالي",
+    "focusKeyword": "اعلانات يوتيوب",
+    "secondaryKeywords": [
+      "اعلانات يوتيوب الممولة",
+      "انواع اعلانات يوتيوب",
+      "الاعلان على يوتيوب للشركات",
+      "اعلانات يوتيوب رمضان"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "إعلانات يوتيوب للشركات: الأنواع والتكلفة والإعداد | ويب وورك",
+    "seoDescription": "دليل إعلانات يوتيوب الممولة للشركات في مصر: أنواع الإعلانات، متى تستخدمها، كيف تكتب فيديو إعلاني لا يُتخطى، الاستهداف، وقياس النتائج.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "هل أدفع إن تخطى المشاهد الإعلان؟",
+        "answer": "في الإعلانات القابلة للتخطي، يعتمد ذلك على نوع المزايدة والهدف. في كثير من الإعدادات تدفع عند مشاهدة مدة معينة أو التفاعل، لا عند مجرد الظهور."
+      },
+      {
+        "question": "ما طول إعلان يوتيوب المثالي؟",
+        "answer": "لا يوجد طول واحد. جهّز نسخة قصيرة جدًا للتذكير، ونسخة 15 إلى 30 ثانية للعرض، ونسخة أطول للشرح إن كان المنتج يحتاج."
+      },
+      {
+        "question": "هل أحتاج قناة يوتيوب للإعلان؟",
+        "answer": "نعم، يجب رفع فيديو الإعلان على قناة يوتيوب لربطه بالحملة، ويمكن أن يكون الفيديو غير مدرج في القناة."
+      },
+      {
+        "question": "هل إعلانات يوتيوب مكلفة؟",
+        "answer": "التكلفة تعتمد على الاستهداف والمنافسة والهدف. يمكن البدء بميزانية تجريبية صغيرة وقياس النتائج قبل التوسع."
+      },
+      {
+        "question": "هل يمكن الإعلان في رمضان؟",
+        "answer": "نعم، ورمضان موسم مشاهدة مرتفع، لكن المنافسة على الإعلانات ترتفع أيضًا. خطط للمحتوى والميزانية مبكرًا."
+      },
+      {
+        "question": "هل الموشن جرافيك مناسب لإعلانات يوتيوب؟",
+        "answer": "مناسب جدًا لشرح الخدمات والمنتجات الرقمية. راجع الموشن جرافيك في التسويق."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-92-en",
+    "slug": "ga4-setup-guide",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "GA4 Setup Guide for Business Websites",
+    "h1": "GA4 Setup Guide for Business Websites",
+    "excerpt": "Set up GA4 for a business website: data stream, Tag Manager, tracking forms, WhatsApp and phone clicks as key events, and reports.",
+    "content": "Many businesses have Google Analytics installed and never open it, because the default reports show traffic but not the thing they care about: enquiries and sales. GA4 can answer \"which channels bring customers?\", but only if it's set up to record the actions that matter, such as form submissions, WhatsApp clicks, phone calls and purchases. This guide walks through a practical setup for a typical business website.\n\n## Quick answer\n\nTo set up GA4 properly: create a GA4 property and a web data stream ([Analytics Help](https://support.google.com/analytics/answer/9304153)), install the tag directly or through Google Tag Manager, keep enhanced measurement on, then add events for the actions that represent business value (form submit, WhatsApp click, phone click, purchase) and mark the important ones as key events ([key events](https://support.google.com/analytics/answer/13128484)). Link GA4 with Google Ads and Search Console, set data retention, filter internal traffic, and handle consent where required.\n\n## Step 1: Create the property and data stream\n\n1. In Google Analytics, create an account (your company) and a GA4 property.\n2. Set the reporting time zone and currency correctly (for example, Cairo time and EGP).\n3. Add a **Web data stream** for your domain.\n4. Copy the Measurement ID (it starts with `G-`).\n\nCreate it under a company-owned Google account and add your agency as a user. Don't let your analytics live only in a freelancer's account.\n\n## Step 2: Install the tag\n\n| Option | Best for |\n|---|---|\n| Google Tag Manager | Most business sites; easier to add events without code changes |\n| gtag.js in the site code | Simple sites with few custom events |\n| CMS plugin or platform integration | WordPress, Shopify and similar platforms |\n\nTag Manager is a container that holds all your tags and triggers in one place ([Tag Manager Help](https://support.google.com/tagmanager/answer/6103696)). Install it once, then manage GA4 and other tags from its interface.\n\n## Step 3: Keep enhanced measurement on\n\nGA4's enhanced measurement automatically tracks page views, scrolls, outbound clicks, site search, video engagement and file downloads. Review the settings in the data stream and keep what's useful.\n\n## Step 4: Track the actions that matter\n\n| Action | Event name (example) | How to track |\n|---|---|---|\n| Contact form submitted | `generate_lead` | Trigger on the thank-you page or a successful submit |\n| WhatsApp button click | `whatsapp_click` | Click trigger on links to wa.me |\n| Phone click | `phone_click` | Click trigger on `tel:` links |\n| Email click | `email_click` | Click trigger on `mailto:` links |\n| Quote request | `request_quote` | Form-specific trigger |\n| Purchase | `purchase` | E-commerce integration with value and currency |\n\nUse consistent, lowercase event names. Add parameters such as `form_name` or `button_location` so you can tell which form or button was used.\n\n## Step 5: Mark key events\n\nKey events are the events you treat as conversions. Mark only the ones that represent real business value, typically leads and purchases. Marking every scroll or click as a key event makes reports meaningless.\n\n## Step 6: Connect and configure\n\n- **Link Google Ads** so key events can be imported for bidding and reporting. Our [Google Ads conversion tracking](/blog/google-ads-conversion-tracking) guide covers the ads side.\n- **Link Search Console** to see organic queries alongside behaviour. See our [Search Console guide](/blog/google-search-console-guide).\n- **Set data retention** to the longest available option for your property.\n- **Define internal traffic** (your office IP) and filter it out.\n- **Use UTM parameters** on campaign links (social posts, emails, influencer links) so they're attributed correctly.\n\n## Step 7: Consent and privacy\n\nIf you serve visitors from regions with consent requirements, or you want to follow best practice, use a consent banner and Google's consent mode so tags respect visitors' choices. Don't send personal data such as names, emails or phone numbers to GA4.\n\n## Which reports should you check?\n\n- **Acquisition → Traffic acquisition:** sessions and key events by channel (organic search, paid, social, direct, referral).\n- **Engagement → Pages and screens:** which pages attract and engage visitors.\n- **Engagement → Events:** confirm your events are firing.\n- **Advertising / Attribution:** which channels contribute to key events.\n- **Explorations:** funnels from landing page to lead.\n\nFor turning this into business metrics, see [how to measure marketing ROI](/blog/marketing-roi-metrics).\n\n## How do you test the setup?\n\n1. Use **Tag Assistant / Preview mode** in Tag Manager.\n2. Open GA4 **DebugView** and perform each action yourself.\n3. Check **Realtime** for events appearing.\n4. After 24–48 hours, confirm events in standard reports.\n\n## Common GA4 mistakes\n\n- Counting a form \"submit\" when the form failed validation.\n- Tracking WhatsApp clicks only on the homepage button, not the floating button.\n- Duplicate tags (plugin plus hard-coded tag) doubling page views.\n- Wrong time zone or currency.\n- No internal traffic filter, so staff visits inflate data.\n- Never checking that events still fire after a website update.\n\n## How Webwork sets up analytics\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development.\n\nOn every site we launch, we install GA4 through Tag Manager under your company account, track forms, WhatsApp, phone and email clicks with clear names, mark the right key events, and link Google Ads and Search Console. For existing sites, we audit the setup, remove duplicates, and document what's tracked so your team can trust the numbers.\n\n\n## Get your tracking right\n\nSend us your website and we'll check what GA4 is tracking now and what's missing.\n\n- **WhatsApp:** [Ask for a GA4 setup review](__WA__?text=Hello%2C%20I%20would%20like%20help%20setting%20up%20Google%20Analytics%204)\n- **Service pages:** [Digital marketing](/services/digital-marketing) · [SEO services](/services/seo-optimization)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [Meta Conversions API](/blog/meta-conversions-api) · [Google Ads conversion tracking](/blog/google-ads-conversion-tracking) · [Landing page design](/blog/landing-page-design)",
+    "category": {
+      "ar": "التسويق الرقمي",
+      "en": "Digital Marketing"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/ga4-setup-en.webp",
+    "coverAlt": "Analytics dashboard with a funnel from visit to form submit, event tags for WhatsApp and phone clicks, and a gear",
+    "focusKeyword": "GA4 setup guide",
+    "secondaryKeywords": [
+      "GA4 setup for website",
+      "GA4 key events",
+      "Google Tag Manager GA4",
+      "track WhatsApp clicks GA4"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "GA4 Setup Guide: Events and Key Events for Businesses",
+    "seoDescription": "Set up GA4 for a business website: data stream, Tag Manager, tracking forms, WhatsApp and phone clicks as key events, and reports.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "Is GA4 free?",
+        "answer": "Yes, standard GA4 is free. An enterprise version exists for very large organisations."
+      },
+      {
+        "question": "What's the difference between events and key events?",
+        "answer": "Events record any interaction. Key events are the subset you mark as important business outcomes."
+      },
+      {
+        "question": "Can GA4 track WhatsApp conversations?",
+        "answer": "It can track clicks on WhatsApp links. Whether the conversation turns into a sale has to be recorded in your CRM or sales process."
+      },
+      {
+        "question": "Do I need Google Tag Manager?",
+        "answer": "Not strictly, but it makes adding and changing tracking much easier without editing site code."
+      },
+      {
+        "question": "Why are GA4 numbers lower than my ad platform's numbers?",
+        "answer": "Platforms use different attribution models and can count views or clicks differently. Compare trends rather than expecting identical figures."
+      },
+      {
+        "question": "How long until data appears?",
+        "answer": "Realtime shows events within seconds; standard reports can take up to a day or two."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-72-ar",
+    "slug": "تصميم-موقع-تعليمي",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "تصميم موقع تعليمي: دليل مراكز التدريب والمدارس والأكاديميات",
+    "h1": "تصميم موقع تعليمي: دليل مراكز التدريب والمدارس والأكاديميات",
+    "excerpt": "كيف تصمم موقعًا تعليميًا لمركز تدريب أو مدرسة أو أكاديمية في مصر: صفحات الكورسات، التسجيل والدفع، منصة التعلم، والظهور في جوجل.",
+    "content": "ولي الأمر يبحث عن مدرسة، والموظف يبحث عن كورس يرفع مستواه، والطالب يقارن بين ثلاثة مراكز في نفس المنطقة. كلهم يفتحون المواقع ويبحثون عن نفس الأشياء: ماذا سأتعلم؟ من سيدرّسني؟ كم السعر؟ متى يبدأ؟ وكيف أسجل؟ الموقع التعليمي الناجح يجيب عن هذه الأسئلة بوضوح، ثم يجعل التسجيل سهلًا.\n\n## الإجابة المختصرة\n\nالموقع التعليمي الجيد يحتوي على صفحة مستقلة لكل كورس أو برنامج تشرح المحتوى والمدة والمواعيد والمدرب والسعر وطريقة التسجيل، مع نموذج تسجيل أو دفع بسيط يعمل على الموبايل. وإن كنت تقدم تعليمًا أونلاين تحتاج منصة تعلم (LMS) بحسابات للطلاب وتتبع للتقدم. ويكتمل الموقع بصفحات للمدربين وآراء طلاب حقيقية وسيو يستهدف أسماء الكورسات كما يبحث عنها الناس.\n\n## ما نوع الموقع التعليمي الذي تحتاجه؟\n\n| النوع | مناسب لـ | المكونات الأساسية |\n|---|---|---|\n| موقع تعريفي | مدرسة، حضانة، مركز دروس | البرامج، المرافق، القبول، التواصل |\n| موقع كورسات مع تسجيل | مراكز التدريب الحضوري | صفحات الكورسات، المواعيد، التسجيل والدفع |\n| منصة تعلم أونلاين | أكاديميات أونلاين ومدربون | حسابات الطلاب، فيديوهات، اختبارات، شهادات |\n| موقع مختلط | من يقدم حضوري وأونلاين | كل ما سبق مع فصل واضح بين النوعين |\n\nحدد النوع قبل التصميم، لأن منصة تعلم كاملة تختلف كثيرًا في التكلفة والمدة عن موقع تعريفي.\n\n## ماذا يجب أن تحتوي صفحة الكورس؟\n\nصفحة الكورس هي أهم صفحة في الموقع، فهي التي تظهر في جوجل وتقنع الطالب:\n\n1. **اسم الكورس كما يبحث عنه الناس**، مثل \"كورس محاسبة للمبتدئين\" وليس اسمًا تسويقيًا غامضًا.\n2. **لمن هذا الكورس** ومستوى البداية المطلوب.\n3. **ما سيتعلمه الطالب** في نقاط واضحة ومحتوى الجلسات.\n4. **المدة والمواعيد والمكان** أو طريقة الحضور أونلاين.\n5. **المدرب**: خبرته الحقيقية وصورته.\n6. **السعر وطرق الدفع** والتقسيط إن وجد.\n7. **الشهادة**: من يصدرها وما قيمتها الحقيقية، دون مبالغة.\n8. **آراء طلاب سابقين** حقيقية بأسمائهم وموافقتهم.\n9. **زر تسجيل واضح** وأسئلة شائعة خاصة بالكورس.\n\n## كيف تنظم التسجيل والدفع؟\n\n- **نموذج قصير:** الاسم والهاتف والكورس والموعد المفضل. التفاصيل الأخرى بعد التواصل.\n- **تأكيد فوري:** رسالة على الشاشة وإيميل أو واتساب بتفاصيل الحجز.\n- **الدفع:** يمكن البدء بالدفع في المركز أو التحويل، ثم إضافة بوابة دفع إلكتروني. راجع [بوابات الدفع الإلكتروني في مصر](/ar/blog/بوابات-الدفع-الالكتروني-مصر) للخيارات.\n- **قوائم الانتظار:** إن اكتملت المجموعة، اجمع بيانات المهتمين بالموعد القادم بدل خسارتهم.\n\n## متى تحتاج منصة تعلم أونلاين (LMS)؟\n\nتحتاجها إن كنت تبيع محتوى مسجلًا أو تدير فصولًا أونلاين بانتظام. المكونات المعتادة:\n\n- حسابات للطلاب ولوحة تعرض الكورسات المشتراة.\n- دروس فيديو محمية من التحميل المباشر قدر الإمكان.\n- اختبارات وواجبات وتتبع لتقدم الطالب.\n- شهادات إتمام تُصدر تلقائيًا.\n- لوحة للإدارة لمتابعة الطلاب والمبيعات.\n\nيمكن بناء ذلك على أنظمة جاهزة مثل إضافات ووردبريس التعليمية أو بتطوير خاص. القرار يشبه قرار [ووردبريس أم برمجة خاصة](/ar/blog/ووردبريس-ام-برمجة-خاصة)، ويعتمد على عدد الطلاب والميزات المطلوبة والميزانية.\n\n## ما الذي يجب مراعاته في الموقع التعليمي تحديدًا؟\n\n- **الموبايل أولًا:** نسبة كبيرة من الطلاب وأولياء الأمور يتصفحون من الهاتف.\n- **السرعة:** صفحات الفيديو والصور الثقيلة تحتاج ضغطًا وتحميلًا ذكيًا. معايير جوجل لتجربة الصفحة موضحة في [web.dev](https://web.dev/articles/vitals).\n- **سهولة الوصول:** خطوط مقروءة وتباين ألوان كافٍ وترجمة نصية للفيديو حيث أمكن، فهذا يخدم الجميع وليس فقط ذوي الإعاقة ([W3C](https://www.w3.org/WAI/fundamentals/accessibility-intro/)).\n- **الخصوصية:** إن كان الموقع يجمع بيانات أطفال أو طلاب، فاجمع أقل قدر ممكن واشرح كيف تستخدمه.\n- **تحديث المواعيد:** موعد قديم على الموقع يعني اتصالات وشكاوى.\n\n## كيف يظهر الموقع التعليمي في جوجل؟\n\n- صفحة مستقلة لكل كورس بعنوان ووصف يطابقان ما يبحث عنه الناس، مثل \"كورس جرافيك ديزاين في مدينة نصر\".\n- محتوى مفيد مثل أدلة \"كيف تبدأ في...\" يربط بصفحات الكورسات.\n- ملف جوجل التجاري للمركز بالعنوان والساعات والصور.\n- روابط داخلية من المقالات إلى الكورسات المرتبطة.\n\nأساسيات السيو هذه موضحة في [دليل جوجل للمبتدئين](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)، وفي مقالنا [ما هو السيو](/ar/blog/ما-هو-السيو).\n\n## كيف تعمل ويب وورك على المواقع التعليمية؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nنبدأ بحصر البرامج وطريقة التسجيل الحالية ومن سيدير الموقع يوميًا، ثم نحدد إن كان المطلوب موقعًا تعريفيًا أو موقع كورسات أو منصة تعلم كاملة. نبني قالبًا موحدًا لصفحات الكورسات يسهل على فريقك إضافة كورس جديد، ونربط التسجيل بواتساب أو بنظام دفع، ونجهز السيو لكل صفحة كورس من البداية.\n\n\n## ابدأ موقعك التعليمي\n\nأرسل لنا نوع المؤسسة وعدد البرامج وهل تقدمون تعليمًا أونلاين، ونقترح عليك نوع الموقع المناسب مع عرض سعر مكتوب.\n\n- **واتساب:** [اطلب عرض سعر لموقع تعليمي](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A)\n- **صفحة الخدمة:** [تصميم مواقع في القاهرة](/ar/تصميم-مواقع-القاهرة) · [خدمات السيو](/ar/خدمات-سيو)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [محتويات موقع الشركة](/ar/blog/محتويات-موقع-الشركة) · [كتابة محتوى المواقع](/ar/blog/كتابة-محتوى-المواقع) · [تحسين سرعة الموقع](/ar/blog/تحسين-سرعة-الموقع)",
+    "category": {
+      "ar": "تصميم وتطوير المواقع",
+      "en": "Web Design & Dev"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/education-website-ar.webp",
+    "coverAlt": "شاشة لابتوب تعرض صفحة كورس بفيديو ودروس مرقمة بجانب قبعة تخرج وشريط تقدم أزرق",
+    "focusKeyword": "تصميم موقع تعليمي",
+    "secondaryKeywords": [
+      "تصميم موقع مركز تدريب",
+      "تصميم موقع مدرسة",
+      "موقع كورسات اونلاين",
+      "تصميم موقع الكتروني تعليمي"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "تصميم موقع تعليمي لمراكز التدريب والمدارس | ويب وورك",
+    "seoDescription": "كيف تصمم موقعًا تعليميًا لمركز تدريب أو مدرسة أو أكاديمية في مصر: صفحات الكورسات، التسجيل والدفع، منصة التعلم، والظهور في جوجل.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "ما الفرق بين موقع تعليمي ومنصة تعلم؟",
+        "answer": "الموقع التعليمي يعرّف بالبرامج ويستقبل التسجيل. منصة التعلم تقدم المحتوى نفسه للطلاب داخل حسابات مع متابعة التقدم."
+      },
+      {
+        "question": "هل أبدأ بمنصة تعلم كاملة؟",
+        "answer": "ليس بالضرورة. كثير من المراكز تبدأ بموقع كورسات وتسجيل، ثم تضيف منصة التعلم عندما يصبح المحتوى الأونلاين جزءًا ثابتًا من العمل."
+      },
+      {
+        "question": "هل أضع الأسعار على الموقع؟",
+        "answer": "إن كانت ثابتة فنعم، فهي تقلل الاستفسارات وتفلتر المهتمين فعلًا. إن كانت تختلف، اكتب \"يبدأ من\" أو وضح ما يحدد السعر."
+      },
+      {
+        "question": "كيف أحمي فيديوهات الكورسات من النسخ؟",
+        "answer": "لا توجد حماية كاملة، لكن استضافة الفيديو على خدمة تمنع التحميل المباشر وربط المشاهدة بحساب الطالب يقللان النسخ كثيرًا."
+      },
+      {
+        "question": "هل أحتاج تطبيق موبايل للمنصة التعليمية؟",
+        "answer": "في البداية غالبًا لا. موقع متجاوب جيد يكفي، وراجع تطبيق موبايل أم موقع قبل القرار."
+      },
+      {
+        "question": "كيف أعرف أي كورس يجلب طلابًا من الموقع؟",
+        "answer": "تتبّع التسجيلات والضغط على واتساب لكل صفحة كورس في Google Analytics، وقارن الأرقام شهريًا."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-88-en",
+    "slug": "website-accessibility",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "Website Accessibility: A Practical WCAG Checklist for Businesses",
+    "h1": "Website Accessibility: A Practical WCAG Checklist for Businesses",
+    "excerpt": "Website accessibility for businesses: WCAG 2.2 explained simply, a practical checklist, testing tools, and tips for Arabic pages.",
+    "content": "Accessibility is often treated as a compliance task for large organisations. In practice, it's about whether people can use your website: someone with low vision reading your prices, someone using a keyboard instead of a mouse filling in your contact form, an older customer on a small phone in bright sunlight. Fixing accessibility problems usually makes the site clearer and easier for every visitor.\n\n## Quick answer\n\nWebsite accessibility means people with disabilities can perceive, understand, navigate and interact with your site. The reference standard is WCAG (Web Content Accessibility Guidelines), currently version 2.2, published by W3C with three conformance levels: A, AA and AAA ([W3C](https://www.w3.org/WAI/standards-guidelines/wcag/)). Most organisations aim for level AA. The fixes with the biggest impact are sufficient colour contrast, full keyboard access with visible focus, text alternatives for meaningful images, labelled form fields with clear error messages, captions for video, and correct heading structure.\n\n## Who benefits from an accessible website?\n\nW3C explains that accessibility supports people with visual, hearing, motor, speech and cognitive disabilities, and also benefits older users, people with temporary injuries, and anyone in difficult conditions such as bright light or slow connections ([W3C](https://www.w3.org/WAI/fundamentals/accessibility-intro/)). For a business, this means:\n\n- More customers can complete purchases and enquiries.\n- Clearer structure helps search engines and AI tools understand pages.\n- Lower legal and reputational risk when working with international clients or public bodies that require accessibility.\n\n## What does WCAG actually ask for?\n\nWCAG is organised around four principles, often shortened to POUR:\n\n| Principle | Meaning | Examples |\n|---|---|---|\n| Perceivable | Users can see or hear the content | Alt text, captions, contrast |\n| Operable | Users can navigate and interact | Keyboard access, enough time, no flashing content |\n| Understandable | Content and controls are clear | Labels, consistent navigation, helpful errors |\n| Robust | Works with assistive technologies | Valid markup, proper roles and names |\n\nLevel A covers the most basic barriers, AA addresses the most common ones for most users, and AAA is stricter and not always achievable for every page.\n\n## A practical accessibility checklist\n\n### Text and colour\n- Body text contrast meets WCAG AA ratios against its background.\n- Don't use colour alone to show meaning (for example, red for errors without an icon or message).\n- Text can be resized without breaking the layout.\n\n### Images and media\n- Meaningful images have descriptive alt text; decorative images have empty alt.\n- Videos have captions; audio content has transcripts.\n- No auto-playing video with sound.\n\n### Navigation and keyboard\n- Every link, button and form control is reachable and usable by keyboard.\n- A visible focus outline shows where you are.\n- A \"skip to content\" link on pages with long navigation.\n- Logical heading order (one H1, then H2, H3).\n\n### Forms\n- Every field has a visible label, not just placeholder text.\n- Errors explain what went wrong and how to fix it.\n- Required fields are marked clearly.\n\n### Structure and language\n- The page declares its language (`lang=\"ar\"` or `lang=\"en\"`), and `dir=\"rtl\"` for Arabic.\n- Links describe their destination; avoid many \"click here\" links.\n- Tables have header cells.\n\n## What about Arabic and bilingual sites?\n\n- Set the correct `lang` and `dir` attributes so screen readers use the right voice and reading order.\n- Choose Arabic fonts with clear letterforms at small sizes; avoid overly decorative fonts for body text.\n- Test mixed Arabic and English text with a screen reader, since numbers and Latin words can be read in an unexpected order.\n\nMore on this in [bilingual website design](/blog/bilingual-website-design).\n\n## How do you test accessibility?\n\n1. **Automated checks:** Lighthouse in [PageSpeed Insights](https://pagespeed.web.dev/) includes an accessibility score and flags common issues such as missing labels and low contrast.\n2. **Keyboard test:** unplug the mouse and try to complete your main tasks with Tab, Enter and Space.\n3. **Zoom test:** zoom to 200% and check that content still works.\n4. **Screen reader spot check:** try VoiceOver on iPhone or TalkBack on Android on key pages.\n5. **Real users:** if possible, ask people who use assistive technology to test your main flows.\n\nAutomated tools catch only part of the problems; manual checks are essential.\n\n## Common accessibility mistakes\n\n- Light grey text on white backgrounds.\n- Buttons built from images or divs without accessible names.\n- Pop-ups that trap keyboard focus.\n- Carousels that move automatically with no pause control.\n- Form validation that clears what users typed.\n- Icon-only buttons without labels.\n\n## How Webwork approaches accessibility\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development.\n\nWe build accessibility into our design system rather than fixing it at the end: contrast checked in the palette, focus styles on every component, labelled form fields, correct `lang` and `dir` for Arabic pages, and an accessibility pass in testing before launch. For existing sites, we can run an audit and prioritise the fixes with the most impact. This often pairs well with a [website redesign](/blog/website-redesign-without-losing-seo) or regular [website maintenance](/blog/website-maintenance-services).\n\n\n## Make your website accessible\n\nSend us your website and we'll review the main pages and forms and list the issues worth fixing first.\n\n- **WhatsApp:** [Ask for an accessibility review](__WA__?text=Hello%2C%20I%20would%20like%20an%20accessibility%20review%20of%20my%20website)\n- **Service page:** [Web design](/services/web-design)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [Website design mistakes](/blog/website-design-mistakes) · [Bilingual website design](/blog/bilingual-website-design) · [Landing page design](/blog/landing-page-design)",
+    "category": {
+      "ar": "تصميم وتطوير المواقع",
+      "en": "Web Design & Dev"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/website-accessibility-en.webp",
+    "coverAlt": "Browser window with large readable text, a visible focus outline on a button, an eye icon and a keyboard",
+    "focusKeyword": "website accessibility",
+    "secondaryKeywords": [
+      "website accessibility standards",
+      "WCAG 2.2",
+      "website accessibility checklist",
+      "accessible web design"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "Website Accessibility: A Practical WCAG Checklist",
+    "seoDescription": "Website accessibility for businesses: WCAG 2.2 explained simply, a practical checklist, testing tools, and tips for Arabic pages.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "Is website accessibility a legal requirement in Egypt?",
+        "answer": "Requirements vary by country and sector, and this isn't legal advice. If you work with international clients, government bodies or markets with accessibility laws, check their requirements; WCAG AA is the common reference."
+      },
+      {
+        "question": "Which WCAG level should we aim for?",
+        "answer": "Level AA is the usual target for business websites. It covers the most common barriers."
+      },
+      {
+        "question": "Do accessibility overlays or widgets fix everything?",
+        "answer": "No. Overlays can't fix underlying problems in code and content, and some users find them disruptive. Fix the site itself."
+      },
+      {
+        "question": "Does accessibility help SEO?",
+        "answer": "Several practices overlap, such as descriptive alt text, clear headings and descriptive links, so accessible sites are often easier for search engines to understand."
+      },
+      {
+        "question": "How much does an accessibility fix cost?",
+        "answer": "It depends on how the site was built. Many quick wins (contrast, labels, alt text) are inexpensive; deep structural issues may be better solved during a redesign."
+      },
+      {
+        "question": "How often should we check accessibility?",
+        "answer": "Whenever you launch new templates or major features, and as part of regular maintenance."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-83-ar",
+    "slug": "برمجة-تطبيق-توصيل",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "برمجة تطبيق توصيل طلبات في مصر: المكونات والمراحل وما يجب معرفته",
+    "h1": "برمجة تطبيق توصيل طلبات في مصر: المكونات والمراحل وما يجب معرفته",
+    "excerpt": "ما الذي يحتاجه تطبيق توصيل طلبات لمطعم أو متجر أو شركة توصيل في مصر: تطبيق العميل والمندوب ولوحة التحكم، الدفع، التتبع، ومراحل التنفيذ والتكلفة.",
+    "content": "فكرة تطبيق التوصيل تبدو بسيطة: العميل يطلب، والمندوب يوصل. لكن خلف هذه البساطة نظام كامل: تطبيق للعميل، وتطبيق للمندوب، ولوحة تحكم للإدارة، وربط بالدفع والخرائط والإشعارات. وقبل كل ذلك سؤال مهم: هل تحتاج تطبيقًا الآن، أم يكفي موقع وواتساب حتى يكبر حجم الطلبات؟\n\n## الإجابة المختصرة\n\nتطبيق التوصيل يتكون عادة من ثلاثة أجزاء: تطبيق العميل للتصفح والطلب والدفع والتتبع، وتطبيق المندوب لاستلام الطلبات والملاحة وتحديث الحالة، ولوحة تحكم للإدارة تدير المنتجات والطلبات والمناديب والتقارير. التكلفة والمدة تعتمدان على عدد الميزات ونوع التوصيل (مطعم واحد أم منصة لعدة متاجر). الأفضل البدء بنسخة أولى تحتوي الأساسيات فقط، وتجربتها في منطقة محدودة قبل التوسع.\n\n## هل تحتاج تطبيق توصيل الآن؟\n\n| الوضع | الحل المناسب غالبًا |\n|---|---|\n| مطعم أو متجر واحد بطلبات محدودة | موقع بمنيو أو متجر + واتساب + تطبيقات التوصيل الحالية |\n| طلبات كثيرة وعملاء متكررون | تطبيق خاص بالعميل مع لوحة تحكم |\n| أسطول مناديب خاص | تطبيق مندوب لتوزيع الطلبات وتتبعها |\n| منصة تجمع عدة متاجر | نظام متكامل متعدد البائعين |\n\nتطبيق خاص يعني تكلفة تطوير وصيانة وتسويق لجعل الناس يحمّلونه. إن لم يكن لديك عملاء متكررون يكفون لتبرير ذلك، ابدأ بموقع. راجع [تطبيق موبايل أم موقع](/ar/blog/تطبيق-ام-موقع).\n\n## ما مكونات تطبيق العميل؟\n\n- تسجيل سريع برقم الهاتف.\n- تصفح المنتجات بالأقسام والبحث والصور والأسعار.\n- السلة واختيار العنوان على الخريطة.\n- الدفع: عند الاستلام، بطاقات، محافظ إلكترونية. راجع [بوابات الدفع الإلكتروني في مصر](/ar/blog/بوابات-الدفع-الالكتروني-مصر).\n- تتبع حالة الطلب، وإشعارات عند كل مرحلة.\n- سجل الطلبات وإعادة الطلب بضغطة.\n- التقييم والدعم.\n\n## ما مكونات تطبيق المندوب؟\n\n- استلام الطلبات المخصصة له أو قبول الطلبات المتاحة.\n- تفاصيل العنوان والملاحة إلى العميل.\n- تحديث الحالة: استلم، في الطريق، تم التسليم.\n- تسجيل التحصيل النقدي.\n- إثبات التسليم بصورة أو كود.\n- إظهار موقعه للإدارة أثناء العمل.\n\n## ما مكونات لوحة التحكم؟\n\n- إدارة المنتجات والأسعار والعروض.\n- متابعة الطلبات لحظيًا وتوزيعها على المناديب.\n- مناطق التوصيل ورسومها.\n- حسابات المناديب والتحصيل.\n- تقارير المبيعات والطلبات وأوقات التوصيل.\n- إدارة العملاء والإشعارات التسويقية.\n\n## ما مراحل تنفيذ تطبيق التوصيل؟\n\n1. **تحليل التشغيل:** كيف تعمل الطلبات اليوم؟ من يوزعها؟ ما مناطق التوصيل؟\n2. **تحديد النسخة الأولى (MVP):** الميزات الضرورية للإطلاق فقط. راجع [MVP app development](/blog/mvp-app-development) (بالإنجليزية).\n3. **تصميم واجهات الاستخدام:** مسار الطلب في أقل خطوات ممكنة. راجع [تصميم واجهة المستخدم](/ar/blog/تصميم-واجهة-المستخدم).\n4. **التطوير والربط:** الخرائط، الدفع، الإشعارات، الرسائل.\n5. **الاختبار الميداني:** تجربة حقيقية مع مناديب وعملاء في منطقة محدودة.\n6. **النشر على المتاجر:** آبل وجوجل لهما إرشادات مراجعة يجب الالتزام بها ([Apple](https://developer.apple.com/app-store/review/guidelines/)).\n7. **التشغيل والتحسين:** متابعة الأعطال وملاحظات المستخدمين وتحسين أوقات التوصيل.\n\nتفاصيل المراحل العامة في [مراحل تطوير تطبيق موبايل](/ar/blog/مراحل-تطوير-تطبيق).\n\n## ما الذي يحدد التكلفة؟\n\n- عدد التطبيقات (عميل فقط، أم عميل ومندوب ولوحة).\n- متجر واحد أم منصة لعدة متاجر.\n- طرق الدفع والربط مع أنظمة أخرى مثل المحاسبة أو المخزون.\n- التتبع اللحظي وتوزيع الطلبات تلقائيًا.\n- Flutter أم تطوير لكل منصة. راجع [Flutter أم Native](/ar/blog/فلاتر-ام-نيتف).\n\nلا توجد تكلفة ثابتة؛ راجع [تكلفة برمجة تطبيق في مصر](/ar/blog/تكلفة-برمجة-تطبيق-مصر) للعوامل، ونرسل عرضًا مكتوبًا بالبنود بعد تحديد الميزات.\n\n## ما التحديات الحقيقية بعد الإطلاق؟\n\n- **التحميلات:** الناس لا تحمّل التطبيقات بسهولة؛ تحتاج سببًا واضحًا مثل عرض أول طلب أو برنامج ولاء.\n- **الظهور في المتاجر:** اسم ووصف وصور جيدة في صفحة التطبيق ([Google Play](https://support.google.com/googleplay/android-developer/answer/4448378)). راجع [App Store Optimization](/blog/app-store-optimization) (بالإنجليزية).\n- **التشغيل:** تطبيق ممتاز مع توصيل متأخر يحصل على تقييمات سيئة.\n- **التحديثات:** أنظمة التشغيل تتغير، والتطبيق يحتاج صيانة دورية.\n\n## كيف تعمل ويب وورك على تطبيقات التوصيل؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nنبدأ بدراسة طريقة التشغيل الحالية، ثم نحدد نسخة أولى قابلة للإطلاق، ونصمم مسار الطلب للعميل والمندوب، ونبني لوحة تحكم يستطيع فريقك استخدامها يوميًا، ونساعدك في النشر على المتاجر والتسويق للتحميلات الأولى.\n\n\n## ابدأ تطبيق التوصيل\n\nأرسل لنا نوع نشاطك وعدد الطلبات التقريبي وطريقة التوصيل الحالية، ونقترح عليك الحل المناسب ونسخة أولى قابلة للتنفيذ.\n\n- **واتساب:** [اسأل عن تطبيق توصيل](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A8%D8%B1%D9%85%D8%AC%D8%A9%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D8%B7%D9%84%D8%A8%D8%A7%D8%AA)\n- **صفحة الخدمة:** [برمجة تطبيقات الموبايل](/ar/services/mobile-apps)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [تكلفة برمجة تطبيق في مصر](/ar/blog/تكلفة-برمجة-تطبيق-مصر) · [مراحل تطوير تطبيق موبايل](/ar/blog/مراحل-تطوير-تطبيق) · [تصميم موقع مطعم](/ar/blog/تصميم-موقع-مطعم)",
+    "category": {
+      "ar": "برمجة التطبيقات",
+      "en": "Apps & Web Development"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/delivery-app-ar.webp",
+    "coverAlt": "ثلاث شاشات لتطبيق توصيل: العميل والمندوب ولوحة التحكم، مع مسار على خريطة ودراجة توصيل برتقالية",
+    "focusKeyword": "تطبيق توصيل طلبات",
+    "secondaryKeywords": [
+      "برمجة تطبيق توصيل",
+      "انشاء تطبيق توصيل في مصر",
+      "تطبيق توصيل للمطاعم والمتاجر",
+      "تطبيق المندوب"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "برمجة تطبيق توصيل طلبات في مصر: المكونات والمراحل | ويب وورك",
+    "seoDescription": "ما الذي يحتاجه تطبيق توصيل طلبات لمطعم أو متجر أو شركة توصيل في مصر: تطبيق العميل والمندوب ولوحة التحكم، الدفع، التتبع، ومراحل التنفيذ والتكلفة.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "كم يستغرق تنفيذ تطبيق توصيل؟",
+        "answer": "يعتمد على الميزات وعدد التطبيقات. نسخة أولى بالأساسيات أسرع بكثير من نظام متعدد المتاجر بتوزيع تلقائي."
+      },
+      {
+        "question": "هل أحتاج تطبيقًا منفصلًا للمندوب؟",
+        "answer": "إن كان لديك مناديب خاصون، نعم غالبًا. إن كنت تعتمد على شركات شحن، قد يكفي ربطها بلوحة التحكم."
+      },
+      {
+        "question": "هل يمكن البدء بتطبيق العميل فقط؟",
+        "answer": "ممكن، مع إدارة التوصيل يدويًا من لوحة التحكم في البداية، ثم إضافة تطبيق المندوب لاحقًا."
+      },
+      {
+        "question": "هل الدفع عند الاستلام ما زال ضروريًا؟",
+        "answer": "في مصر ما زال شائعًا جدًا. وفّره مع الدفع الإلكتروني ليختار العميل."
+      },
+      {
+        "question": "هل أدفع رسومًا للنشر على المتاجر؟",
+        "answer": "نعم، آبل وجوجل لهما رسوم حساب مطور، وتطبق كل منهما شروط مراجعة يجب الالتزام بها."
+      },
+      {
+        "question": "هل يمكن ربط التطبيق بالمتجر الإلكتروني الحالي؟",
+        "answer": "غالبًا نعم، حسب منصة المتجر. هذا يسمح بإدارة المنتجات والمخزون من مكان واحد."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-95-en",
+    "slug": "app-store-optimization",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "App Store Optimization (ASO): A Practical Guide for New Apps",
+    "h1": "App Store Optimization (ASO): A Practical Guide for New Apps",
+    "excerpt": "App store optimization for iOS and Android: name and subtitle, keywords, screenshots, ratings, Arabic listings and measuring results.",
+    "content": "Launching an app on the App Store and Google Play doesn't mean anyone will find it. Store search works like a search engine, and your listing works like a landing page: it has to appear for the right searches and then convince people to install. App store optimization (ASO) is the work of improving both. It costs far less than paid installs and keeps working after launch.\n\n## Quick answer\n\nApp store optimization improves how your app ranks in App Store and Google Play search and how many viewers install it. Key elements are a clear app name and subtitle with your main keyword (Apple allows up to 30 characters for each ([Apple](https://developer.apple.com/app-store/product-page/))), relevant keywords and description, screenshots and preview videos that show the value in the first two frames, strong ratings and recent reviews, and localised listings for each language. Measure impressions, product page views, conversion rate to install and retention, and update the listing regularly.\n\n## How do app stores decide rankings?\n\nNeither store publishes its full algorithm, but their official guidance points to similar factors:\n\n- **Relevance:** how well your name, subtitle, keywords and description match the search ([Google Play](https://support.google.com/googleplay/android-developer/answer/4448378)).\n- **Quality and engagement:** ratings, reviews, crash rates and retention.\n- **Conversion:** how often people who see your listing install it.\n\n## What should the app name and subtitle say?\n\n| Element | Tips |\n|---|---|\n| App name | Brand name plus a short descriptor: \"Brand – Food Delivery\" |\n| Subtitle (iOS) | Main benefit in plain words: \"Order from local restaurants\" |\n| Short description (Android) | One-line value proposition with key terms |\n| Keyword field (iOS) | Comma-separated terms not already in name or subtitle; no repetition |\n\nAvoid generic claims such as \"best app\", which Apple explicitly advises against ([Apple](https://developer.apple.com/app-store/product-page/)). Don't use competitors' trademarks.\n\n## How should screenshots and videos work?\n\nMost users decide from the first screenshots without reading the description.\n\n1. **First two screenshots:** show the main benefit and the core screen.\n2. **Short captions** on each screenshot explaining what the user gets.\n3. **Real app screens**, not mock-ups that misrepresent the product.\n4. **Logical order:** follow the user journey (browse, select, pay, track).\n5. **Preview video:** short, showing the app in use.\n6. **Localised versions:** Arabic screenshots for Arabic store listings, with RTL interface shown.\n\n## How should you write the description?\n\n- Open with the value in one or two sentences.\n- Use short sections or bullets for features.\n- Include terms users search for, naturally.\n- Mention what's new in recent updates.\n- Add support contact and privacy information.\n\nOn Google Play, the full description contributes to search relevance, so write it carefully. On iOS, the keyword field matters more for search, but the description still affects conversion.\n\n## Why do ratings and reviews matter?\n\n- They influence both ranking and installs.\n- Ask for ratings at a positive moment (after a successful order or completed task), using the platform's native rating prompt.\n- Reply to reviews, especially negative ones, and fix the issues they raise.\n- Track crash reports; stability problems quickly turn into one-star reviews.\n\nNever buy reviews or incentivise positive ratings; both stores prohibit manipulating ratings ([App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)).\n\n## How do you localise for Arabic users?\n\n- Create Arabic listings with Arabic name or descriptor, subtitle, description and screenshots.\n- Research Arabic search terms separately; users may search in Arabic, English or transliterated words.\n- Show the Arabic interface in screenshots if the app supports it.\n- Check how your listing appears on both iOS and Android in Arabic.\n\n## How do you measure ASO?\n\n| Metric | Where | What it tells you |\n|---|---|---|\n| Impressions | App Store Connect / Play Console | Visibility in search and browse |\n| Product page views | Store analytics | Interest |\n| Conversion rate | Views → installs | Listing effectiveness |\n| Search terms (Play Console) | Acquisition reports | Which queries bring installs |\n| Retention and uninstalls | Store + app analytics | Whether the app delivers on the listing's promise |\n\nTest one change at a time: new screenshots, new subtitle. Both platforms offer tools to test listing variants.\n\n## Common ASO mistakes\n\n- Generic app name with no descriptor.\n- Screenshots that show a splash screen or login page first.\n- English-only listing for an Arabic-first audience.\n- Keyword stuffing that reads badly and risks rejection.\n- Ignoring reviews and crash reports.\n- Never updating the listing after launch.\n\n## How Webwork handles ASO\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development.\n\nWhen we build an app, we prepare the store listings alongside it: keyword research in Arabic and English, name and subtitle options, screenshot designs that follow the user journey, and descriptions. After launch, we review store analytics and reviews and update the listing. See [MVP app development](/blog/mvp-app-development) and the [app development process](/blog/app-development-process) for the build side.\n\n\n## Get your app found\n\nSend us your app's store links, or your launch plan, and we'll review the listing and suggest improvements.\n\n- **WhatsApp:** [Ask about app store optimization](__WA__?text=Hello%2C%20I%20would%20like%20help%20with%20app%20store%20optimization)\n- **Service page:** [Mobile apps](/services/mobile-apps)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [PWA vs native app](/blog/pwa-vs-native-app) · [App development cost in Egypt](/blog/app-development-cost-egypt) · [Flutter vs native](/blog/flutter-vs-native)",
+    "category": {
+      "ar": "برمجة التطبيقات",
+      "en": "Apps & Web Development"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/app-store-optimization-en.webp",
+    "coverAlt": "Phone showing an app store listing with an app icon, star rating and screenshots, beside a search bar and upward arrow",
+    "focusKeyword": "app store optimization",
+    "secondaryKeywords": [
+      "ASO",
+      "App Store product page",
+      "Google Play store listing",
+      "app ratings and reviews"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "App Store Optimization (ASO): A Guide for New Apps",
+    "seoDescription": "App store optimization for iOS and Android: name and subtitle, keywords, screenshots, ratings, Arabic listings and measuring results.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "Does ASO replace paid user acquisition?",
+        "answer": "No, but it lowers your dependence on it. Better listings also improve conversion from paid campaigns."
+      },
+      {
+        "question": "How long does ASO take to show results?",
+        "answer": "Some changes, such as screenshots, affect conversion quickly. Ranking changes usually take longer and depend on competition."
+      },
+      {
+        "question": "Should the app name include keywords?",
+        "answer": "A short descriptive keyword alongside your brand helps, but keep it natural and within character limits."
+      },
+      {
+        "question": "Do downloads from ads help organic ranking?",
+        "answer": "More installs and good engagement can help, but paid installs from poorly targeted ads with low retention don't."
+      },
+      {
+        "question": "How often should we update the listing?",
+        "answer": "Review it monthly and update with major app releases, seasonal campaigns or new features."
+      },
+      {
+        "question": "Can we use the same screenshots for iOS and Android?",
+        "answer": "You can start from the same design, but follow each platform's sizes and show each platform's interface accurately."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-77-ar",
+    "slug": "كتابة-مقالات-سيو",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "كتابة مقالات سيو: دليل عملي لمقالات تتصدر وتقنع",
+    "h1": "كتابة مقالات سيو: دليل عملي لمقالات تتصدر وتقنع",
+    "excerpt": "كيف تكتب مقالات سيو لمدونة شركتك: اختيار الموضوع ونية البحث، الهيكل والعناوين، الإجابة المختصرة والأسئلة الشائعة، الروابط الداخلية، والأخطاء الشائعة.",
+    "content": "كثير من مدونات الشركات مليئة بمقالات لا يقرأها أحد: مقالات عامة عن \"أهمية التسويق\" مكتوبة لتكرار كلمة مفتاحية، لا تجيب عن سؤال حقيقي ولا تقود القارئ لأي خطوة. مقال السيو الجيد مختلف: يبدأ من سؤال يبحث عنه عميلك فعلًا، ويجيب عنه أفضل من النتائج الموجودة، ثم يوصله للخدمة المناسبة.\n\n## الإجابة المختصرة\n\nلكتابة مقال سيو ناجح: اختر سؤالًا حقيقيًا يبحث عنه عملاؤك وافحص نتائج جوجل لفهم نية البحث، ثم ضع الإجابة المباشرة في أول المقال، وقسّم الباقي بعناوين واضحة تجيب عن الأسئلة المرتبطة، وأضف أمثلة وتفاصيل من خبرتك لا توجد في المقالات الأخرى. اختم بأسئلة شائعة وروابط داخلية لصفحة الخدمة والمقالات المرتبطة، واكتب العنوان والوصف لتشجيع النقر. جوجل يكافئ المحتوى المفيد المكتوب للناس، لا المكتوب لتكرار الكلمات ([Google Search Central](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)).\n\n## كيف تختار موضوع المقال؟\n\n- **أسئلة العملاء الحقيقية:** ما يسأله العملاء لفريق المبيعات أو على واتساب هو أفضل مصدر للمواضيع.\n- **نية البحث:** ابحث عن الكلمة وانظر للنتائج الأولى. إن كانت أدلة تفصيلية فالمطلوب دليل، وإن كانت مقارنات فاكتب مقارنة.\n- **علاقة بخدمتك:** المقال الذي يجلب زيارات لا علاقة لها بما تبيعه لا يفيد كثيرًا.\n- **عدم التكرار:** لا تكتب مقالين لنفس الكلمة. حدّث المقال الموجود بدل كتابة جديد.\n\nلاختيار الكلمات وتوزيعها راجع [كيفية اختيار الكلمات المفتاحية](/ar/blog/اختيار-الكلمات-المفتاحية).\n\n## ما الهيكل المناسب لمقال السيو؟\n\n| الجزء | الهدف |\n|---|---|\n| العنوان H1 | يحتوي الكلمة الرئيسية ويعد بفائدة واضحة |\n| مقدمة قصيرة | توضح المشكلة ولماذا يجب أن يكمل القارئ |\n| الإجابة المختصرة | 40 إلى 70 كلمة تجيب عن السؤال مباشرة |\n| عناوين H2 بصيغة أسئلة | كل عنوان يجيب عن سؤال مرتبط |\n| جداول وقوائم | للمقارنات والخطوات، فهي أسهل قراءة واقتباسًا |\n| أمثلة من خبرتك | ما يميز مقالك عن غيره |\n| الأسئلة الشائعة | أسئلة إضافية بإجابات قصيرة |\n| دعوة لاتخاذ إجراء | الخطوة التالية: تواصل، عرض سعر، صفحة خدمة |\n\nهذا الهيكل يخدم الظهور في نتائج البحث العادية وفي إجابات الذكاء الاصطناعي، لأن الإجابات القصيرة الواضحة تحت عناوين على شكل أسئلة يسهل اقتباسها. لمزيد من التفاصيل راجع [ما هو GEO](/ar/blog/ما-هو-geo).\n\n## ماذا يجعل المقال مفيدًا فعلًا؟\n\nجوجل يطرح أسئلة لتقييم المحتوى، منها: هل يقدم معلومات أو تحليلًا أصليًا؟ هل يضيف قيمة على ما في النتائج الأخرى؟ هل كُتب بخبرة واضحة؟ ([Google Search Central](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)). عمليًا:\n\n- **أضف خبرة مباشرة:** خطوات تتبعها فعلًا، أخطاء رأيتها، أسئلة يسألها عملاؤك.\n- **كن محددًا:** \"راجع سرعة الموقع\" أضعف من \"افتح PageSpeed Insights وراجع زمن ظهور أكبر عنصر\".\n- **اذكر المصادر:** عندما تذكر رقمًا أو قاعدة، اربطه بمصدره الرسمي.\n- **لا تخترع أرقامًا أو نتائج:** إحصائية بلا مصدر تضعف الثقة في المقال كله.\n- **حدّث المقال:** الأسعار والأدوات والسياسات تتغير.\n\n## كيف تكتب العنوان والوصف؟\n\n- **العنوان (Title):** حوالي 50 إلى 60 حرفًا، يبدأ بالكلمة الرئيسية ويضيف فائدة أو سنة أو مكانًا إن كان مناسبًا.\n- **الوصف (Meta Description):** جملتان تشرحان ما سيجده القارئ وتشجعان النقر.\n- **الرابط (Slug):** قصير ويحتوي الكلمة الرئيسية.\n\nجوجل قد يعيد كتابة العنوان أو الوصف أحيانًا، لكن كتابتهما بعناية تزيد فرصة استخدامهما ([دليل جوجل للمبتدئين](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)).\n\n## ما دور الروابط الداخلية والأسئلة الشائعة؟\n\n- **الروابط الداخلية:** من كل مقال إلى صفحة الخدمة المرتبطة ومقالين أو ثلاثة قريبين في الموضوع. استخدم نص رابط يصف الصفحة المستهدفة.\n- **الأسئلة الشائعة:** تجيب عن أسئلة إضافية وتفيد القراء ومحركات الإجابة. لكن لاحظ أن جوجل منذ 2023 يعرض نتائج الأسئلة الشائعة المنسقة غالبًا للمواقع الحكومية والصحية الموثوقة فقط ([Google Search Central](https://developers.google.com/search/blog/2023/08/howto-faq-changes))، فاكتبها للقارئ لا لشكل النتيجة.\n\n## ما الأخطاء الشائعة في كتابة مقالات السيو؟\n\n- حشو الكلمة المفتاحية في كل فقرة.\n- مقدمات طويلة قبل الوصول للإجابة.\n- إعادة صياغة المقالات الأولى في جوجل دون إضافة.\n- نشر مقالات ذكاء اصطناعي دون مراجعة أو خبرة. راجع [هل محتوى الذكاء الاصطناعي يضر السيو](/ar/blog/محتوى-الذكاء-الاصطناعي-والسيو).\n- غياب أي دعوة لاتخاذ إجراء في نهاية المقال.\n- نشر مقالات كثيرة ثم تركها دون تحديث أو متابعة.\n\n## كيف تعمل ويب وورك على كتابة المقالات؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nنبني خطة مقالات من أسئلة عملائك وخريطة الكلمات، ونكتب كل مقال بهيكل موحد يتضمن إجابة مختصرة وأسئلة شائعة وروابط داخلية، ونراجع كل معلومة ومصدر قبل النشر. ثم نتابع أداء المقالات في Search Console ونحدّث ما يحتاج تحديثًا.\n\n\n## ابدأ خطة مقالاتك\n\nأرسل لنا رابط موقعك وأهم أسئلة عملائك، ونقترح عليك خطة مقالات لثلاثة أشهر.\n\n- **واتساب:** [اطلب خطة مقالات سيو](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%B7%D8%A9%20%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA%20%D8%B3%D9%8A%D9%88%20%D9%84%D9%85%D9%88%D9%82%D8%B9%D9%8A)\n- **صفحة الخدمة:** [صناعة المحتوى](/ar/services/content-creation) · [خدمات السيو](/ar/خدمات-سيو)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [كتابة محتوى المواقع](/ar/blog/كتابة-محتوى-المواقع) · [اختيار الكلمات المفتاحية](/ar/blog/اختيار-الكلمات-المفتاحية) · [ما هو الباك لينك](/ar/blog/ما-هو-الباك-لينك)",
+    "category": {
+      "ar": "صناعة المحتوى",
+      "en": "Content Creation"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/seo-article-writing-ar.webp",
+    "coverAlt": "صفحة مقال بعناوين مرتبة وفقرة إجابة مميزة وقائمة أسئلة بجانب قلم ومؤشر بحث",
+    "focusKeyword": "كتابة مقالات سيو",
+    "secondaryKeywords": [
+      "كتابة مقالات seo",
+      "كتابة محتوى متوافق مع السيو",
+      "هيكل المقال",
+      "خطة مقالات المدونة"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "كتابة مقالات سيو تتصدر وتقنع: دليل عملي | ويب وورك",
+    "seoDescription": "كيف تكتب مقالات سيو لمدونة شركتك: اختيار الموضوع ونية البحث، الهيكل والعناوين، الإجابة المختصرة والأسئلة الشائعة، الروابط الداخلية، والأخطاء الشائعة.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "كم كلمة يجب أن يكون مقال السيو؟",
+        "answer": "بالقدر الذي يجيب عن السؤال كاملًا. بعض الأسئلة تكفيها 800 كلمة وأخرى تحتاج 2000. الطول ليس هدفًا في حد ذاته."
+      },
+      {
+        "question": "كم مقالًا أنشر شهريًا؟",
+        "answer": "الجودة والاستمرار أهم من العدد. مقالان أو أربعة مقالات جيدة شهريًا أفضل من عشرة مقالات ضعيفة."
+      },
+      {
+        "question": "هل أكتب المقالات بالعربية الفصحى أم العامية؟",
+        "answer": "الفصحى البسيطة مناسبة غالبًا، مع استخدام المصطلحات التي يبحث بها الناس فعلًا حتى لو كانت عامية أو إنجليزية."
+      },
+      {
+        "question": "هل يمكن استخدام الذكاء الاصطناعي في كتابة المقالات؟",
+        "answer": "كأداة مساعدة نعم، بشرط مراجعة كل معلومة وإضافة خبرة حقيقية وتحرير الأسلوب."
+      },
+      {
+        "question": "متى تظهر نتائج المقالات في جوجل؟",
+        "answer": "عادة بعد أسابيع إلى أشهر حسب قوة الموقع والمنافسة. تابع الظهور والنقرات في Search Console."
+      },
+      {
+        "question": "هل أحتاج مقالات إن كان لدي صفحات خدمات جيدة؟",
+        "answer": "المقالات تجذب الباحثين في مراحل مبكرة وتقوي صفحات الخدمات بالروابط الداخلية، فهي مكملة لها لا بديلًا عنها."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-87-en",
+    "slug": "bilingual-website-design",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "Bilingual Website Design: Getting Arabic and English Right",
+    "h1": "Bilingual Website Design: Getting Arabic and English Right",
+    "excerpt": "How to build a bilingual Arabic and English website: URL structure, hreflang, RTL layout, writing each language separately, and SEO.",
+    "content": "Most companies in Egypt and the Gulf need to speak to two audiences: Arabic-speaking customers and English-speaking partners, investors, expatriates or export buyers. A bilingual website should serve both well. Too often, one language gets all the attention and the other is a machine translation squeezed into a layout that was never designed for it. This guide covers the decisions that make a bilingual site work for people and for search engines.\n\n## Quick answer\n\nA good bilingual website gives each language its own URL (for example `/ar/` and `/` or `/en/`), links equivalent pages with hreflang annotations, and lets visitors switch language without losing their place. Arabic pages need a true right-to-left layout, Arabic-appropriate fonts and spacing, not a mirrored copy. Content should be written or properly adapted for each audience rather than translated word for word, and each language needs its own keyword research, titles and meta descriptions.\n\n## How should you structure the URLs?\n\n| Option | Example | Notes |\n|---|---|---|\n| Subdirectories | example.com/ar/… and example.com/… | Simple, shares domain strength; most common choice |\n| Subdomains | ar.example.com | Works, but more to manage |\n| Separate domains | example.eg and example.com | For truly separate country businesses |\n| Same URL, language by cookie | example.com (switches content) | Avoid: search engines may only see one language |\n\nGoogle recommends using different URLs for different language versions rather than relying on cookies or browser settings to change content ([Google Search Central](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)). Subdirectories are usually the easiest to run.\n\n## What is hreflang and do you need it?\n\nHreflang tells Google which pages are language versions of each other, so it can show the Arabic page to Arabic searchers and the English page to English searchers ([localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions)). Rules that prevent most problems:\n\n- Each page lists itself and its alternate(s).\n- Links must be reciprocal: if the English page points to the Arabic one, the Arabic page must point back.\n- Only link true equivalents. If an Arabic article has no English version, don't point it at an unrelated English page.\n- Use correct codes, such as `ar` and `en`, or `ar-EG` if you target a region specifically.\n\n## What changes in an RTL Arabic layout?\n\n- **Direction:** navigation, text alignment, breadcrumbs, and step indicators run right to left.\n- **Icons:** directional icons such as arrows and \"next\" chevrons flip; logos, media play buttons and clocks usually don't.\n- **Typography:** choose an Arabic typeface designed for screens; Arabic often needs a larger size and more line height than Latin text.\n- **Mixed content:** numbers, phone numbers, product codes and English brand names inside Arabic sentences need testing for correct ordering.\n- **Forms:** labels, error messages and placeholder text aligned correctly; phone fields usually stay left-to-right.\n- **Tables and charts:** column order and axis direction need deliberate decisions.\n\nDesign both directions from the start in your design system. Retrofitting RTL later is slower and costlier. Readable contrast and clear error messages matter in both languages ([WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/)).\n\n## Translate or write separately?\n\n| Content type | Approach |\n|---|---|\n| Legal pages, specs, policies | Accurate professional translation, reviewed |\n| Service pages | Adapt: same facts, phrasing and examples for each audience |\n| Blog and marketing content | Often better written separately, by topic and keyword for each language |\n| UI text (buttons, errors) | Short, natural phrasing in each language, not literal |\n\nMachine translation can help with drafts, but every page needs a native-level review. Awkward Arabic on a premium brand's site damages trust quickly. See our notes on [Arabic SEO](/blog/arabic-seo) for how Arabic search behaviour differs.\n\n## How should SEO work in two languages?\n\n- **Separate keyword research:** Arabic searchers may use dialect, transliterated English or English product names.\n- **Unique titles and meta descriptions** per language.\n- **Localised slugs:** Arabic slugs are fine; keep them short and readable.\n- **Internal links stay in-language:** an Arabic page should mostly link to Arabic pages.\n- **Separate structured data** in each language version.\n- **One sitemap listing both**, with alternates where they exist.\n\n## Common bilingual website mistakes\n\n- Language switcher that always goes to the homepage instead of the equivalent page.\n- English page titles on Arabic pages (or the reverse).\n- Arabic pages using a mirrored English layout with broken icons and alignment.\n- One language left months out of date.\n- Hreflang pointing to pages that aren't equivalents.\n- Fonts that render Arabic poorly on Android phones.\n\n## How Webwork builds bilingual websites\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development.\n\nOur own site runs in Arabic and English, and we build client sites the same way: separate URLs per language, a design system that handles RTL and LTR from day one, a language switcher that keeps visitors on the equivalent page, and keyword research and copy for each audience. For an example of a client site built for multilingual audiences, see [Saudisoft Localization](/portfolio/saudisoft-localization).\n\n\n## Plan your bilingual website\n\nTell us your audiences in each language and which pages matter most. We'll suggest a structure and send a written quote.\n\n- **WhatsApp:** [Ask about a bilingual website](__WA__?text=Hello%2C%20I%20need%20an%20Arabic%20and%20English%20website)\n- **Service pages:** [Web design](/services/web-design) · [SEO services](/services/seo-optimization)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [Marketing in Egypt for international brands](/blog/marketing-in-egypt-international-brands) · [Website accessibility](/blog/website-accessibility) · [Website redesign without losing SEO](/blog/website-redesign-without-losing-seo)",
+    "category": {
+      "ar": "تصميم وتطوير المواقع",
+      "en": "Web Design & Dev"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/bilingual-website-en.webp",
+    "coverAlt": "Two mirrored browser windows, one right-to-left and one left-to-right, linked by a language switch toggle",
+    "focusKeyword": "bilingual website design",
+    "secondaryKeywords": [
+      "Arabic English website",
+      "multilingual website SEO",
+      "RTL website design",
+      "hreflang"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "Bilingual Website Design: Arabic and English Done Right",
+    "seoDescription": "How to build a bilingual Arabic and English website: URL structure, hreflang, RTL layout, writing each language separately, and SEO.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "Should Arabic or English be the default language?",
+        "answer": "Choose the language most of your customers use. Many Egyptian consumer brands default to Arabic; B2B exporters often default to English."
+      },
+      {
+        "question": "Can I launch in one language and add the second later?",
+        "answer": "Yes, if the structure supports it from the start (URL pattern, RTL-ready design, CMS fields for both languages)."
+      },
+      {
+        "question": "Do I need hreflang if my pages are in different languages?",
+        "answer": "It's strongly recommended when you have equivalent pages, because it helps Google show the right language version."
+      },
+      {
+        "question": "Does a bilingual website double the cost?",
+        "answer": "Not double, but it adds work: RTL design, content in two languages, and testing. Shared design and code keep it well below two separate sites."
+      },
+      {
+        "question": "Is machine translation acceptable?",
+        "answer": "As a draft only. Every page should be reviewed by a fluent editor before publishing."
+      },
+      {
+        "question": "Should every blog post exist in both languages?",
+        "answer": "No. Publish where there's real demand in each language. Standalone articles are fine as long as hreflang only links true equivalents."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-80-ar",
+    "slug": "اعلانات-لينكد-ان",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "إعلانات لينكد إن للشركات B2B: متى تستخدمها وكيف تبدأ",
+    "h1": "إعلانات لينكد إن للشركات B2B: متى تستخدمها وكيف تبدأ",
+    "excerpt": "دليل إعلانات لينكد إن للشركات التي تبيع لشركات في مصر والخليج: الاستهداف بالمسمى الوظيفي والقطاع، أنواع الإعلانات، نماذج العملاء المحتملين، والقياس.",
+    "content": "إن كنت تبيع لشركات لا لأفراد، مثل برامج المحاسبة، أو التوريدات الصناعية، أو خدمات الترجمة، أو التدريب المؤسسي، فالمشكلة ليست في عدد من يرى إعلانك، بل في وصوله لصاحب القرار. هنا يتميز لينكد إن: يمكنك استهداف مديري المشتريات في شركات المقاولات، أو مديري الموارد البشرية في الشركات التي يزيد عدد موظفيها عن عدد معين. الثمن أعلى من فيسبوك، لكن الدقة مختلفة.\n\n## الإجابة المختصرة\n\nإعلانات لينكد إن مناسبة للشركات التي تبيع خدمات أو منتجات لشركات أخرى بقيمة صفقة تبرر تكلفة الوصول الأعلى. تتيح المنصة الاستهداف حسب المسمى الوظيفي والقطاع وحجم الشركة والأقدمية وأسماء شركات محددة ([LinkedIn Ads](https://business.linkedin.com/advertise/ads)). أفضل بداية عادة هي محتوى مفيد مثل دليل أو دراسة حالة مع نموذج عملاء محتملين داخل المنصة، ثم متابعة سريعة من فريق المبيعات. قِس النجاح بعدد الاجتماعات والفرص الحقيقية، لا بعدد النقرات.\n\n## متى تستحق إعلانات لينكد إن؟\n\n| مناسبة | غير مناسبة غالبًا |\n|---|---|\n| تبيع لشركات (B2B) | تبيع منتجات استهلاكية رخيصة للأفراد |\n| قيمة العميل الواحد عالية | هامش الربح صغير لكل عميل |\n| صاحب القرار يمكن تحديده بمسمى وظيفي | جمهورك لا يستخدم لينكد إن |\n| دورة بيع أطول تحتاج بناء ثقة | تحتاج طلبات فورية بأقل تكلفة |\n| التوظيف وبناء صورة صاحب العمل | — |\n\n## ما أنواع إعلانات لينكد إن؟\n\n- **المحتوى الممول (Sponsored Content):** يظهر في الفيد كصورة أو فيديو أو كاروسيل أو مستند.\n- **الرسائل الممولة:** رسالة تصل لصندوق الرسائل. تحتاج صياغة شخصية حذرة حتى لا تبدو مزعجة.\n- **الإعلانات النصية والديناميكية:** على جانب الصفحة في الكمبيوتر.\n- **نماذج العملاء المحتملين (Lead Gen Forms):** نموذج يُملأ تلقائيًا من بيانات الملف الشخصي دون مغادرة لينكد إن، وهو من أكثر الأشكال فاعلية في B2B.\n\n## كيف تستهدف على لينكد إن؟\n\n1. **المسمى الوظيفي أو الوظيفة والأقدمية:** مثل \"مدير مشتريات\" أو \"مدير\" وما فوق في قسم المالية.\n2. **القطاع وحجم الشركة:** شركات مقاولات من 50 موظفًا فأكثر مثلًا.\n3. **الموقع:** مصر، الخليج، أو مدن محددة.\n4. **قوائم الشركات (ABM):** رفع قائمة بالشركات المستهدفة بالاسم.\n5. **إعادة الاستهداف:** زوار موقعك ومن شاهد فيديوهاتك أو فتح نموذجك.\n\nتجنب الاستهداف الضيق جدًا في البداية، فالجمهور الصغير يرفع التكلفة ويبطئ التعلم.\n\n## ماذا تقدم في الإعلان؟\n\nطلب \"احجز اجتماعًا الآن\" من شخص لا يعرفك نادرًا ما ينجح. الأفضل تقديم قيمة أولًا:\n\n- دليل عملي أو قائمة تحقق خاصة بقطاعه.\n- دراسة حالة حقيقية لعميل بموافقته.\n- ندوة أونلاين أو جلسة تقييم مجانية محددة.\n- مقارنة أو أداة حساب تساعده في قراره.\n\nهذا يتكامل مع استراتيجية المحتوى؛ راجع [B2B content marketing strategy](/blog/b2b-content-marketing-strategy) (بالإنجليزية).\n\n## كيف تتعامل مع العملاء المحتملين بعد الإعلان؟\n\nأكبر هدر في حملات لينكد إن يحدث بعد ملء النموذج:\n\n- **المتابعة خلال ساعات:** اتصال أو رسالة شخصية تذكر ما حمّله العميل.\n- **التأهيل:** هل الشركة مناسبة؟ هل الشخص صاحب قرار أو مؤثر فيه؟\n- **ربط النموذج بنظام إدارة العملاء** أو على الأقل جدول منظم.\n- **رعاية مستمرة:** إيميلات مفيدة للعملاء غير الجاهزين بعد. راجع [التسويق بالبريد الإلكتروني](/ar/blog/التسويق-بالبريد-الالكتروني).\n\n## كيف تقيس نتائج إعلانات لينكد إن؟\n\n| المقياس | ما يخبرك به |\n|---|---|\n| تكلفة العميل المحتمل | كفاءة الإعلان والاستهداف |\n| نسبة العملاء المؤهلين | جودة الاستهداف والعرض |\n| عدد الاجتماعات والفرص | الأثر الفعلي على المبيعات |\n| قيمة الصفقات المغلقة | العائد الحقيقي على الإنفاق |\n\nدورة البيع في B2B قد تأخذ أسابيع أو أشهرًا، فلا تحكم على الحملة في أسبوعها الأول. التفاصيل في [قياس عائد التسويق](/ar/blog/قياس-عائد-التسويق).\n\n## كيف تعمل ويب وورك على إعلانات لينكد إن؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nنبدأ بتحديد العميل المثالي مع فريق المبيعات: القطاع، حجم الشركة، والمسميات الوظيفية لأصحاب القرار. ثم نجهز عرض قيمة مناسبًا مثل دليل أو دراسة حالة، ونبني الحملة بنماذج عملاء محتملين، ونربطها بطريقة متابعة واضحة، ونقيس النتائج حتى مرحلة الاجتماع والصفقة.\n\n\n## ابدأ حملة لينكد إن\n\nأرسل لنا نوع خدمتك والشركات التي تستهدفها، ونقترح عليك خطة حملة وعرض قيمة مناسبًا.\n\n- **واتساب:** [اسأل عن إعلانات لينكد إن](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D9%85%D9%84%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D8%B9%D9%84%D9%89%20%D9%84%D9%8A%D9%86%D9%83%D8%AF%20%D8%A5%D9%86%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A)\n- **صفحة الخدمة:** [إدارة الإعلانات](/ar/services/media-buying) · [استراتيجية التسويق](/ar/services/marketing-strategy)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [تحليل المنافسين في التسويق](/ar/blog/تحليل-المنافسين-في-التسويق) · [إعلانات بحث جوجل](/ar/blog/اعلانات-بحث-جوجل) · [فريق تسويق أم وكالة](/ar/blog/فريق-تسويق-ام-وكالة)",
+    "category": {
+      "ar": "التسويق الرقمي",
+      "en": "Digital Marketing"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/linkedin-ads-ar.webp",
+    "coverAlt": "بطاقات ملفات مهنية لمديرين في شركات مختلفة متصلة بإعلان مركزي وزر نموذج طلب عرض",
+    "focusKeyword": "اعلانات لينكد ان",
+    "secondaryKeywords": [
+      "مدير اعلانات لينكد ان",
+      "التسويق عبر لينكد ان للشركات",
+      "استهداف الشركات B2B",
+      "نماذج العملاء المحتملين لينكد ان"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "إعلانات لينكد إن للشركات B2B: متى تستخدمها وكيف | ويب وورك",
+    "seoDescription": "دليل إعلانات لينكد إن للشركات التي تبيع لشركات في مصر والخليج: الاستهداف بالمسمى الوظيفي والقطاع، أنواع الإعلانات، نماذج العملاء المحتملين، والقياس.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "لماذا إعلانات لينكد إن أغلى من فيسبوك؟",
+        "answer": "لأن الاستهداف المهني الدقيق والجمهور من أصحاب القرار أعلى قيمة للمعلنين. قارن التكلفة بقيمة العميل لا بتكلفة النقرة فقط."
+      },
+      {
+        "question": "هل أحتاج صفحة شركة على لينكد إن؟",
+        "answer": "نعم، الإعلانات تُنشر باسم صفحة الشركة، وصفحة نشطة بمحتوى حديث تزيد الثقة."
+      },
+      {
+        "question": "هل يصلح لينكد إن للشركات الصغيرة؟",
+        "answer": "إن كانت تبيع لشركات بقيمة صفقة مناسبة فنعم. ابدأ بجمهور محدد وميزانية تجريبية وعرض قيمة قوي."
+      },
+      {
+        "question": "هل الرسائل الممولة فعالة؟",
+        "answer": "قد تكون فعالة إن كانت شخصية ومرتبطة باهتمام المستلم. الرسائل العامة تشبه السبام وتضر صورة الشركة."
+      },
+      {
+        "question": "كم مدة الحملة قبل الحكم عليها؟",
+        "answer": "اعطِ الحملة وقتًا كافيًا لجمع عدد معقول من العملاء المحتملين ومتابعتهم، وقيّم الجودة لا العدد فقط."
+      },
+      {
+        "question": "هل أستخدم لينكد إن مع إعلانات جوجل؟",
+        "answer": "غالبًا نعم. جوجل يلتقط من يبحث بالفعل، ولينكد إن يصل لأصحاب القرار الذين لم يبحثوا بعد."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-98-en",
+    "slug": "explainer-video",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "Explainer Videos for Business: Types, Process and Best Practices",
+    "h1": "Explainer Videos for Business: Types, Process and Best Practices",
+    "excerpt": "Explainer videos for business: when they work, animated vs live action, ideal length, and the production process from script to delivery.",
+    "content": "Some products are hard to understand from text alone: a software platform, a fintech service, a new healthcare model, an industrial process. Sales teams end up explaining the same thing on every call. An explainer video does that explanation once, clearly, and can then work on your website, in ads, in sales emails and at events.\n\n## Quick answer\n\nAn explainer video is a short video, usually 60 to 120 seconds, that explains what your product or service does, who it's for and why it matters. It works best for offers that are new, complex or intangible. Most use motion graphics or 2D animation because they can simplify abstract ideas, though live action suits physical products and people-centred services. A good explainer starts with a tight script built around the viewer's problem, follows a storyboard, uses clear voice-over and captions, and ends with one call to action.\n\n## When does an explainer video work best?\n\n- **New category:** people don't yet know what your product is.\n- **Complex process:** many steps or parties involved.\n- **Intangible service:** software, consulting, insurance, financial products.\n- **Repeated sales questions:** the same explanation on every call.\n- **Onboarding:** helping new customers start using a product.\n\nIf your product is simple and visual, such as a dress or a dish, product videos or user content may serve you better.\n\n## Animated vs live action\n\n| | Animation / motion graphics | Live action |\n|---|---|---|\n| Best for | Abstract ideas, software, processes, data | Physical products, places, people and trust |\n| Flexibility | Anything can be visualised | Limited to what can be filmed |\n| Updates | Easier to update scenes later | Reshoots are costly |\n| Production | Script, storyboard, design, animation, voice | Script, location, crew, talent, editing |\n| Feel | Clean, simplified, brand-consistent | Authentic, human |\n\nMany effective videos combine both: real footage of the team or product with animated overlays explaining the concept. See [motion graphics in marketing](/blog/motion-graphics-marketing).\n\n## How long should an explainer video be?\n\nLong enough to explain one idea clearly. As a rough guide:\n\n- **Ads:** 15–30 seconds, with the key message in the first few seconds.\n- **Homepage or landing page:** around 60–90 seconds.\n- **Product or onboarding videos:** can be longer, split into chapters.\n\nCut anything that doesn't help the viewer understand or act.\n\n## What's the production process?\n\n### 1. Brief\nAudience, the one message, where the video will be used, language(s), tone and length.\n\n### 2. Script\nThe most important step. A classic structure:\n\n1. **Problem:** the situation your viewer recognises.\n2. **Solution:** your product, introduced simply.\n3. **How it works:** three steps or features, not ten.\n4. **Proof:** a real result or customer, with permission.\n5. **Call to action:** what to do next.\n\nWrite for the ear, in short sentences. Read it aloud and time it.\n\n### 3. Storyboard\nA frame-by-frame plan showing visuals for each line of script. Approving the storyboard before animation prevents expensive changes later.\n\n### 4. Style frames\nA few fully designed frames that set colours, characters, typography and icon style, consistent with your [brand guidelines](/blog/brand-guidelines).\n\n### 5. Voice-over and music\nProfessional voice in the right language and accent for your audience. For Arabic, decide between Modern Standard Arabic and Egyptian or Gulf dialect based on audience and tone.\n\n### 6. Animation or filming\nProduction according to the approved storyboard.\n\n### 7. Review, captions and delivery\nReview rounds, then captions, and exports for each platform: 16:9 for websites and YouTube, 9:16 and 1:1 cuts for social.\n\n## Where should you use the video?\n\n- **Homepage or product page**, near the top, with a poster frame and captions.\n- **Landing pages for ads.** See [landing page design](/blog/landing-page-design).\n- **YouTube ads** using Google Ads video formats ([Google Ads Help](https://support.google.com/google-ads/answer/2375464)).\n- **Sales emails and proposals.**\n- **Events and exhibitions** on screens, ideally readable without sound.\n- **Onboarding** for new customers.\n\n## Accessibility and silent viewing\n\nMany people watch with sound off. Add burned-in or closed captions, and make sure key messages also appear on screen. Captions are also an accessibility requirement under WCAG for prerecorded video with audio ([WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/)).\n\n## Common mistakes\n\n- Trying to explain every feature.\n- Starting with the company history instead of the viewer's problem.\n- Script written as a brochure, not spoken language.\n- No captions.\n- One 16:9 version used everywhere, including vertical social feeds.\n- No clear call to action at the end.\n\n## How Webwork produces explainer videos\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development, including motion graphics production.\n\nWe start with a short workshop to agree the single message, then write the script and storyboard for your approval before any animation. We produce in Arabic, English or both, with captions and cut-downs for ads and social. For script structure in Arabic, see our guide to [motion graphics scriptwriting](/ar/blog/كتابة-سيناريو-موشن-جرافيك).\n\n\n## Plan your explainer video\n\nTell us what you need to explain, to whom, and where the video will be used. We'll suggest a format and send a written quote.\n\n- **WhatsApp:** [Ask about an explainer video](__WA__?text=Hello%2C%20I%20need%20an%20explainer%20video%20for%20my%20business)\n- **Service page:** [Motion graphics](/services/motion-graphic)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [Motion graphics in marketing](/blog/motion-graphics-marketing) · [Landing page design](/blog/landing-page-design) · [B2B content marketing strategy](/blog/b2b-content-marketing-strategy)",
+    "category": {
+      "ar": "التصميم والهوية البصرية",
+      "en": "Branding & Design"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/explainer-video-en.webp",
+    "coverAlt": "Video frame with simple animated characters and icons, a play button, a storyboard strip and a timeline with keyframes",
+    "focusKeyword": "explainer video",
+    "secondaryKeywords": [
+      "animated explainer video",
+      "explainer video examples",
+      "explainer video production process",
+      "explainer video length"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "Explainer Videos: Types, Process and Best Practices",
+    "seoDescription": "Explainer videos for business: when they work, animated vs live action, ideal length, and the production process from script to delivery.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "How much does an explainer video cost?",
+        "answer": "It depends on length, animation style, number of scenes, characters, languages and revisions. We provide a written quote after the brief."
+      },
+      {
+        "question": "How long does production take?",
+        "answer": "Typically a few weeks from brief to delivery, depending on length, style and approval speed."
+      },
+      {
+        "question": "Should we have one video in two languages or two separate videos?",
+        "answer": "If the audiences differ, adapt the script for each rather than only swapping the voice-over. Visuals can often be shared."
+      },
+      {
+        "question": "Can we update the video later?",
+        "answer": "Animated videos are easier to update, especially if the project files are delivered and the design is modular."
+      },
+      {
+        "question": "Do explainer videos help SEO?",
+        "answer": "Indirectly. Video can keep visitors engaged and appear in video results when properly hosted and described."
+      },
+      {
+        "question": "Who should do the voice-over?",
+        "answer": "A professional voice artist suited to your audience's language and dialect usually sounds more credible than an internal recording."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-82-ar",
+    "slug": "التسويق-عبر-المؤثرين",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "التسويق عبر المؤثرين: كيف تختار المؤثر وتقيس النتائج بذكاء",
+    "h1": "التسويق عبر المؤثرين: كيف تختار المؤثر وتقيس النتائج بذكاء",
+    "excerpt": "دليل التسويق عبر المؤثرين للشركات في مصر: متى يفيد، كيف تختار المؤثر المناسب، ما يجب في الاتفاق، الإفصاح عن الإعلان، وكيف تقيس النتائج الحقيقية.",
+    "content": "فيديو واحد من صانع محتوى مناسب قد يبيع منتجك أكثر من شهر إعلانات، وقد يحدث العكس تمامًا: مبلغ كبير، ومشاهدات كثيرة، ولا طلب واحد. الفرق نادرًا ما يكون في حظ الحملة. هو في اختيار المؤثر، ووضوح الاتفاق، وطريقة القياس. هذا الدليل يساعدك تتخذ القرار بعقلية تسويقية، لا بعقلية \"مين مشهور دلوقتي\".\n\n## الإجابة المختصرة\n\nالتسويق عبر المؤثرين يعني التعاون مع صناع محتوى لهم جمهور يثق بهم لعرض منتجك أو خدمتك. ينجح عندما يتطابق جمهور المؤثر مع عملائك، ويكون المحتوى طبيعيًا يشبه أسلوبه، والعرض واضحًا وقابلًا للقياس بكود خصم أو رابط تتبع. اختر المؤثر حسب جودة التفاعل ونوع الجمهور لا عدد المتابعين، واكتب اتفاقًا يحدد المحتوى وحقوق الاستخدام والإفصاح عن الإعلان، وقس النتيجة بالمبيعات أو العملاء المحتملين.\n\n## متى يفيد التسويق عبر المؤثرين؟\n\n- **المنتجات البصرية والتجريبية:** التجميل، الأزياء، الأكل، الإلكترونيات، اللياقة، السفر.\n- **إطلاق منتج أو علامة جديدة** تحتاج ثقة سريعة.\n- **الوصول لشريحة محددة** مثل الأمهات أو اللاعبين أو المهتمين بالتقنية.\n- **إنتاج محتوى حقيقي** يمكن استخدامه لاحقًا في الإعلانات بموافقة المؤثر.\n\nيكون أقل فاعلية لخدمات B2B المعقدة، إلا مع مؤثرين متخصصين في المجال المهني.\n\n## ما أنواع المؤثرين؟\n\n| النوع | الوصف | الميزة | انتبه إلى |\n|---|---|---|---|\n| مشاهير | جمهور ضخم ومتنوع | وصول واسع ووعي سريع | تكلفة عالية وجمهور غير محدد |\n| مؤثرون متوسطون | جمهور كبير في مجال معين | توازن بين الوصول والتخصص | تحقق من جودة التفاعل |\n| مؤثرون صغار (Micro) | جمهور أصغر وأقرب | ثقة أعلى وتكلفة أقل | تحتاج عددًا منهم للوصول |\n| متخصصون | خبراء أو أصحاب مهنة | مصداقية في المنتجات التقنية | جمهور محدود |\n\nكثير من الحملات الناجحة تستخدم عدة مؤثرين صغار ومتوسطين بدل اسم واحد كبير.\n\n## كيف تختار المؤثر المناسب؟\n\n1. **الجمهور:** اطلب إحصائيات الجمهور (العمر، المدن، الجنس) من لقطات الشاشة داخل التطبيق.\n2. **التفاعل الحقيقي:** اقرأ التعليقات. هل هي أسئلة حقيقية أم تعليقات عامة متكررة؟\n3. **تناسق المحتوى:** هل منتجك يناسب ما يقدمه عادة؟ إعلان غريب عن أسلوبه لن يقنع جمهوره.\n4. **التاريخ الإعلاني:** كم إعلانًا ينشر؟ مؤثر ينشر إعلانًا يوميًا يفقد تأثيره.\n5. **السمعة:** ابحث عن أي جدل أو مواقف قد تضر علامتك.\n6. **نتائج سابقة:** اسأل إن كان لديه أمثلة حملات مشابهة بأرقام حقيقية.\n\nلتحديد العميل المستهدف بدقة قبل البحث عن المؤثرين راجع [تحليل المنافسين في التسويق](/ar/blog/تحليل-المنافسين-في-التسويق).\n\n## ماذا يجب أن يتضمن الاتفاق؟\n\n- **المحتوى المطلوب:** عدد ونوع المنشورات (ريلز، ستوري، فيديو يوتيوب) والمواعيد.\n- **الرسائل الأساسية:** ما يجب ذكره، مع ترك حرية الأسلوب للمؤثر.\n- **ما لا يقال:** ادعاءات غير صحيحة أو مقارنات مسيئة.\n- **المراجعة قبل النشر:** للتأكد من صحة المعلومات.\n- **حقوق الاستخدام:** هل يمكنك استخدام الفيديو في إعلاناتك؟ ولأي مدة؟\n- **الإفصاح:** المنصات تطلب الإفصاح عن المحتوى المدفوع؛ يوتيوب مثلًا يوفر خيارًا مخصصًا لذلك ([مساعدة يوتيوب](https://support.google.com/youtube/answer/154235))، وانستجرام وتيك توك لديهما أدوات مماثلة.\n- **الدفع والتقارير:** متى يُدفع المبلغ، وما الإحصائيات التي يرسلها بعد النشر.\n\nالإفصاح لا يضر الحملة كما يظن البعض؛ الجمهور يكتشف الإعلان المخفي، وإخفاؤه يضر ثقة المؤثر وعلامتك معًا.\n\n## كيف تقيس نتائج حملات المؤثرين؟\n\n| الأداة | ما تقيسه |\n|---|---|\n| كود خصم خاص بكل مؤثر | المبيعات المباشرة |\n| رابط تتبع (UTM) | الزيارات والتحويلات من الموقع |\n| رقم واتساب أو رسالة مخصصة | الطلبات عبر الرسائل |\n| زيادة البحث عن اسم العلامة | الأثر على الوعي |\n| تكلفة البيعة لكل مؤثر | المقارنة واتخاذ قرار التكرار |\n\nلا تعتمد على المشاهدات والإعجابات وحدها. ولقياس المبيعات من الموقع بدقة، اربط المتجر ببيكسل ميتا وواجهة التحويلات ([مساعدة ميتا](https://www.facebook.com/business/help/2041148702652965)). راجع [قياس عائد التسويق](/ar/blog/قياس-عائد-التسويق).\n\n## كيف تستفيد من محتوى المؤثرين في الإعلانات؟\n\nإن اتفقت على حقوق الاستخدام، يمكن تشغيل فيديو المؤثر كإعلان ممول من حسابه أو حسابك، وغالبًا يؤدي أفضل من التصميمات التقليدية لأنه يبدو طبيعيًا. وفي مصر، مع وجود جمهور سوشيال ميديا كبير يقدره DataReportal بنحو 50.7 مليون هوية في 2025 ([DataReportal](https://datareportal.com/reports/digital-2025-egypt))، يساعد الإعلان الممول على توسيع وصول الفيديو الناجح بدل الاكتفاء بجمهور المؤثر.\n\n## كيف تعمل ويب وورك في التسويق عبر المؤثرين؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nنساعدك في تحديد الشريحة المستهدفة، وترشيح مؤثرين بناءً على جمهورهم وتفاعلهم، وكتابة ملخص الحملة والاتفاق، وتجهيز أكواد الخصم وروابط التتبع، ثم تحويل أفضل المحتوى إلى إعلانات ممولة وقياس تكلفة البيعة لكل مؤثر.\n\n\n## ابدأ حملة مؤثرين\n\nأرسل لنا منتجك والجمهور المستهدف والميزانية التقريبية، ونقترح عليك نوع المؤثرين وخطة قياس واضحة.\n\n- **واتساب:** [اسأل عن حملة مؤثرين](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D8%AD%D9%85%D9%84%D8%A9%20%D9%85%D8%B9%20%D9%85%D8%A4%D8%AB%D8%B1%D9%8A%D9%86)\n- **صفحة الخدمة:** [استراتيجية التسويق](/ar/services/marketing-strategy) · [التسويق الرقمي](/ar/services/digital-marketing)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [إعلانات تيك توك](/ar/blog/اعلانات-تيك-توك) · [إعلانات انستجرام](/ar/blog/اعلانات-انستجرام) · [خطة محتوى سوشيال ميديا](/ar/blog/خطة-محتوى-سوشيال-ميديا)",
+    "category": {
+      "ar": "التسويق الرقمي",
+      "en": "Digital Marketing"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/influencer-marketing-ar.webp",
+    "coverAlt": "هاتف بصانع محتوى يعرض منتجًا وحوله دوائر متابعين وكود خصم برتقالي ورسم بياني للمبيعات",
+    "focusKeyword": "التسويق عبر المؤثرين",
+    "secondaryKeywords": [
+      "استراتيجية التسويق عبر المؤثرين",
+      "اختيار المؤثرين",
+      "انفلونسر ماركتنج",
+      "قياس حملات المؤثرين"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "التسويق عبر المؤثرين: كيف تختار وتقيس بذكاء | ويب وورك",
+    "seoDescription": "دليل التسويق عبر المؤثرين للشركات في مصر: متى يفيد، كيف تختار المؤثر المناسب، ما يجب في الاتفاق، الإفصاح عن الإعلان، وكيف تقيس النتائج الحقيقية.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "كم يأخذ المؤثر مقابل الإعلان؟",
+        "answer": "يختلف كثيرًا حسب حجم الجمهور والمنصة ونوع المحتوى وحقوق الاستخدام. اطلب عروضًا من عدة مؤثرين وقارنها بالنتائج المتوقعة."
+      },
+      {
+        "question": "هل الأفضل مؤثر كبير واحد أم عدة مؤثرين صغار؟",
+        "answer": "للوعي السريع قد يفيد اسم كبير. للمبيعات والثقة، عدة مؤثرين صغار ومتخصصين غالبًا أكثر كفاءة."
+      },
+      {
+        "question": "هل أكتب للمؤثر نصًا يقوله؟",
+        "answer": "أعطه النقاط الأساسية واترك له الأسلوب. النص المحفوظ يبدو إعلانًا تقليديًا ويفقد تأثيره."
+      },
+      {
+        "question": "كيف أكتشف المتابعين الوهميين؟",
+        "answer": "راقب نسبة التفاعل إلى عدد المتابعين، وجودة التعليقات، وتوزيع الجمهور الجغرافي في الإحصائيات."
+      },
+      {
+        "question": "هل يجب الإفصاح عن الإعلان؟",
+        "answer": "نعم. المنصات توفر أدوات للإفصاح عن المحتوى المدفوع، والإفصاح يحمي ثقة الجمهور في المؤثر وعلامتك."
+      },
+      {
+        "question": "هل يمكن الدفع بالعمولة بدل مبلغ ثابت؟",
+        "answer": "ممكن مع بعض المؤثرين، خاصة الصغار، عبر كود خصم بعمولة على المبيعات، أو مزيج من مبلغ ثابت وعمولة."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-99-en",
+    "slug": "build-an-email-list",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "How to Build an Email List: Permission-Based Tactics That Work",
+    "h1": "How to Build an Email List: Permission-Based Tactics That Work",
+    "excerpt": "How to build an email list: signup forms, lead magnets, checkout opt-ins, double opt-in, welcome emails and deliverability rules.",
+    "content": "Social media reach rises and falls with each platform's changes. Ad costs go up. An email list is different: it's a direct line to people who asked to hear from you, and you don't rent it from anyone. For an online store, a B2B company or a training centre, a healthy email list becomes one of the most reliable sources of repeat sales and enquiries. The key word is *healthy*: built with permission and kept engaged.\n\n## Quick answer\n\nTo build an email list, give people a clear reason to subscribe and an easy way to do it: signup forms on your website (in the footer, on blog posts and as a well-timed pop-up), a useful lead magnet such as a guide, checklist or discount, an opt-in at checkout and account creation, and sign-ups at events or in store. Use explicit permission (never pre-ticked boxes or bought lists), confirm with double opt-in where possible, send a welcome email immediately, and follow sender requirements such as authentication and easy unsubscribe ([Gmail sender guidelines](https://support.google.com/mail/answer/81126)).\n\n## Why build an email list at all?\n\n- **Ownership:** you control the channel, not a platform algorithm.\n- **Repeat business:** email works well for existing customers and warm leads.\n- **Nurturing:** long B2B sales cycles need regular, useful contact.\n- **Low marginal cost:** sending to more subscribers costs little compared with ads.\n\nSee [email marketing in Egypt](/blog/email-marketing-egypt) for how email fits into a wider plan.\n\n## Where should signup forms go?\n\n| Location | Tips |\n|---|---|\n| Website footer | Short, always available |\n| Blog posts | Offer content related to the article topic |\n| Pop-up or slide-in | Show after engagement (scroll or time), not instantly; easy to close |\n| Checkout | Unticked checkbox for news and offers |\n| Account creation | Clear opt-in separate from terms acceptance |\n| Landing pages | Dedicated page for a lead magnet or webinar |\n| In store / events | QR code to a signup form, or a tablet form |\n\nAsk only for what you need. Email alone (plus first name if you'll use it) converts better than long forms.\n\n## What makes a good lead magnet?\n\nA lead magnet is something useful offered in exchange for an email address. Good ones are:\n\n- **Specific:** \"Restaurant website checklist\" beats \"Free marketing ebook\".\n- **Quick to use:** checklists, templates, calculators, short guides.\n- **Related to what you sell,** so subscribers are potential customers.\n- **Delivered immediately** by email.\n\nIdeas by business type:\n\n| Business | Lead magnet |\n|---|---|\n| Online store | First-order discount, size guide, care guide |\n| B2B services | Industry checklist, cost calculator, case study |\n| Training centre | Free lesson, course syllabus, career guide |\n| Real estate | Area guide, payment plan comparison |\n\n## Why does permission matter?\n\n- **Deliverability:** mailbox providers watch spam complaints. Since February 2024, Gmail requires all senders to meet baseline requirements, with stricter rules above 5,000 messages a day to Gmail, including SPF, DKIM, DMARC and one-click unsubscribe for marketing mail ([Gmail Help](https://support.google.com/mail/answer/81126)).\n- **Engagement:** people who chose to subscribe open and click more.\n- **Trust and legal risk:** sending unsolicited marketing email damages your brand and may breach privacy rules in some markets.\n\nNever buy email lists. They're full of outdated, unengaged or trap addresses that hurt your sender reputation.\n\n## Should you use double opt-in?\n\nDouble opt-in sends a confirmation email that the subscriber must click. It slightly reduces list growth but improves quality: fewer typos, fake addresses and complaints. It's a good default, especially for website forms open to anyone.\n\n## What should happen after someone subscribes?\n\n1. **Instant welcome email:** deliver the lead magnet, set expectations (what you'll send and how often).\n2. **Short welcome sequence:** two to four emails introducing your best content, products or services.\n3. **Regular, useful emails:** a consistent schedule you can maintain.\n4. **Segmentation:** tag subscribers by interest or source to send relevant content.\n\nFor stores, add automated flows such as [abandoned cart recovery](/ar/blog/استرجاع-السلة-المتروكة) (Arabic).\n\n## How do you measure list growth?\n\n| Metric | Why it matters |\n|---|---|\n| New subscribers by source | Which forms and lead magnets work |\n| Signup form conversion rate | Form placement and offer quality |\n| Welcome email open and click rate | First impression and expectation setting |\n| Unsubscribe and complaint rates | Content relevance and frequency |\n| Revenue or leads from email | Business value |\n\nTrack signups as an event in analytics, and mark it as a key event if it's an important goal ([GA4 key events](https://support.google.com/analytics/answer/13128484)). See our [GA4 setup guide](/blog/ga4-setup-guide).\n\n## Common mistakes\n\n- Pop-up that appears instantly and blocks the page on mobile.\n- Pre-ticked consent boxes or hidden opt-ins.\n- Collecting emails and not sending anything for months.\n- Buying or scraping lists.\n- No unsubscribe link, or a broken one.\n- Sending everything to everyone with no segmentation.\n\n## How Webwork builds email lists\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development, including email marketing.\n\nWe design signup points across your site, create lead magnets related to what you sell, set up double opt-in and welcome sequences, configure SPF, DKIM and DMARC with your email platform, and track list growth and revenue from email. It works best as part of a wider plan, such as [B2B lead generation](/blog/b2b-lead-generation).\n\n\n## Start building your list\n\nTell us your business type and where your visitors come from, and we'll suggest signup points and a lead magnet idea.\n\n- **WhatsApp:** [Ask about email list building](__WA__?text=Hello%2C%20I%20would%20like%20help%20building%20an%20email%20list)\n- **Service page:** [Email marketing](/services/email-marketing)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [Email marketing in Egypt](/blog/email-marketing-egypt) · [B2B lead generation](/blog/b2b-lead-generation) · [Landing page design](/blog/landing-page-design)",
+    "category": {
+      "ar": "التسويق بالبريد الإلكتروني",
+      "en": "Email Marketing"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/build-an-email-list-en.webp",
+    "coverAlt": "Signup form with an email field and orange subscribe button, envelopes flowing into a growing list of contact cards",
+    "focusKeyword": "how to build an email list",
+    "secondaryKeywords": [
+      "email list building",
+      "lead magnet ideas",
+      "newsletter signup form",
+      "email list for small business"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "How to Build an Email List With Permission",
+    "seoDescription": "How to build an email list: signup forms, lead magnets, checkout opt-ins, double opt-in, welcome emails and deliverability rules.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "How fast can I grow an email list?",
+        "answer": "It depends on your traffic and offer. A strong lead magnet on a site with steady traffic grows faster than a generic \"subscribe to our newsletter\" box."
+      },
+      {
+        "question": "Do I need a website to build an email list?",
+        "answer": "It helps, but you can also use landing pages from your email platform, social media lead forms and in-store sign-ups."
+      },
+      {
+        "question": "How often should I email my list?",
+        "answer": "As often as you can send something genuinely useful, consistently. Monthly is a reasonable start for many B2B companies; stores often send more."
+      },
+      {
+        "question": "Can I import my customers' emails?",
+        "answer": "Only if they agreed to receive marketing emails. Order confirmations are not the same as marketing consent."
+      },
+      {
+        "question": "Which email platform should I use?",
+        "answer": "Choose one that supports forms, automation, segmentation and proper authentication, and fits your budget and language needs."
+      },
+      {
+        "question": "What's a good open rate?",
+        "answer": "It varies by industry, list and how opens are measured. Track your own trend and focus on clicks, replies and sales."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-74-ar",
+    "slug": "حماية-الموقع-من-الاختراق",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "حماية الموقع من الاختراق: خطوات عملية لمواقع الشركات والمتاجر",
+    "h1": "حماية الموقع من الاختراق: خطوات عملية لمواقع الشركات والمتاجر",
+    "excerpt": "كيف تحمي موقع شركتك أو متجرك من الاختراق: التحديثات، كلمات المرور والصلاحيات، النسخ الاحتياطي، علامات الاختراق، وماذا تفعل إذا حدث.",
+    "content": "كثير من أصحاب الشركات يظنون أن موقعهم صغير ولا يهم أحدًا، لكن أغلب الهجمات آلية: برامج تفحص آلاف المواقع بحثًا عن إضافة قديمة أو كلمة مرور ضعيفة، ثم تستغلها لنشر روابط مزعجة أو إعادة توجيه الزوار أو سرقة البيانات. الخبر الجيد أن معظم هذه الهجمات يمكن منعها بخطوات أساسية منتظمة.\n\n## الإجابة المختصرة\n\nتحمي موقعك من الاختراق بأربع ممارسات أساسية: تحديث نظام الموقع والإضافات والقوالب بانتظام، واستخدام كلمات مرور قوية مع التحقق الثنائي وتقليل الصلاحيات، والاحتفاظ بنسخ احتياطية تلقائية خارج السيرفر مع اختبار استرجاعها، واستضافة آمنة مع شهادة SSL وجدار حماية. وإذا اكتشفت اختراقًا: افصل الموقع أو ضعه في وضع الصيانة، غيّر كل كلمات المرور، نظّف الملفات أو استرجع نسخة سليمة، ثم أغلق الثغرة التي دخل منها المهاجم.\n\n## لماذا يستهدف المخترقون مواقع الشركات الصغيرة؟\n\n- **نشر روابط وصفحات مزعجة** لتحسين ترتيب مواقع أخرى، وهو ما يعتبره جوجل سبامًا وقد يضر بظهور موقعك ([Google Search Central](https://developers.google.com/search/docs/essentials/spam-policies)).\n- **إعادة توجيه الزوار** لمواقع احتيال أو إعلانات.\n- **سرقة بيانات** النماذج والعملاء، خصوصًا في المتاجر.\n- **استخدام السيرفر** لإرسال رسائل مزعجة، فتدخل رسائل شركتك في السبام.\n\n## ما خطوات الحماية الأساسية؟\n\n### 1. التحديثات أولًا\nمعظم الثغرات المستغلة لها تحديثات منشورة. حدّث نظام إدارة المحتوى والإضافات والقوالب، واحذف الإضافات غير المستخدمة. ووردبريس يشرح طريقة التحديث الآمن في [دليل التحديث الرسمي](https://wordpress.org/documentation/article/updating-wordpress/).\n\n### 2. كلمات المرور والصلاحيات\n- كلمة مرور طويلة وفريدة لكل حساب، ومدير كلمات مرور للفريق.\n- تفعيل التحقق الثنائي للوحة التحكم والاستضافة والدومين.\n- كل شخص بحسابه الخاص، وبأقل صلاحية يحتاجها. لا تشارك حساب المدير.\n- إزالة حسابات الموظفين السابقين والمطورين القدامى فورًا.\n\n### 3. النسخ الاحتياطي\n- نسخ تلقائي يومي للملفات وقاعدة البيانات.\n- نسخة خارج السيرفر نفسه، فإن اختُرق السيرفر لا تُفقد النسخ.\n- تجربة الاسترجاع مرة على الأقل لتتأكد أن النسخ تعمل.\n\n### 4. الاستضافة والإعدادات\n- استضافة تعزل المواقع عن بعضها وتوفر جدار حماية.\n- شهادة SSL وتحويل كل الصفحات إلى HTTPS.\n- تقييد محاولات تسجيل الدخول وتغيير رابط لوحة التحكم الافتراضي حيث أمكن.\n- ووردبريس ينشر دليلًا مفصلًا لتقوية الحماية ([Hardening WordPress](https://developer.wordpress.org/advanced-administration/security/hardening/)).\n\n## ما علامات اختراق الموقع؟\n\n| العلامة | ما قد تعنيه |\n|---|---|\n| صفحات غريبة في نتائج جوجل باسم موقعك | حقن صفحات سبام |\n| الزوار يُحولون لمواقع أخرى من الموبايل فقط | كود إعادة توجيه مخفي |\n| تحذير \"هذا الموقع قد يكون مخترقًا\" في جوجل | جوجل اكتشف مشكلة |\n| حسابات مدير جديدة لا تعرفها | دخول غير مصرح به |\n| بطء مفاجئ أو استهلاك موارد عالٍ | سكربتات خبيثة تعمل على السيرفر |\n| رسائل البريد ترجع أو تدخل السبام | السيرفر يُستخدم في الإرسال المزعج |\n\nتابع تقارير الأمان في Google Search Console، فهي تنبهك إن اكتشف جوجل مشكلة.\n\n## ماذا تفعل إذا اخترق موقعك؟\n\n1. **لا تتجاهل ولا تحذف عشوائيًا.** وثّق ما تراه بلقطات شاشة.\n2. **ضع الموقع في وضع الصيانة** إن كان يضر الزوار.\n3. **غيّر كل كلمات المرور:** لوحة التحكم، الاستضافة، قاعدة البيانات، FTP، البريد.\n4. **نظّف أو استرجع:** استرجع نسخة احتياطية سليمة من قبل الاختراق، أو نظّف الملفات بواسطة متخصص.\n5. **أغلق الثغرة:** حدّث كل شيء واحذف الإضافة أو الحساب الذي دخل منه المهاجم، وإلا سيتكرر الاختراق.\n6. **اطلب مراجعة من جوجل** عبر Search Console إن ظهر تحذير أمني.\n7. **أبلغ العملاء** إن كانت بياناتهم قد تأثرت.\n\n## كيف تساعدك ويب وورك؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nفي المواقع التي ننفذها أو نديرها نضبط التحديثات والنسخ الاحتياطي الخارجي والصلاحيات من البداية، ونراقب الموقع ضمن خطط الصيانة. وإن تعرض موقعك لاختراق نساعدك في التنظيف وإغلاق الثغرة وطلب المراجعة من جوجل. لمعرفة ما تشمله الصيانة الدورية راجع [أهمية متابعة الموقع بعد الإطلاق](/blog/website-maintenance-services) (بالإنجليزية).\n\n\n## احمِ موقعك الآن\n\nأرسل لنا رابط موقعك، ونراجع إعدادات الحماية والتحديثات والنسخ الاحتياطي ونخبرك بما يحتاج إصلاحًا.\n\n- **واتساب:** [اطلب مراجعة حماية الموقع](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%D9%8A)\n- **صفحة الخدمة:** [تصميم مواقع في القاهرة](/ar/تصميم-مواقع-القاهرة)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [اختيار استضافة المواقع](/ar/blog/اختيار-استضافة-المواقع) · [ووردبريس أم برمجة خاصة](/ar/blog/ووردبريس-ام-برمجة-خاصة) · [فحص السيو التقني](/ar/blog/فحص-السيو-التقني)",
+    "category": {
+      "ar": "تصميم وتطوير المواقع",
+      "en": "Web Design & Dev"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/website-security-ar.webp",
+    "coverAlt": "نافذة متصفح يحميها درع أزرق بقفل وعلامات صح خضراء وتنبيه برتقالي على محاولة دخول",
+    "focusKeyword": "حماية الموقع من الاختراق",
+    "secondaryKeywords": [
+      "حماية موقع ووردبريس",
+      "علامات اختراق الموقع",
+      "ماذا أفعل إذا اخترق موقعي",
+      "النسخ الاحتياطي للموقع"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "حماية الموقع من الاختراق: خطوات عملية لمواقع الشركات | ويب وورك",
+    "seoDescription": "كيف تحمي موقع شركتك أو متجرك من الاختراق: التحديثات، كلمات المرور والصلاحيات، النسخ الاحتياطي، علامات الاختراق، وماذا تفعل إذا حدث.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "هل ووردبريس غير آمن؟",
+        "answer": "ووردبريس نفسه آمن عندما يُحدث بانتظام. أغلب الاختراقات تأتي من إضافات أو قوالب قديمة أو كلمات مرور ضعيفة."
+      },
+      {
+        "question": "كم مرة أحدّث الموقع؟",
+        "answer": "راجع التحديثات أسبوعيًا على الأقل، وطبق تحديثات الأمان فور صدورها بعد أخذ نسخة احتياطية."
+      },
+      {
+        "question": "هل شهادة SSL تحمي الموقع من الاختراق؟",
+        "answer": "لا. SSL يشفر الاتصال بين الزائر والموقع، لكنه لا يمنع استغلال ثغرة في الموقع نفسه."
+      },
+      {
+        "question": "هل الاختراق يضر ترتيب الموقع في جوجل؟",
+        "answer": "قد يضره إن نشر المخترق صفحات سبام أو ظهر تحذير أمني. التنظيف السريع وطلب المراجعة يقللان الضرر."
+      },
+      {
+        "question": "هل أحتاج إضافة حماية؟",
+        "answer": "إضافات الحماية مفيدة لتقييد الدخول والفحص، لكنها لا تغني عن التحديثات والنسخ الاحتياطي والصلاحيات الصحيحة."
+      },
+      {
+        "question": "من يجب أن يملك بيانات دخول الموقع؟",
+        "answer": "شركتك، مع إعطاء صلاحيات مؤقتة أو محدودة للمطورين، وإلغاؤها عند انتهاء العمل."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-97-en",
+    "slug": "logo-design-process",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "Logo Design Process: 7 Steps From Brief to Final Files",
+    "h1": "Logo Design Process: 7 Steps From Brief to Final Files",
+    "excerpt": "The logo design process explained: brief, research, sketches, concepts, refinement, real-world testing and final files, plus feedback tips.",
+    "content": "Many business owners have had the same frustrating experience: they ask for a logo, receive ten random options a few days later, pick one that feels \"okay\", and a year later realise it doesn't work on a shop sign, looks muddy on a phone screen, and resembles a competitor's mark. A strong logo comes from a structured process. Knowing that process also helps you give better feedback and get a better result.\n\n## Quick answer\n\nA professional logo design process usually follows seven steps: a written brief covering the business, audience, positioning and where the logo will be used; research into competitors and the sector; sketching many rough ideas; developing two or three strong concepts with rationale; refining the chosen direction (shape, typography, colour, spacing); testing at small sizes and in real applications such as signage, social avatars and documents; and delivering final files in all formats with basic usage rules. The logo should then sit inside a broader identity system.\n\n## Step 1: The brief\n\nThe brief is the most important document in the project. It should answer:\n\n- What does the business do, and for whom?\n- How do you want to be perceived (premium, friendly, technical, traditional)?\n- Who are your main competitors?\n- Where will the logo appear: signage, packaging, vehicles, app icon, website, uniforms?\n- Arabic, English, or both?\n- Any constraints: existing colours, symbols to avoid, cultural considerations?\n\nA vague brief produces vague logos. See [brand identity components](/blog/brand-identity-components) for the bigger picture.\n\n## Step 2: Research\n\nThe designer studies your sector and competitors to understand visual conventions, and to decide when to follow them and when to break them. If every competitor uses blue and a globe, a different approach may help you stand out. Research also helps avoid marks that look too similar to existing ones; a basic trademark search is wise before final approval. WIPO's [trademark resources](https://www.wipo.int/trademarks/en/) explain what registration involves.\n\n## Step 3: Sketching\n\nDozens of rough ideas on paper or tablet: symbols, letterforms, abstract shapes, word-marks. Most will be discarded. This stage is about quantity and exploration, not polish.\n\n## Step 4: Concepts\n\nThe strongest ideas are developed into two or three concepts, each with:\n\n- The logo in its intended colours and in black and white.\n- A short explanation of the idea behind it.\n- Mock-ups showing it in context, such as a sign, business card or app icon.\n\nPresenting fewer, stronger concepts with rationale leads to better decisions than a gallery of unrelated options.\n\n## Step 5: Refinement\n\nOnce you choose a direction, it's refined:\n\n- **Geometry and spacing** balanced on a grid.\n- **Typography** chosen or customised; Arabic and Latin versions designed to feel related.\n- **Colour** chosen for meaning and practicality, with enough contrast for legibility ([WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) contrast principles are a useful reference for text in logos).\n- **Variations**: horizontal, stacked, icon-only, single colour.\n\n## Step 6: Testing in real use\n\nA logo must work everywhere it will appear:\n\n| Test | What to check |\n|---|---|\n| Small size | Favicon, app icon, social avatar: is it recognisable? |\n| Single colour | Stamps, embroidery, engraving, fax-style printing |\n| Reversed | White on dark backgrounds |\n| Large format | Signage and vehicles |\n| Bilingual | Arabic and English versions side by side |\n| Busy backgrounds | Photos and patterned materials |\n\nProblems found here are cheap to fix; problems found after printing signs are not.\n\n## Step 7: Final files and guidelines\n\nYou should receive:\n\n- Vector master files (AI, SVG, EPS or PDF).\n- PNG files with transparent backgrounds in several sizes.\n- Colour versions for print (CMYK, Pantone if needed) and screen (RGB/HEX).\n- All variations: primary, secondary, icon, monochrome, reversed.\n- A short usage guide: clear space, minimum size, colours, what not to do.\n\nFor larger brands, this becomes a full [brand guidelines](/blog/brand-guidelines) document.\n\n## How do you give useful feedback?\n\n- Refer back to the brief: \"Does this feel premium enough for our audience?\" is more useful than \"I don't like it.\"\n- Separate personal taste from business needs.\n- Gather feedback from a small group of decision-makers, not everyone in the company.\n- Be specific: \"The icon gets lost at small sizes\" helps the designer act.\n- Avoid combining elements from different concepts without discussion; they were designed as separate ideas.\n\n## Common logo design mistakes\n\n- Too much detail that disappears at small sizes.\n- Following a trend that will look dated quickly.\n- Relying on effects such as gradients or shadows that don't reproduce in one colour.\n- Arabic version added as an afterthought.\n- Not owning the final vector files.\n\n## How Webwork designs logos\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development, with branding and graphic design as part of our services.\n\nWe start with a written brief, research your sector, and present a small number of developed concepts with mock-ups. We design Arabic and English versions together, test them in real applications, and deliver a complete file package with basic usage rules. For costs and scope options, see [logo and branding cost in Egypt](/blog/logo-branding-cost-egypt).\n\n\n## Start your logo project\n\nTell us about your business, audience and where the logo will be used. We'll send a brief template and a written quote.\n\n- **WhatsApp:** [Ask about logo design](__WA__?text=Hello%2C%20I%20need%20a%20logo%20design%20for%20my%20business)\n- **Service page:** [Branding](/services/branding)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [Brand guidelines](/blog/brand-guidelines) · [Company profile design](/blog/company-profile-design) · [Brand identity components](/blog/brand-identity-components)",
+    "category": {
+      "ar": "التصميم والهوية البصرية",
+      "en": "Branding & Design"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/logo-design-process-en.webp",
+    "coverAlt": "Sequence of panels from pencil sketches to a geometric grid to a finished blue logo mark with colour swatches",
+    "focusKeyword": "logo design process",
+    "secondaryKeywords": [
+      "logo design process steps",
+      "logo design brief",
+      "logo concepts",
+      "logo design deliverables"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "Logo Design Process: 7 Steps From Brief to Final Files",
+    "seoDescription": "The logo design process explained: brief, research, sketches, concepts, refinement, real-world testing and final files, plus feedback tips.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "How long does a logo design take?",
+        "answer": "It depends on the scope and feedback rounds. A focused logo project typically runs over a few weeks including brief, concepts, refinement and delivery."
+      },
+      {
+        "question": "How many concepts should I expect?",
+        "answer": "Two or three well-developed concepts are usually more useful than many rough ones."
+      },
+      {
+        "question": "Should my logo include a symbol or just text?",
+        "answer": "It depends on your name, audience and use cases. Word-marks suit distinctive names; symbols help when you need a strong icon for apps and social media."
+      },
+      {
+        "question": "Do I own the logo after the project?",
+        "answer": "You should. Make sure the contract transfers ownership and that you receive vector master files."
+      },
+      {
+        "question": "Should I register my logo as a trademark?",
+        "answer": "For most businesses it's worth considering. Get legal advice on registration in your markets."
+      },
+      {
+        "question": "Can I redesign my logo without losing recognition?",
+        "answer": "Yes, an evolutionary refresh keeps key elements while modernising. See rebranding (Arabic)."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-85-ar",
+    "slug": "ادارة-صفحات-السوشيال-ميديا",
+    "alternateSlug": "",
+    "lang": "ar",
+    "title": "إدارة صفحات السوشيال ميديا للشركات: ماذا تشمل وكيف تختار الشركة المناسبة",
+    "h1": "إدارة صفحات السوشيال ميديا للشركات: ماذا تشمل وكيف تختار الشركة المناسبة",
+    "excerpt": "ماذا تشمل إدارة صفحات السوشيال ميديا للشركات في مصر: الخطة، التصميم، النشر، الرد على الرسائل، الإعلانات، والتقارير، وكيف تقارن بين العروض والأسعار.",
+    "content": "عروض إدارة الصفحات في مصر تتراوح بين \"15 بوست في الشهر\" بمبلغ بسيط، وباقات كاملة بأضعاف هذا المبلغ. والمقارنة صعبة لأن كل عرض يحسب أشياء مختلفة. قبل أن تقارن الأسعار، يجب أن تعرف ما الذي تحتاجه شركتك فعلًا من السوشيال ميديا: وعي بالعلامة؟ رسائل وطلبات؟ خدمة عملاء؟ الإجابة تحدد ما يجب أن تشمله الإدارة.\n\n## الإجابة المختصرة\n\nإدارة صفحات السوشيال ميديا للشركات تشمل عادة: خطة محتوى شهرية مرتبطة بأهداف البيع، وكتابة وتصميم المنشورات والفيديوهات، والنشر في الأوقات المناسبة، والرد على التعليقات والرسائل، وإدارة الإعلانات الممولة، وتقريرًا شهريًا يربط الأداء بالنتائج. عند المقارنة بين العروض اسأل: كم منشورًا وأي أنواع؟ هل الفيديو والريلز مشمول؟ من يرد على الرسائل وفي أي مواعيد؟ هل الإعلانات وميزانيتها داخل العرض أم منفصلة؟ وما المقاييس التي ستُقاس بها النتائج؟\n\n## ماذا تشمل إدارة السوشيال ميديا عادة؟\n\n| البند | ما يجب أن تسأل عنه |\n|---|---|\n| الخطة الشهرية | هل مبنية على أهدافك ومواسمك وعروضك؟ هل تراجعها قبل التنفيذ؟ |\n| المحتوى المكتوب | من يكتب؟ هل يفهم منتجك ولغة عملائك؟ |\n| التصميم | عدد التصميمات، والالتزام بالهوية البصرية |\n| الفيديو والريلز | هل مشمول؟ كم فيديو؟ تصوير أم موشن أم تحرير فقط؟ |\n| النشر | على أي منصات؟ وبأي جدول؟ |\n| إدارة المجتمع | الرد على التعليقات والرسائل: من، ومتى، وما زمن الرد؟ |\n| الإعلانات | إدارة الحملات، والميزانية الإعلانية منفصلة أم داخل الباقة؟ |\n| التقارير | ما المقاييس؟ وهل يوجد اجتماع مراجعة؟ |\n\n## ما المنصات التي تحتاجها شركتك؟\n\nلا تحتاج كل المنصات. اختر حسب جمهورك:\n\n- **فيسبوك:** ما زال واسع الانتشار في مصر ومناسبًا لمعظم القطاعات.\n- **انستجرام:** للمنتجات البصرية والجمهور الأصغر. راجع [إعلانات انستجرام](/ar/blog/اعلانات-انستجرام).\n- **تيك توك:** للمحتوى السريع والجمهور الشاب. راجع [إعلانات تيك توك](/ar/blog/اعلانات-تيك-توك).\n- **لينكد إن:** لشركات B2B والتوظيف. راجع [إعلانات لينكد إن](/ar/blog/اعلانات-لينكد-ان).\n- **يوتيوب:** للفيديوهات التعليمية والشرح.\n\nفي مصر يقدّر DataReportal عدد هويات مستخدمي السوشيال ميديا بنحو 50.7 مليون في 2025 ([DataReportal](https://datareportal.com/reports/digital-2025-egypt))، لكن توزيعهم يختلف بين المنصات حسب العمر والاهتمام. منصتان تُداران جيدًا أفضل من خمس منصات مهملة.\n\n## لماذا لا تكفي البوستات اليومية؟\n\nنشر بوست يوميًا دون استراتيجية ينتج صفحة \"نشطة\" بلا أثر. ما يصنع الفرق:\n\n1. **محتوى يجيب عن أسئلة العملاء** ويعالج اعتراضاتهم قبل الشراء.\n2. **فيديو وريلز:** المنصات تعطي الفيديو القصير مساحة كبيرة.\n3. **الرد السريع على الرسائل:** كثير من المبيعات تُخسر في الدايركت لا في المحتوى.\n4. **إعلانات ممولة:** الوصول المجاني محدود، والإعلانات توصل المحتوى الجيد لجمهور أكبر.\n5. **قياس مرتبط بالبيع:** كم رسالة؟ كم طلب؟ لا الإعجابات فقط.\n\nلبناء الخطة نفسها راجع [خطة محتوى سوشيال ميديا شهرية](/ar/blog/خطة-محتوى-سوشيال-ميديا)، وللتصميم [تصميم بوستات سوشيال ميديا](/ar/blog/تصميم-بوستات-سوشيال-ميديا).\n\n## كيف تقيس نجاح إدارة الصفحات؟\n\n| الهدف | المقياس المناسب |\n|---|---|\n| الوعي | الوصول، مشاهدات الفيديو، نمو المتابعين الحقيقيين |\n| التفاعل | التعليقات والحفظ والمشاركة نسبةً للوصول |\n| المبيعات | الرسائل، الطلبات، الزيارات للموقع، المبيعات من الإعلانات |\n| خدمة العملاء | زمن الرد، نسبة الرسائل المحلولة |\n\nاتفق على المقاييس قبل البدء، واطلب تقريرًا يشرح ما نجح وما لم ينجح وما سيتغير الشهر القادم، لا مجرد لقطات شاشة للأرقام.\n\n## كيف تقارن بين عروض الشركات؟\n\n- **اطلب نموذج خطة ومحتوى** لشركة في مجالك أو قريبة منه.\n- **اسأل من سيعمل على حسابك فعلًا:** كاتب ومصمم ومدير إعلانات أم شخص واحد؟\n- **وضّح ملكية الحسابات:** الصفحات والحسابات الإعلانية يجب أن تكون باسم شركتك، والوكالة تحصل على صلاحيات فقط.\n- **افصل ميزانية الإعلانات:** اعرف كم من المبلغ أتعاب وكم يذهب للإعلانات فعلًا.\n- **مدة التعاقد والخروج:** هل يمكن الإنهاء بإشعار معقول؟ هل تستلم كل التصميمات والملفات؟\n\nولمعرفة إن كان الأفضل فريق داخلي أم وكالة راجع [فريق تسويق أم وكالة](/ar/blog/فريق-تسويق-ام-وكالة).\n\n## كيف تعمل ويب وورك في إدارة السوشيال ميديا؟\n\nويب وورك شركة تسويق رقمي في القاهرة متخصصة في تصميم المواقع والمتاجر الإلكترونية والسيو وإدارة الإعلانات وبرمجة التطبيقات.\n\nنبدأ بتحديد هدف الصفحات في شركتك والمنصات المناسبة، ثم نبني خطة شهرية تراجعها قبل التنفيذ، وننتج المحتوى والتصميمات والفيديوهات بما يتسق مع هويتك، وندير الإعلانات، ونرسل تقريرًا شهريًا يربط الأداء بالرسائل والطلبات. الحسابات تبقى باسم شركتك دائمًا.\n\n\n## ابدأ إدارة صفحاتك\n\nأرسل لنا روابط صفحاتك الحالية والهدف الذي تريده من السوشيال ميديا، ونرسل لك تقييمًا سريعًا وعرضًا مكتوبًا بالبنود.\n\n- **واتساب:** [اطلب عرض إدارة صفحات](__WA__?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84%20%D9%85%D9%8A%D8%AF%D9%8A%D8%A7)\n- **صفحة الخدمة:** [التسويق الرقمي](/ar/services/digital-marketing) · [صناعة المحتوى](/ar/services/content-creation)\n- **البريد:** info@webwork-eg.com\n\n**اقرأ أيضًا:** [خطة محتوى سوشيال ميديا](/ar/blog/خطة-محتوى-سوشيال-ميديا) · [التسويق عبر المؤثرين](/ar/blog/التسويق-عبر-المؤثرين) · [ميزانية التسويق الشهرية](/ar/blog/ميزانية-التسويق-الشهرية)",
+    "category": {
+      "ar": "التسويق الرقمي",
+      "en": "Digital Marketing"
+    },
+    "author": {
+      "name": "فريق ويب وورك",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "17 ديسمبر 2026",
+    "readTime": "4 دقائق قراءة",
+    "coverImage": "/blog/covers/social-media-management-ar.webp",
+    "coverAlt": "تقويم محتوى أسبوعي ببطاقات منشورات ملونة وفقاعات رسائل وتقرير أداء بجانب هاتف",
+    "focusKeyword": "ادارة صفحات السوشيال ميديا",
+    "secondaryKeywords": [
+      "اسعار ادارة صفحات السوشيال ميديا مصر",
+      "ماذا تشمل ادارة السوشيال ميديا",
+      "شركة ادارة صفحات",
+      "السوشيال ميديا للشركات"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "إدارة صفحات السوشيال ميديا: ماذا تشمل | ويب وورك",
+    "seoDescription": "ماذا تشمل إدارة صفحات السوشيال ميديا للشركات في مصر: الخطة، التصميم، النشر، الرد على الرسائل، الإعلانات، والتقارير، وكيف تقارن بين العروض والأسعار.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "كم سعر إدارة صفحات السوشيال ميديا في مصر؟",
+        "answer": "يختلف كثيرًا حسب عدد المنصات والمنشورات والفيديوهات وإدارة الرسائل والإعلانات. قارن ما تشمله العروض لا الرقم فقط، واطلب عرضًا مكتوبًا بالبنود."
+      },
+      {
+        "question": "هل ميزانية الإعلانات ضمن سعر الإدارة؟",
+        "answer": "عادة لا. الإدارة أتعاب للعمل، والميزانية الإعلانية تُدفع للمنصات. تأكد من الفصل بينهما في العرض."
+      },
+      {
+        "question": "كم منشورًا أحتاج شهريًا؟",
+        "answer": "يعتمد على المنصة والهدف. الجودة والاستمرار والفيديو أهم من العدد. ابدأ بعدد يمكن الحفاظ على جودته."
+      },
+      {
+        "question": "من يرد على رسائل العملاء؟",
+        "answer": "يمكن أن ترد الوكالة على الأسئلة العامة وتحول الطلبات لفريق المبيعات، أو يرد فريقك مباشرة. حدد ذلك بوضوح في الاتفاق."
+      },
+      {
+        "question": "متى تظهر نتائج إدارة الصفحات؟",
+        "answer": "التحسن في جودة المحتوى والتفاعل يظهر خلال أسابيع، أما الأثر على المبيعات فيعتمد على الإعلانات والعرض وسرعة الرد."
+      },
+      {
+        "question": "هل يمكن الاعتماد على المحتوى المجاني بدون إعلانات؟",
+        "answer": "ممكن لبناء المجتمع، لكن الوصول المجاني محدود. أغلب الشركات تحتاج مزيجًا من المحتوى الجيد والإعلانات الممولة."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "article-100-en",
+    "slug": "hotel-virtual-tour",
+    "alternateSlug": "",
+    "lang": "en",
+    "title": "Virtual Tours for Hotels and Resorts: Benefits and Best Practices",
+    "h1": "Virtual Tours for Hotels and Resorts: Benefits and Best Practices",
+    "excerpt": "How 360 virtual tours help hotels and resorts: what to include, booking links, Google Business Profile, and measuring the impact.",
+    "content": "When a guest compares hotels, they look at photos, read reviews, and still wonder: how big is the room really? What does the view look like? Is the pool as nice as the wide-angle photo suggests? A 360 virtual tour answers those questions by letting guests move through the property themselves. For hotels and resorts in Egypt, from Red Sea resorts to Cairo city hotels, it can reduce uncertainty, support direct bookings and set honest expectations.\n\n## Quick answer\n\nA hotel virtual tour is an interactive set of linked 360 panoramas that lets guests explore rooms, public areas and facilities from their phone or computer. To get value from it, cover the areas guests care about most (each room type, view, pool, beach, restaurants, meeting rooms), add hotspots with room details and \"Book this room\" links, embed it on your website near the booking engine, and add 360 photos to your Google Business Profile ([Google](https://support.google.com/business/answer/6123536)). Keep it current when you renovate, and measure tour engagement and bookings from tour visitors.\n\n## Why do hotels use virtual tours?\n\n- **Room type decisions:** guests can compare a standard room with a suite and see why the upgrade is worth it.\n- **Expectation setting:** honest visuals reduce complaints about rooms or views that differ from expectations.\n- **Direct bookings:** an immersive experience on your own site gives guests a reason to book directly instead of only through third-party platforms.\n- **Events and MICE sales:** planners can inspect meeting rooms, ballrooms and layouts remotely.\n- **International guests:** visitors planning a long trip from abroad get a better sense of the property.\n\n## What should a hotel virtual tour include?\n\n| Area | Why it matters |\n|---|---|\n| Each room type | The core booking decision; show the bed, bathroom, balcony and view |\n| Views from rooms | Sea, pool, garden or city: often the deciding factor |\n| Lobby and reception | First impression |\n| Pools and beach | Key for resorts |\n| Restaurants and bars | Dining is part of the stay |\n| Spa and gym | Facilities guests ask about |\n| Meeting and event rooms | For corporate and wedding sales |\n| Kids' areas | Important for family guests |\n\nPrioritise the areas that drive bookings and enquiries; you don't need to capture every corridor.\n\n## How should the tour connect to bookings?\n\n- **Hotspots in each room** showing size, bed type, maximum occupancy and amenities.\n- **\"Book this room\" buttons** linking to the booking engine with the room type pre-selected where your system supports it.\n- **Event room hotspots** with capacity by layout and an enquiry form.\n- **Floor plan or map** for navigating large resorts.\n\nA tour that ends without a clear next step is a nice experience, not a sales tool. See our guide to [landing page design](/blog/landing-page-design) for conversion principles that apply here too.\n\n## Where should you publish it?\n\n1. **Your website:** a dedicated tour page plus embedded views on each room page.\n2. **Google Business Profile:** 360 photos can appear in Maps and Search ([Google Business Profile Help](https://support.google.com/business/answer/6123536)); Google's [Street View for business](https://www.google.com/streetview/business/) page explains the trusted photographer programme.\n3. **Sales materials:** links in proposals for events and groups.\n4. **Social media:** short clips and 360 posts where platforms support them.\n\nEmbed tours so they load only when a user interacts, to avoid slowing down room pages. Page speed affects both user experience and Core Web Vitals ([web.dev](https://web.dev/articles/vitals)).\n\n## What makes a good hotel tour technically?\n\n- **High-quality capture** with correct exposure for bright windows and dark interiors.\n- **Natural movement points** at eye level, positioned where a guest would stand.\n- **Consistent styling:** rooms made up, lights on, clutter removed.\n- **Mobile-first viewer** that works smoothly on phones.\n- **Multilingual hotspots** for Arabic, English and other key guest languages.\n- **Easy updates** when rooms are renovated.\n\n## How do you measure the impact?\n\n| Metric | What it shows |\n|---|---|\n| Tour views and time in tour | Engagement |\n| Most-viewed rooms and areas | What guests care about |\n| Clicks on \"Book\" hotspots | Booking intent |\n| Bookings from sessions that viewed the tour | Direct business impact |\n| Event enquiries mentioning the tour | Sales team value |\n\nTrack hotspot clicks as events in analytics and compare booking rates for visitors who used the tour with those who didn't. See our [GA4 setup guide](/blog/ga4-setup-guide).\n\n## Common mistakes\n\n- Only capturing the lobby and pool, not the rooms guests are booking.\n- Outdated tours after renovation.\n- Heavy embeds that slow down the booking page.\n- No links from the tour to booking or enquiry.\n- Wide-angle distortion that makes rooms look larger than they are, which can cause disappointment.\n\n## How Webwork creates hotel virtual tours\n\nWebwork is a Cairo-based digital agency specializing in web design, e-commerce, SEO, paid ads and mobile app development, including 360° VR virtual tours.\n\nWe plan the tour around your booking priorities, capture and process the 360 panoramas, add multilingual hotspots linked to your booking engine, and embed the tour on your website without slowing it down. For an example of a 360 project in our portfolio, see [Safa Lighting](/portfolio/safa-lighting). For the broader picture, read our guide to [360 virtual tours](/blog/360-virtual-tours).\n\n\n## Plan your hotel tour\n\nTell us about your property, room types and booking engine. We'll suggest which areas to capture and send a written quote.\n\n- **WhatsApp:** [Ask about a hotel virtual tour](__WA__?text=Hello%2C%20I%20need%20a%20360%20virtual%20tour%20for%20our%20hotel)\n- **Service page:** [360° VR tours](/services/360-vr)\n- **Email:** info@webwork-eg.com\n\n**Read next:** [360 virtual tours](/blog/360-virtual-tours) · [Marketing in Egypt for international brands](/blog/marketing-in-egypt-international-brands) · [Bilingual website design](/blog/bilingual-website-design)",
+    "category": {
+      "ar": "الجولات الافتراضية 360",
+      "en": "360° VR"
+    },
+    "author": {
+      "name": "Webwork Team",
+      "role": "",
+      "avatar": "/logo.png"
+    },
+    "publishedAt": "2026-12-17",
+    "readTime": "5 min read",
+    "coverImage": "/blog/covers/hotel-virtual-tour-en.webp",
+    "coverAlt": "Panoramic resort view with a pool, palm trees and rooms inside a 360 circle, with hotspot markers and a booking button",
+    "focusKeyword": "virtual tour for hotels",
+    "secondaryKeywords": [
+      "hotel 360 virtual tour",
+      "resort virtual tour",
+      "360 photos Google Business Profile hotel",
+      "virtual tour booking engine"
+    ],
+    "longTailKeywords": [],
+    "seoTitle": "Hotel Virtual Tours: Benefits and Best Practices",
+    "seoDescription": "How 360 virtual tours help hotels and resorts: what to include, booking links, Google Business Profile, and measuring the impact.",
+    "canonicalUrl": "",
+    "faqs": [
+      {
+        "question": "Does a virtual tour replace hotel photography?",
+        "answer": "No. Professional photos are still essential for listings and ads. The tour complements them by showing space and layout."
+      },
+      {
+        "question": "Can the tour be added to booking platforms?",
+        "answer": "Some platforms support links or media; check each one's policies. Your website and Google Business Profile are the most reliable places."
+      },
+      {
+        "question": "How long does it take to create a hotel tour?",
+        "answer": "It depends on the property size and number of areas. Planning, capture, processing and hotspot setup usually span a few weeks."
+      },
+      {
+        "question": "Will a virtual tour increase direct bookings?",
+        "answer": "It can help guests decide and gives them a reason to stay on your site, but results depend on your booking engine, rates and marketing as well."
+      },
+      {
+        "question": "Do we need to close areas during capture?",
+        "answer": "Usually only briefly, area by area, so rooms and facilities can be captured empty and tidy."
+      },
+      {
+        "question": "How often should the tour be updated?",
+        "answer": "Whenever you renovate, rebrand or change key areas such as rooms, restaurants or pools."
+      }
+    ],
+    "images": []
+  },
+  {
     "id": "article-51-ar",
     "slug": "تصميم-موقع-عيادة",
     "alternateSlug": "",

@@ -22,7 +22,8 @@ const arDate = iso => { const [y, m, d] = iso.split('-').map(Number); return `${
 
 // Publishing priority (highest commercial intent first); also the order on the blog page.
 // Campaign 2 (51-70, single-language articles) goes first, in its publishing-calendar order.
-const ORDER = [51, 61, 53, 62, 54, 63, 59, 69, 56, 66, 60, 64, 52, 68, 55, 70, 58, 65, 57, 67, 1, 9, 16, 28, 42, 7, 46, 30, 10, 11, 22, 29, 43, 3, 4, 35, 8, 12, 33, 44, 18, 19, 48, 50, 13, 31, 14, 32, 36, 37, 38, 34, 2, 6, 5, 17, 45, 47, 49, 39, 40, 15, 20, 21, 23, 24, 26, 27, 25, 41];
+// Campaign 3 (71-100) comes first, paired by publishing week (see campaign-3/strategy.md).
+const ORDER = [71, 86, 75, 89, 78, 93, 73, 91, 81, 94, 84, 96, 76, 90, 79, 92, 72, 88, 83, 95, 77, 87, 80, 98, 82, 99, 74, 97, 85, 100, 51, 61, 53, 62, 54, 63, 59, 69, 56, 66, 60, 64, 52, 68, 55, 70, 58, 65, 57, 67, 1, 9, 16, 28, 42, 7, 46, 30, 10, 11, 22, 29, 43, 3, 4, 35, 8, 12, 33, 44, 18, 19, 48, 50, 13, 31, 14, 32, 36, 37, 38, 34, 2, 6, 5, 17, 45, 47, 49, 39, 40, 15, 20, 21, 23, 24, 26, 27, 25, 41];
 
 // Cover photos already used on the site, checked to contain no people.
 const U = id => `https://images.unsplash.com/photo-${id}?w=1200&auto=format&fit=crop&q=80`;

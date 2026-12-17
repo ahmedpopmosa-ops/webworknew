@@ -1,21 +1,53 @@
-// Builds the SEO implementation sheet for campaign 2 (articles 51-70) from the Markdown front matter:
-// content/articles/campaign-2/implementation-sheet.csv (UTF-8 with BOM, opens directly in Excel).
-// Run: node scripts/build-campaign-sheet.mjs
+// Builds the SEO implementation sheet for a content campaign from the Markdown front matter:
+// content/articles/campaign-N/implementation-sheet.csv (UTF-8 with BOM, opens directly in Excel).
+// Run: node scripts/build-campaign-sheet.mjs [2|3]   (default 2)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'content', 'articles');
-const OUT = path.join(SRC, 'campaign-2', 'implementation-sheet.csv');
+const CAMPAIGN = process.argv[2] || '2';
+const DIRS = { 2: ['batch-11', 'batch-12'], 3: ['batch-13', 'batch-14', 'batch-15'] }[CAMPAIGN];
+const OUT = path.join(SRC, `campaign-${CAMPAIGN}`, 'implementation-sheet.csv');
 const SITE = 'https://webwork-eg.com';
 
 // Calendar week per article (see campaign-2/strategy.md).
-const WEEK = { 51: 1, 61: 1, 53: 2, 62: 2, 54: 3, 63: 3, 59: 4, 69: 4, 56: 5, 66: 5, 60: 6, 64: 6, 52: 7, 68: 7, 55: 8, 70: 8, 58: 9, 65: 9, 57: 10, 67: 10 };
-const SERVICE = { 51: 'Web design', 52: 'Web development + SEO', 53: 'SEO', 54: 'Media buying', 55: 'Graphic design', 56: 'Branding', 57: 'Motion graphics', 58: 'Marketing strategy', 59: 'Email marketing', 60: '360° VR', 61: 'Web design + Google Ads', 62: 'SEO + web development', 63: 'Digital marketing / Google Ads', 64: 'Mobile apps', 65: 'Branding', 66: 'Graphic design', 67: 'Content creation', 68: 'Marketing strategy', 69: 'Web development', 70: 'Content creation + SEO' };
+const WEEK = { 71: 1, 86: 1, 75: 2, 89: 2, 78: 3, 93: 3, 73: 4, 91: 4, 81: 5, 94: 5, 84: 6, 96: 6, 76: 7, 90: 7, 79: 8, 92: 8, 72: 9, 88: 9, 83: 10, 95: 10, 77: 11, 87: 11, 80: 12, 98: 12, 82: 13, 99: 13, 74: 14, 97: 14, 85: 15, 100: 15, 51: 1, 61: 1, 53: 2, 62: 2, 54: 3, 63: 3, 59: 4, 69: 4, 56: 5, 66: 5, 60: 6, 64: 6, 52: 7, 68: 7, 55: 8, 70: 8, 58: 9, 65: 9, 57: 10, 67: 10 };
+const SERVICE = { 71: 'Web design', 72: 'Web design', 73: 'Web development', 74: 'Web development / maintenance', 75: 'SEO', 76: 'SEO', 77: 'Content creation + SEO', 78: 'Media buying', 79: 'Media buying / Google Ads', 80: 'Media buying (B2B)', 81: 'Digital marketing', 82: 'Marketing strategy', 83: 'Mobile apps', 84: 'UI/UX (apps + web)', 85: 'Digital marketing / social media', 86: 'Web design', 87: 'Web design + SEO', 88: 'Web design', 89: 'SEO', 90: 'SEO + content', 91: 'SEO', 92: 'Digital marketing / analytics', 93: 'Media buying', 94: 'Marketing strategy', 95: 'Mobile apps', 96: 'Mobile apps', 97: 'Branding', 98: 'Motion graphics', 99: 'Email marketing', 100: '360° VR', 51: 'Web design', 52: 'Web development + SEO', 53: 'SEO', 54: 'Media buying', 55: 'Graphic design', 56: 'Branding', 57: 'Motion graphics', 58: 'Marketing strategy', 59: 'Email marketing', 60: '360° VR', 61: 'Web design + Google Ads', 62: 'SEO + web development', 63: 'Digital marketing / Google Ads', 64: 'Mobile apps', 65: 'Branding', 66: 'Graphic design', 67: 'Content creation', 68: 'Marketing strategy', 69: 'Web development', 70: 'Content creation + SEO' };
 
 // Prompts for regenerating each cover with an AI image model, if photographic covers are wanted later.
 const PROMPT = {
+  71: 'Photorealistic premium advertising photo, restaurant: smartphone showing a clean text menu with dish photos and an order button, a plated Egyptian dish on a wooden table, warm evening light, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  72: 'Photorealistic premium advertising photo, training centre: laptop showing a course page with video lesson list and progress bar, notebook and graduation cap on desk, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  73: 'Photorealistic premium advertising photo, web hosting: modern server room aisle with blue LED lights, a laptop showing an uptime dashboard in the foreground, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  74: 'Photorealistic premium advertising photo, website security: laptop with a website protected by a translucent shield overlay, padlock, subtle warning icon on a second screen, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  75: 'Photorealistic premium advertising photo, keyword research: hands typing in a large search bar on a monitor, sticky notes with grouped keyword cards on the wall, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  76: 'Photorealistic premium advertising photo, backlinks: several laptops and tablets on a table connected by thin glowing lines to one central website on a monitor, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  77: 'Photorealistic premium advertising photo, SEO article writing: writer at a desk with an article draft showing clear headings and a highlighted summary box, coffee, notebook, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  78: 'Photorealistic premium advertising photo, Instagram ads: hand holding a phone showing a vertical product reel ad, small performance chart on a laptop behind, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  79: 'Photorealistic premium advertising photo, YouTube ads: laptop showing a video player with a skippable ad and progress bar, headphones on desk, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  80: 'Photorealistic premium advertising photo, LinkedIn ads: business professionals in a modern Cairo office looking at a laptop with a professional ad and lead form, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  81: 'Photorealistic premium advertising photo, real estate marketing: modern residential compound at sunset, a phone in the foreground showing a property ad and registration form, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  82: 'Photorealistic premium advertising photo, influencer marketing: content creator filming a product review with a ring light and phone on a tripod, product on table, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  83: 'Photorealistic premium advertising photo, delivery app: delivery rider with scooter and insulated bag, phone in foreground showing order tracking map, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  84: 'Photorealistic premium advertising photo, UI UX design: designer desk with paper wireframes beside a tablet showing a polished app interface, stylus, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  85: 'Photorealistic premium advertising photo, social media management: content calendar on a monitor with colourful post thumbnails, phone showing messages, team in background, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  86: 'Photorealistic premium advertising photo, manufacturing website: factory floor with CNC machinery, laptop in foreground showing a product catalogue and spec table, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  87: 'Photorealistic premium advertising photo, bilingual website: two monitors side by side, one with an Arabic right-to-left website and one with the English version, same design, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  88: 'Photorealistic premium advertising photo, website accessibility: person using a keyboard to navigate a high-contrast website with a visible focus outline, screen reader headphones, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  89: 'Photorealistic premium advertising photo, schema markup: monitor showing structured code blocks next to a search result card with breadcrumbs and a map pin, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  90: 'Photorealistic premium advertising photo, topic clusters: whiteboard with a central pillar topic card connected to smaller article cards with marker lines, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  91: 'Photorealistic premium advertising photo, Google Search Console: monitor with a clicks and impressions line chart and a query list, analyst taking notes, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  92: 'Photorealistic premium advertising photo, GA4 setup: laptop showing an analytics funnel from visit to form submission, tag icons, clean desk, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  93: 'Photorealistic premium advertising photo, Meta Conversions API: server rack and laptop connected by glowing data lines to a single checkmark conversion icon, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  94: 'Photorealistic premium advertising photo, B2B lead generation: sales meeting in a glass-walled conference room, laptop showing a pipeline funnel, handshake, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  95: 'Photorealistic premium advertising photo, app store optimization: hand holding a phone showing an app store listing with icon, star rating and screenshots, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  96: 'Photorealistic premium advertising photo, PWA vs native: laptop browser and smartphone home screen side by side showing the same app installed from the web, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  97: 'Photorealistic premium advertising photo, logo design process: designer desk with pencil sketches, a geometric construction grid on tablet and final logo colour swatches, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  98: 'Photorealistic premium advertising photo, explainer video: motion designer workstation with animation timeline, storyboard sheets and simple character illustrations on screen, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  99: 'Photorealistic premium advertising photo, email list building: laptop showing a newsletter signup form, envelopes and a growing contact list on a second screen, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
+  100: 'Photorealistic premium advertising photo, hotel virtual tour: luxury Red Sea resort pool and rooms at golden hour viewed through a 360 panorama on a tablet, navy and electric blue palette with warm orange accents, no readable text, no logos, 3:2',
   51: 'Photorealistic, premium corporate advertising photo: a modern Cairo clinic reception seen softly out of focus, foreground smartphone on a white desk showing a clean appointment-booking calendar UI, subtle blue medical accents, natural daylight, no people faces, no text, no logos, 3:2',
   52: 'Photorealistic close-up of a smartphone on a dark desk displaying a website loading instantly, light streaks suggesting speed, deep navy and electric blue palette, shallow depth of field, premium tech advertising look, no text, no logos, 3:2',
   53: 'Photorealistic flat-lay of neatly arranged e-commerce products (lamp, shoes, watch) on a dark navy surface with a glass magnifying lens over one product, soft studio lighting, premium retail advertising style, no text, no logos, 3:2',
@@ -51,7 +83,7 @@ function frontMatter(src) {
 }
 
 const rows = [];
-for (const dir of ['batch-11', 'batch-12']) {
+for (const dir of DIRS) {
   for (const f of fs.readdirSync(path.join(SRC, dir)).filter(x => x.endsWith('.md')).sort()) {
     const n = parseInt(f, 10);
     const lang = f.endsWith('.ar.md') ? 'ar' : 'en';

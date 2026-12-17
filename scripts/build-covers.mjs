@@ -277,6 +277,126 @@ S['ecommerce-product-descriptions-en'] = () =>
   + [0, 1, 2, 3].map(i => rect(780, 520 + i * 50, 200, 40, 6, C.panel) + rect(990, 520 + i * 50, 210, 40, 6, i % 2 ? C.panel : C.line)).join('')
   + rect(1215, 420, 10, 70, 5, C.orange) + `<g transform="translate(1250 560) rotate(30)">${rect(0, 0, 36, 200, 10, C.white)}${pathD('M0 200 L18 250 L36 200 Z', C.orange, 0, C.orange)}</g>`;
 
+// ---------- campaign 3 (articles 71-100) ----------
+const card = (x, y, w, h, inner = '', stroke = C.line) => rect(x, y, w, h, 22, C.panel, `stroke="${stroke}" stroke-width="5"`) + inner;
+const pin = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${pathD('M0 -90 C50 -90 90 -50 90 0 C90 70 0 150 0 150 C0 150 -90 70 -90 0 C-90 -50 -50 -90 0 -90 Z', C.orange, 0, 'url(#warm)')}${circle(0, 0, 36, C.navy)}</g>`;
+const mag = (x, y, r = 90, rot = 20) => `<g transform="translate(${x} ${y}) rotate(${rot})">${circle(0, 0, r, C.white, 'opacity="0.08"')}${circle(0, 0, r, 'none', `stroke="${C.orange}" stroke-width="22"`)}${rect(-16, r + 6, 32, r * 1.5, 16, C.orange)}</g>`;
+const play = (x, y, r = 60, col = C.orange) => circle(x, y, r, col) + pathD(`M${x - r * 0.3} ${y - r * 0.42} L${x + r * 0.45} ${y} L${x - r * 0.3} ${y + r * 0.42} Z`, '#fff', 0, '#fff');
+const envelope = (x, y, w = 240, h = 160, col = C.white) => rect(x, y, w, h, 18, col) + pathD(`M${x} ${y + 16} L${x + w / 2} ${y + h * 0.6} L${x + w} ${y + 16}`, C.navy, 12);
+const shield = (x, y, s = 1, inner = '') => `<g transform="translate(${x} ${y}) scale(${s})">${pathD('M110 0 L220 40 V140 C220 220 160 270 110 290 C60 270 0 220 0 140 V40 Z', C.sky, 8, 'url(#acc)')}${inner}</g>`;
+const lineChart = (x, y, w, h, col = C.green) => pathD(`M${x} ${y + h} L${x + w * 0.2} ${y + h * 0.7} L${x + w * 0.4} ${y + h * 0.78} L${x + w * 0.6} ${y + h * 0.4} L${x + w * 0.8} ${y + h * 0.5} L${x + w} ${y}`, col, 10);
+const people = (x, y, s = 1, col = C.white) => `<g transform="translate(${x} ${y}) scale(${s})">${circle(0, -40, 30, col)}${pathD('M-55 60 C-55 0 55 0 55 60 Z', col, 0, col)}</g>`;
+
+S['restaurant-website-ar'] = () => phone(560, 160, 360, 720, rect(590, 250, 300, 150, 20, 'url(#warm)') + circle(740, 325, 50, '#fff', 'opacity="0.85"') + [0, 1, 2, 3].map(i => circle(615, 445 + i * 80, 26, [C.orange, C.sky, C.orange, C.sky][i]) + bars(655, 432 + i * 80, [170, 110], 12, 24) + rect(840, 432 + i * 80, 50, 24, 12, C.line)).join('') + rect(590, 790, 300, 60, 30, 'url(#acc)'))
+  + `<g transform="translate(1180 470)">${`<ellipse cx="0" cy="40" rx="190" ry="60" fill="${C.white}" opacity="0.9"/>`}${`<ellipse cx="0" cy="20" rx="130" ry="40" fill="url(#warm)"/>`}${circle(-40, 10, 18, '#fde68a')}${circle(30, 20, 14, C.green)}</g>` + pin(330, 450, 1.2);
+S['education-website-ar'] = () => browser(250, 190, 760, 600, rect(290, 280, 440, 260, 18, C.panel) + play(510, 410, 56) + rect(290, 570, 440, 16, 8, C.line) + rect(290, 570, 260, 16, 8, 'url(#acc)') + [0, 1, 2, 3, 4].map(i => rect(760, 280 + i * 72, 210, 56, 12, i < 2 ? C.panel : C.navy, `stroke="${C.line}" stroke-width="3"`) + (i < 2 ? check(778, 310 + i * 72, 0.8) : circle(790, 308 + i * 72, 10, C.mute)) + bars(820, 300 + i * 72, [120], 12)).join('') + bars(290, 620, [400, 300], 14, 30))
+  + `<g transform="translate(1180 320)">${pathD('M0 60 L150 0 L300 60 L150 120 Z', C.white, 0, 'url(#acc)')}${pathD('M60 85 V170 C60 200 240 200 240 170 V85', C.sky, 0, C.indigo)}${line(300, 60, 300, 170, C.orange, 8)}${circle(300, 180, 16, C.orange)}</g>`;
+S['web-hosting-ar'] = () => [0, 1, 2].map(i => rect(260, 300 + i * 150, 420, 120, 18, C.panel, `stroke="${C.line}" stroke-width="5"`) + [0, 1, 2].map(j => circle(310 + j * 40, 360 + i * 150, 10, j === 0 ? C.green : C.sky)) .join('') + bars(450, 345 + i * 150, [180, 130], 12, 26)).join('')
+  + pathD('M880 420 C880 330 980 290 1040 330 C1070 250 1210 250 1240 340 C1320 340 1360 420 1310 470 H900 C860 470 850 440 880 420 Z', C.sky, 0, 'url(#acc)') + [0, 1, 2].map(i => line(680, 360 + i * 150, 900, 460, C.sky, 5, 'stroke-dasharray="12 12" opacity="0.7"')).join('')
+  + shield(1000, 540, 0.8, rect(85, 120, 50, 60, 8, '#fff') + pathD('M95 120 V100 C95 80 125 80 125 100 V120', '#fff', 10));
+S['website-security-ar'] = () => browser(220, 220, 700, 560, [0, 1, 2, 3].map(i => rect(260, 310 + i * 100, 620, 76, 14, C.panel) + check(290, 350 + i * 100, 1.1) + bars(360, 334 + i * 100, [300, 200], 12, 26)).join(''))
+  + shield(1000, 250, 1.3, rect(85, 130, 50, 60, 8, '#fff') + pathD('M95 130 V108 C95 85 125 85 125 108 V130', '#fff', 10))
+  + `<g transform="translate(1120 720)">${pathD('M0 -70 L70 50 H-70 Z', C.orange, 0, 'url(#warm)')}${rect(-6, -30, 12, 45, 6, C.navy)}${circle(0, 32, 8, C.navy)}</g>`;
+S['keyword-research-ar'] = () => rect(330, 180, 880, 110, 55, C.panel, `stroke="${C.sky}" stroke-width="6"`) + mag(1130, 235, 34, -30) + bars(400, 222, [420], 26, 0, C.mute)
+  + [[300, 420, 260, 'url(#acc)'], [620, 420, 200, C.panel], [880, 420, 320, C.orange], [380, 560, 180, C.panel], [620, 560, 300, 'url(#acc)'], [980, 560, 200, C.panel]].map(([x, y, w, f]) => rect(x, y, w, 80, 40, f, f === C.panel ? `stroke="${C.line}" stroke-width="4"` : '') + bars(x + 30, y + 33, [w - 60], 14, 0, f === C.panel ? C.mute : '#fff')).join('')
+  + [0, 1, 2].map(i => card(380 + i * 280, 730, 220, 140, bars(410 + i * 280, 770, [160, 120, 140], 12, 26))).join('') + [0, 1, 2].map(i => line(490 + i * 280, 640, 490 + i * 280, 730, C.sky, 4, 'opacity="0.6"')).join('');
+S['backlinks-ar'] = () => {
+  const cx = 768, cy = 520;
+  const sats = [[300, 280], [300, 760], [1236, 280], [1236, 760], [768, 170], [520, 880]];
+  return sats.map(([x, y], i) => pathD(`M${x} ${y} Q${(x + cx) / 2} ${(y + cy) / 2 - 60} ${cx} ${cy}`, i === 5 ? C.orange : C.sky, 6, 'none', i === 5 ? 'stroke-dasharray="14 18"' : 'opacity="0.75"')).join('')
+    + sats.map(([x, y], i) => card(x - 90, y - 60, 180, 120, bars(x - 60, y - 30, [120, 80], 12, 26), i === 5 ? C.orange : C.line)).join('')
+    + browser(cx - 200, cy - 150, 400, 300, rect(cx - 170, cy - 70, 340, 100, 14, 'url(#acc)') + bars(cx - 170, cy + 60, [280, 200], 12, 26));
+};
+S['seo-article-writing-ar'] = () => rect(330, 150, 560, 740, 24, C.white, 'opacity="0.96"') + rect(380, 200, 400, 30, 10, C.navy) + rect(380, 260, 460, 110, 14, '#dbeafe') + bars(400, 285, [400, 330, 360], 12, 26, C.blue)
+  + bars(380, 410, [300], 20, 0, C.navy) + bars(380, 450, [460, 420, 440, 300], 12, 26, '#94a3b8') + bars(380, 580, [260], 20, 0, C.navy) + bars(380, 620, [460, 400, 430], 12, 26, '#94a3b8')
+  + [0, 1, 2].map(i => rect(380, 730 + i * 44, 460, 32, 8, '#e2e8f0') + circle(400, 746 + i * 44, 8, C.orange)).join('')
+  + `<g transform="translate(1040 300) rotate(30)">${rect(0, 0, 44, 300, 12, 'url(#acc)')}${pathD('M0 300 L22 360 L44 300 Z', C.orange, 0, C.orange)}</g>` + mag(1150, 720, 70, -20);
+S['instagram-ads-ar'] = () => phone(600, 140, 340, 740, rect(625, 210, 290, 520, 20, 'url(#acc)') + play(770, 470, 50, 'rgba(255,255,255,0.9)') + circle(880, 560, 22, '#fff', 'opacity="0.8"') + circle(880, 620, 22, '#fff', 'opacity="0.8"') + rect(645, 760, 250, 56, 28, 'url(#warm)'))
+  + card(250, 250, 260, 460, rect(275, 280, 210, 300, 16, C.violet) + bars(275, 610, [200, 140], 12, 26)) + card(1030, 300, 300, 300, rect(1055, 325, 250, 180, 14, C.orange) + bars(1055, 530, [200, 150], 12, 26))
+  + `<g transform="translate(1060 660)">${[60, 110, 80, 150].map((h, i) => rect(i * 60, 160 - h, 40, h, 8, i === 3 ? C.orange : C.sky)).join('')}</g>`;
+S['youtube-ads-ar'] = () => rect(250, 200, 1040, 580, 30, C.navy, `stroke="${C.line}" stroke-width="6"`) + rect(280, 230, 980, 460, 20, 'url(#acc)', 'opacity="0.85"') + play(770, 460, 80, '#ef4444')
+  + rect(1040, 600, 190, 60, 12, 'rgba(0,0,0,0.6)') + bars(1065, 622, [100], 16, 0, '#fff') + pathD('M1185 615 L1205 630 L1185 645', '#fff', 6)
+  + rect(280, 720, 980, 14, 7, C.line) + rect(280, 720, 220, 14, 7, C.orange) + circle(500, 727, 16, C.orange)
+  + [0, 1, 2, 3, 4].map(i => rect(300 + i * 200, 820, 170, 90, 12, C.panel, `stroke="${C.line}" stroke-width="3"`)).join('');
+S['linkedin-ads-ar'] = () => [[280, 260], [280, 560], [1080, 260], [1080, 560]].map(([x, y]) => card(x, y, 260, 200, circle(x + 60, y + 70, 36, C.sky) + bars(x + 115, y + 52, [110, 80], 12, 24) + rect(x + 30, y + 130, 200, 40, 10, C.navy) + bars(x + 50, y + 144, [120], 12, 0, C.mute))).join('')
+  + [[540, 360], [540, 660], [1080, 360], [1080, 660]].map(([x, y]) => line(x, y, x < 768 ? 640 : 940, 500, C.sky, 5, 'opacity="0.6" stroke-dasharray="10 12"')).join('')
+  + card(630, 330, 320, 380, rect(660, 360, 260, 150, 14, 'url(#acc)') + bars(660, 540, [240, 180], 12, 26) + rect(660, 630, 260, 56, 28, 'url(#warm)'), C.sky);
+S['real-estate-marketing-ar'] = () => `<g>${rect(230, 260, 300, 560, 10, C.panel, `stroke="${C.line}" stroke-width="5"`)}${[0, 1, 2, 3, 4, 5].map(r => [0, 1, 2].map(c => rect(260 + c * 90, 300 + r * 82, 60, 50, 6, (r + c) % 3 === 0 ? '#fbbf24' : C.line, (r + c) % 3 === 0 ? 'opacity="0.8"' : '')).join('')).join('')}${rect(330, 760, 100, 60, 6, C.navy)}</g>`
+  + phone(620, 200, 300, 600, rect(645, 270, 250, 170, 16, 'url(#acc)') + bars(645, 470, [230, 160], 14, 30) + [0, 1].map(i => rect(645, 560 + i * 70, 250, 50, 12, C.line)).join('') + rect(645, 710, 250, 50, 25, 'url(#warm)'))
+  + pathD('M1010 260 H1350 L1240 420 V600 L1120 660 V420 Z', C.sky, 6, 'url(#acc)', 'opacity="0.9"') + rect(1110, 700, 150, 120, 14, C.white) + check(1155, 760, 1.4) + [0, 1, 2].map(i => circle(1080 + i * 90, 300, 18, '#fff', 'opacity="0.85"')).join('');
+S['influencer-marketing-ar'] = () => phone(600, 150, 340, 720, rect(625, 220, 290, 480, 20, C.panel) + people(770, 450, 1.6) + rect(700, 560, 140, 110, 14, 'url(#warm)') + rect(645, 740, 250, 50, 25, C.line))
+  + [[330, 300, 70], [300, 600, 55], [1220, 330, 60], [1250, 620, 75], [470, 820, 40], [1080, 820, 45]].map(([x, y, r]) => circle(x, y, r, 'none', `stroke="${C.sky}" stroke-width="5" opacity="0.6"`) + circle(x, y, r * 0.45, C.sky, 'opacity="0.6"')).join('')
+  + `<g transform="translate(1030 450) rotate(-8)">${rect(0, 0, 200, 80, 14, C.orange)}${rect(20, 30, 160, 20, 10, '#fff', 'opacity="0.9"')}</g>` + lineChart(1000, 160, 260, 120);
+S['delivery-app-ar'] = () => [0, 1, 2].map(i => phone(250 + i * 380, 220 + (i === 1 ? -40 : 0), 280, 580, i === 2 ? rect(270 + i * 380, 290, 240, 400, 16, C.panel) + [0, 1, 2, 3].map(j => rect(290 + i * 380, 310 + j * 90, 200, 70, 10, j === 0 ? 'url(#acc)' : C.line)).join('') : rect(270 + i * 380, 290 + (i === 1 ? -40 : 0), 240, 400, 16, C.panel) + pathD(`M${300 + i * 380} ${640 + (i === 1 ? -40 : 0)} C${360 + i * 380} ${520 + (i === 1 ? -40 : 0)} ${420 + i * 380} ${560 + (i === 1 ? -40 : 0)} ${470 + i * 380} ${360 + (i === 1 ? -40 : 0)}`, C.sky, 8, 'none', 'stroke-dasharray="14 12"') + circle(470 + i * 380, 360 + (i === 1 ? -40 : 0), 16, C.orange) + circle(300 + i * 380, 640 + (i === 1 ? -40 : 0), 16, C.green))).join('')
+  + `<g transform="translate(1250 760)">${circle(-60, 60, 40, 'none', `stroke="${C.orange}" stroke-width="14"`)}${circle(90, 60, 40, 'none', `stroke="${C.orange}" stroke-width="14"`)}${pathD('M-60 60 L0 0 H60 L90 60 M0 0 L-20 -30 H-60', C.white, 12)}${rect(10, -70, 80, 60, 10, 'url(#warm)')}</g>`;
+S['ui-ux-design-ar'] = () => `<g opacity="0.7">${rect(230, 220, 420, 600, 24, 'none', `stroke="${C.mute}" stroke-width="5" stroke-dasharray="16 12"`)}${[0, 1, 2, 3].map(i => rect(270, 270 + i * 130, 340, 100, 10, 'none', `stroke="${C.mute}" stroke-width="4"`) + line(270, 270 + i * 130, 610, 370 + i * 130, C.mute, 3) + line(610, 270 + i * 130, 270, 370 + i * 130, C.mute, 3)).join('')}</g>`
+  + pathD('M680 520 H820', 'url(#warm)', 18) + pathD('M790 480 L840 520 L790 560', C.orange, 18)
+  + phone(880, 180, 400, 680, rect(910, 260, 340, 200, 20, 'url(#acc)') + [0, 1].map(i => rect(910 + i * 175, 490, 165, 120, 16, C.panel) + circle(950 + i * 175, 530, 18, [C.orange, C.sky][i])).join('') + bars(910, 650, [320, 240], 14, 30) + rect(910, 760, 340, 60, 30, 'url(#warm)'))
+  + `<g transform="translate(1150 620)">${pathD('M0 0 L0 90 L24 68 L44 110 L60 102 L40 60 L72 60 Z', '#fff', 4, '#fff')}</g>`;
+S['social-media-management-ar'] = () => rect(220, 200, 780, 620, 30, C.navy, `stroke="${C.line}" stroke-width="5"`) + [0, 1, 2, 3, 4, 5, 6].map(i => bars(260 + i * 104, 240, [70], 14, 0, C.mute)).join('')
+  + [0, 1, 2, 3].map(r => [0, 1, 2, 3, 4, 5, 6].map(c => { const f = (r * 7 + c) % 5; return rect(255 + c * 104, 290 + r * 128, 90, 108, 12, [C.panel, 'url(#acc)', C.panel, C.orange, C.violet][f], f === 0 || f === 2 ? `stroke="${C.line}" stroke-width="3"` : ''); }).join('')).join('')
+  + `<g transform="translate(1080 260)">${rect(0, 0, 240, 120, 40, 'url(#acc)')}${pathD('M40 120 L30 170 L90 120', C.indigo, 0, C.indigo)}${bars(40, 40, [150, 100], 14, 30, '#fff')}</g>`
+  + `<g transform="translate(1120 480)">${rect(0, 0, 220, 130, 40, C.white)}${bars(40, 40, [140, 90], 14, 30, '#94a3b8')}</g>` + lineChart(1080, 680, 250, 140);
+
+S['manufacturing-website-en'] = () => {
+  const gear = (cx, cy, r, col) => { let t = ''; for (let i = 0; i < 8; i++) t += `<rect x="${cx - 14}" y="${cy - r - 22}" width="28" height="44" rx="6" fill="${col}" transform="rotate(${i * 45} ${cx} ${cy})"/>`; return t + circle(cx, cy, r, col) + circle(cx, cy, r * 0.4, C.navy); };
+  return pathD('M200 820 V460 L340 380 V460 L480 380 V460 L620 380 V820 Z', C.sky, 0, 'url(#acc)') + rect(250, 300, 60, 160, 8, C.panel) + rect(380, 620, 120, 200, 10, C.navy) + [0, 1, 2].map(i => rect(230 + i * 130, 520, 90, 60, 8, '#fbbf24', 'opacity="0.85"')).join('')
+    + gear(420, 250, 60, C.orange) + gear(560, 200, 40, C.mute)
+    + browser(720, 200, 640, 640, [0, 1, 2].map(i => rect(760 + i * 190, 290, 170, 150, 14, C.panel) + rect(785 + i * 190, 310, 120, 80, 10, [C.blue, C.indigo, C.sky][i]) + bars(785 + i * 190, 405, [120], 12)).join('') + [0, 1, 2, 3].map(i => rect(760, 470 + i * 48, 270, 38, 6, i % 2 ? C.panel : C.line) + rect(1040, 470 + i * 48, 280, 38, 6, i % 2 ? C.line : C.panel)).join('') + rect(760, 680, 560, 60, 30, 'url(#warm)'));
+};
+S['bilingual-website-en'] = () => browser(180, 230, 540, 560, rect(470, 320, 210, 24, 12, C.white) + bars(380, 370, [300, 240, 280], 12, 28, C.mute).replace(/x="380"/g, 'x="380"') + rect(220, 320, 220, 200, 16, 'url(#acc)') + [0, 1, 2].map(i => rect(220 + i * 160, 560, 140, 140, 14, C.panel)).join(''))
+  + browser(816, 230, 540, 560, rect(856, 320, 210, 24, 12, C.white) + bars(856, 370, [300, 240, 280], 12, 28, C.mute) + rect(1096, 320, 220, 200, 16, 'url(#acc)') + [0, 1, 2].map(i => rect(856 + i * 160, 560, 140, 140, 14, C.panel)).join(''))
+  + rect(668, 450, 200, 96, 48, C.panel, `stroke="${C.sky}" stroke-width="6"`) + circle(820, 498, 34, 'url(#warm)') + pathD('M700 880 C760 840 776 840 836 880', C.sky, 6);
+S['website-accessibility-en'] = () => browser(220, 200, 760, 620, rect(260, 290, 560, 40, 12, C.white) + bars(260, 360, [660, 620, 640], 18, 38, '#cbd5e1') + rect(260, 520, 260, 80, 40, 'url(#acc)') + rect(250, 510, 280, 100, 50, 'none', `stroke="${C.orange}" stroke-width="8" stroke-dasharray="14 10"`) + rect(260, 650, 660, 100, 14, C.panel) + check(290, 700, 1.1))
+  + `<g transform="translate(1180 330)">${pathD('M-150 0 C-90 -90 90 -90 150 0 C90 90 -90 90 -150 0 Z', C.white, 0, C.white)}${circle(0, 0, 56, 'url(#acc)')}${circle(0, 0, 22, C.navy)}</g>`
+  + `<g transform="translate(1030 560)">${rect(0, 0, 300, 170, 20, C.panel, `stroke="${C.line}" stroke-width="5"`)}${[0, 1, 2].map(r => [0, 1, 2, 3, 4].map(c => rect(20 + c * 55, 20 + r * 45, 44, 34, 6, r === 1 && c === 2 ? C.orange : C.line)).join('')).join('')}</g>`;
+S['schema-markup-en'] = () => rect(200, 220, 560, 600, 24, C.navy, `stroke="${C.line}" stroke-width="5"`) + [[240, 280, 40, C.orange], [270, 330, 200, C.sky], [300, 380, 260, C.mute], [300, 430, 220, C.mute], [270, 480, 160, C.sky], [300, 530, 280, C.mute], [300, 580, 200, C.green], [270, 630, 120, C.sky], [240, 680, 40, C.orange]].map(([x, y, w, col]) => rect(x, y, w, 18, 9, col)).join('')
+  + pathD('M780 520 C860 520 860 520 900 520', C.sky, 8, 'none', 'stroke-dasharray="14 12"')
+  + card(920, 300, 420, 420, bars(960, 340, [200], 14, 0, C.green) + rect(960, 380, 320, 28, 10, C.sky) + bars(960, 430, [340, 300], 12, 26) + [0, 1, 2, 3, 4].map(i => `<path d="M${980 + i * 46} 520 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3 z" fill="${i < 4 ? '#fbbf24' : C.line}"/>`).join('') + rect(960, 600, 120, 40, 10, C.line) + rect(1100, 600, 120, 40, 10, C.line) + pin(1270, 640, 0.35));
+S['topic-clusters-en'] = () => {
+  const cx = 768, cy = 520, R = 320; let g = '';
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2 - Math.PI / 2, x = cx + R * Math.cos(a) * 1.25, y = cy + R * Math.sin(a); g += line(cx, cy, x, y, C.sky, 5, 'opacity="0.6"'); }
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2 - Math.PI / 2, x = cx + R * Math.cos(a) * 1.25, y = cy + R * Math.sin(a); g += card(x - 80, y - 55, 160, 110, bars(x - 55, y - 25, [110, 80], 12, 26), i === 2 ? C.orange : C.line); }
+  return g + rect(cx - 150, cy - 110, 300, 220, 30, 'url(#acc)') + bars(cx - 100, cy - 50, [200, 160, 180], 16, 36, '#fff');
+};
+S['google-search-console-en'] = () => browser(200, 180, 1140, 660, rect(240, 270, 500, 300, 18, C.panel) + lineChart(270, 320, 440, 200, C.sky) + pathD('M270 500 L360 470 L450 480 L540 420 L630 430 L710 380', C.violet, 8) + [0, 1, 2].map(i => rect(240 + i * 170, 600, 150, 90, 14, C.panel) + bars(260 + i * 170, 625, [80], 22, 0, [C.sky, C.violet, C.orange][i]) + bars(260 + i * 170, 660, [100], 10, 0)).join('')
+  + [0, 1, 2, 3, 4, 5].map(i => bars(790, 290 + i * 60, [300], 14, 0, C.mute) + rect(1120, 285 + i * 60, 160, 24, 12, i < 4 ? C.green : '#ef4444', 'opacity="0.85"')).join('') + rect(790, 670, 490, 70, 14, C.panel) + bars(820, 698, [280], 14));
+S['ga4-setup-en'] = () => [[0, 640], [1, 520], [2, 380], [3, 260]].map(([i, w]) => rect(768 - w / 2, 230 + i * 130, w, 100, 18, i === 3 ? 'url(#warm)' : 'url(#acc)', `opacity="${1 - i * 0.12}"`)).join('')
+  + [[260, 300], [1120, 300], [260, 620], [1120, 620]].map(([x, y], i) => `<g transform="translate(${x} ${y})">${pathD('M0 30 L30 0 H170 V100 H30 L0 70 Z', C.panel, 4, C.panel)}${circle(40, 50, 14, [C.green, C.orange, C.sky, C.violet][i])}${bars(70, 40, [80], 14, 0, C.mute)}</g>`).join('')
+  + `<g transform="translate(1250 850)">${circle(0, 0, 50, C.mute)}${circle(0, 0, 20, C.navy)}</g>`;
+S['meta-conversions-api-en'] = () => browser(200, 250, 360, 300, circle(380, 420, 50, 'url(#acc)') + circle(380, 420, 18, '#fff'))
+  + `<g>${[0, 1, 2].map(i => rect(220, 620 + i * 80, 320, 64, 12, C.panel, `stroke="${C.line}" stroke-width="4"`) + circle(260, 652 + i * 80, 9, C.green) + bars(290, 645 + i * 80, [200], 12)).join('')}</g>`
+  + pathD('M570 400 C720 400 760 480 900 500', C.sky, 10) + pathD('M550 700 C720 700 760 560 900 540', C.orange, 10)
+  + circle(1000, 520, 100, 'url(#acc)') + check(950, 525, 2.2, '#fff')
+  + pathD('M1110 520 H1220', C.green, 10) + card(1230, 420, 140, 200, bars(1255, 460, [90, 70, 90], 14, 36));
+S['b2b-lead-generation-en'] = () => pathD('M320 240 H1220 L940 560 V760 L600 860 V560 Z', C.sky, 6, 'url(#acc)', 'opacity="0.9"')
+  + [0, 1, 2, 3, 4].map(i => `<g transform="translate(${420 + i * 170} 280)">${rect(0, 40, 80, 100, 6, C.navy)}${[0, 1].map(r => [0, 1].map(c => rect(12 + c * 34, 55 + r * 36, 22, 22, 4, '#fbbf24', 'opacity="0.8"')).join('')).join('')}</g>`).join('')
+  + `<g transform="translate(700 650)">${pathD('M0 40 L60 0 L120 40 L180 0 L240 40', C.white, 16)}${circle(120, 40, 20, C.orange)}</g>`
+  + [[180, 380], [180, 600], [1320, 380]].map(([x, y]) => circle(x, y, 60, C.panel, `stroke="${C.line}" stroke-width="5"`) + circle(x, y, 20, C.orange)).join('');
+S['app-store-optimization-en'] = () => phone(560, 150, 420, 760, rect(600, 240, 110, 110, 26, 'url(#warm)') + bars(730, 255, [190, 140], 16, 32) + [0, 1, 2, 3, 4].map(i => `<path d="M${740 + i * 40} 330 l8 18 20 2 -15 13 4 20 -17 -10 -17 10 4 -20 -15 -13 20 -2 z" fill="#fbbf24"/>`).join('') + rect(600, 380, 340, 56, 28, 'url(#acc)') + [0, 1, 2].map(i => rect(600 + i * 118, 470, 104, 220, 14, [C.blue, C.indigo, C.violet][i])).join('') + bars(600, 720, [340, 280, 300], 12, 28))
+  + rect(1060, 260, 300, 80, 40, C.panel, `stroke="${C.sky}" stroke-width="5"`) + mag(1300, 300, 22, -30)
+  + pathD('M1120 760 L1120 480 M1060 540 L1120 480 L1180 540', C.green, 18) + card(220, 300, 260, 400, [0, 1, 2, 3].map(i => rect(250, 330 + i * 90, 60, 60, 14, [C.orange, C.blue, C.violet, C.sky][i]) + bars(330, 345 + i * 90, [110, 70], 12, 24)).join(''));
+S['pwa-vs-native-en'] = () => browser(180, 240, 520, 440, rect(220, 330, 440, 180, 16, 'url(#acc)') + bars(220, 540, [380, 300], 14, 30))
+  + pathD('M440 700 C440 790 520 820 580 820', C.sky, 8, 'none', 'stroke-dasharray="12 12"') + rect(590, 770, 100, 100, 26, 'url(#acc)') + circle(640, 820, 22, '#fff')
+  + line(768, 180, 768, 880, C.line, 4, 'stroke-dasharray="10 14"')
+  + phone(900, 180, 340, 680, [0, 1, 2].map(r => [0, 1, 2].map(c => rect(930 + c * 98, 260 + r * 110, 80, 80, 20, [C.blue, C.orange, C.violet, C.sky, C.indigo, C.green, C.orange, C.blue, C.violet][r * 3 + c])).join('')).join('') + rect(930, 640, 280, 70, 20, C.panel))
+  + rect(1270, 300, 100, 140, 18, C.panel, `stroke="${C.line}" stroke-width="4"`) + pathD('M1300 340 L1340 370 L1300 400 Z', C.green, 0, C.green);
+S['logo-design-process-en'] = () => card(170, 300, 340, 420, `<g opacity="0.7">${pathD('M230 520 C260 400 380 380 420 470 C450 540 360 620 300 580', '#94a3b8', 5)}${circle(340, 470, 70, 'none', 'stroke="#94a3b8" stroke-width="4" stroke-dasharray="8 8"')}${pathD('M220 640 L460 380', '#94a3b8', 3)}</g>`)
+  + pathD('M530 510 H600', C.orange, 12) + card(620, 300, 340, 420, [0, 1, 2, 3, 4, 5, 6].map(i => line(640 + i * 50, 320, 640 + i * 50, 700, C.line, 2) + line(640, 340 + i * 55, 940, 340 + i * 55, C.line, 2)).join('') + circle(790, 510, 110, 'none', `stroke="${C.sky}" stroke-width="5"`) + circle(790, 510, 60, 'none', `stroke="${C.sky}" stroke-width="4"`))
+  + pathD('M980 510 H1050', C.orange, 12) + card(1070, 300, 300, 420, circle(1220, 470, 100, 'url(#acc)') + pathD('M1170 470 a50 50 0 1 1 100 0', '#fff', 20) + circle(1220, 470, 18, C.orange) + [C.blue, C.indigo, C.orange].map((col, i) => rect(1110 + i * 80, 620, 60, 50, 10, col)).join(''));
+S['explainer-video-en'] = () => rect(220, 170, 1100, 560, 30, C.navy, `stroke="${C.line}" stroke-width="6"`) + rect(250, 200, 1040, 500, 20, C.panel)
+  + people(520, 520, 1.6, C.sky) + people(1000, 520, 1.6, C.violet) + rect(640, 300, 260, 150, 20, C.white) + bars(670, 340, [200, 150, 180], 14, 30, '#94a3b8') + pathD('M700 450 L680 500 L740 450', C.white, 0, C.white)
+  + play(770, 600, 48) + [0, 1, 2, 3, 4].map(i => rect(260 + i * 210, 780, 190, 110, 12, C.panel, `stroke="${C.line}" stroke-width="3"`) + circle(355 + i * 210, 835, 22, [C.sky, C.orange, C.violet, C.sky, C.orange][i], 'opacity="0.8"')).join('')
+  + rect(250, 740, 1040, 10, 5, C.line) + [360, 600, 860, 1100].map(x => `<rect x="${x - 12}" y="${733}" width="24" height="24" fill="${C.orange}" transform="rotate(45 ${x} 745)"/>`).join('');
+S['build-an-email-list-en'] = () => card(220, 260, 500, 460, bars(270, 320, [300, 220], 20, 40, C.white) + rect(270, 430, 400, 70, 14, C.white, 'opacity="0.95"') + bars(300, 457, [180], 16, 0, '#94a3b8') + rect(270, 530, 400, 70, 35, 'url(#warm)') + check(290, 650, 1))
+  + [0, 1, 2].map(i => `<g transform="translate(${780 + i * 70} ${330 + i * 90}) rotate(${-10 + i * 10}) scale(0.7)">${envelope(0, 0)}</g>`).join('') + pathD('M760 500 C860 500 900 560 980 560', C.sky, 6, 'none', 'stroke-dasharray="12 12"')
+  + [0, 1, 2, 3, 4].map(i => rect(1060, 220 + i * 110, 290, 90, 16, C.panel, `stroke="${C.line}" stroke-width="4"`) + circle(1105, 265 + i * 110, 24, [C.sky, C.orange, C.violet, C.sky, C.green][i]) + bars(1145, 250 + i * 110, [170, 120], 12, 24)).join('');
+S['hotel-virtual-tour-en'] = () => `<ellipse cx="768" cy="560" rx="580" ry="170" fill="none" stroke="url(#acc)" stroke-width="16"/>` + pathD('M1330 520 L1350 570 L1290 575', C.sky, 14)
+  + rect(470, 260, 600, 420, 28, C.panel, `stroke="${C.line}" stroke-width="6"`) + rect(470, 520, 600, 160, 0, '#0ea5e9', 'opacity="0.55"') + `<path d="M470 520 Q620 490 770 520 T1070 520 V680 H470 Z" fill="#38bdf8" opacity="0.6"/>`
+  + [[560, 330], [960, 320]].map(([x, y]) => line(x, y + 160, x, y, '#a16207', 10) + pathD(`M${x} ${y} C${x - 70} ${y - 10} ${x - 90} ${y + 40} ${x - 100} ${y + 60} M${x} ${y} C${x + 70} ${y - 10} ${x + 90} ${y + 40} ${x + 100} ${y + 60} M${x} ${y} C${x - 30} ${y - 60} ${x - 60} ${y - 70} ${x - 90} ${y - 60} M${x} ${y} C${x + 30} ${y - 60} ${x + 60} ${y - 70} ${x + 90} ${y - 60}`, C.green, 14)).join('')
+  + rect(680, 380, 180, 120, 10, C.white, 'opacity="0.9"') + [0, 1, 2].map(i => rect(700 + i * 55, 400, 40, 40, 4, C.sky)).join('') + glow(1000, 280, 80, '#fbbf24', 0.5)
+  + [[620, 560], [900, 600]].map(([x, y]) => circle(x, y, 20, '#fff') + circle(x, y, 38, 'none', 'stroke="#fff" stroke-width="4" opacity="0.6"')).join('') + rect(1100, 720, 220, 64, 32, 'url(#warm)');
+
 const palettes = {
   'clinic-website-design-ar': { a: '#0ea5e9', b: C.blue }, 'website-speed-ar': { a: C.blue, b: '#06b6d4' }, 'ecommerce-seo-ar': { a: C.blue, b: C.violet },
   'retargeting-ar': { a: C.indigo, b: C.blue }, 'social-media-design-ar': { a: C.violet, b: C.blue }, 'rebranding-ar': { a: C.blue, b: '#0ea5e9' },
@@ -288,7 +408,7 @@ const palettes = {
 };
 
 for (const [name, scene] of Object.entries(S)) {
-  const svg = frame(scene(), palettes[name]);
+  const svg = frame(scene(), palettes[name] || (name.endsWith("-en") ? { a: C.blue, b: C.indigo } : { a: C.indigo, b: C.blue }));
   await sharp(Buffer.from(svg)).webp({ quality: 84 }).toFile(path.join(OUT, `${name}.webp`));
 }
 console.log(`${Object.keys(S).length} covers -> ${path.relative(ROOT, OUT)}`);
