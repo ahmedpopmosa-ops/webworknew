@@ -120,7 +120,7 @@ Webwork is a Cairo-based digital agency specializing in web design, e-commerce, 
 
 For real estate projects we start with the sales team: what questions they get and how they follow up leads. Then we design project and unit pages around that, and connect the site, WhatsApp and ad forms to one place with each lead's source. We can also run the ads, landing pages and 360 tours within the same project.
 
-One example of our work is [Verdanza](/portfolio/verdanza). [REAL CLIENT RESULT]
+One example of our work is [Nexara](/portfolio/nexara). [REAL CLIENT RESULT]
 
 ## FAQ
 

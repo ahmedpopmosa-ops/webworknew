@@ -123,7 +123,7 @@ Webwork is a Cairo-based digital agency specializing in web design, e-commerce, 
 
 Our technical audit starts with these same items, then goes deeper: a full site crawl, duplicate content, structured data, language linking and how content is rendered for search engines. You get a fix list ranked by impact, which we implement or hand to your developers.
 
-One example of our work is [Verdanza](/portfolio/verdanza). [REAL CLIENT RESULT]
+One example of our work is [Nexara](/portfolio/nexara). [REAL CLIENT RESULT]
 
 ## FAQ
 

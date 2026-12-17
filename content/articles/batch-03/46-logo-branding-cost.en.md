@@ -104,7 +104,7 @@ Webwork is a Cairo-based digital agency specializing in web design, e-commerce, 
 
 For brand identity projects we start with questions about your business, customers and competitors, then present different design directions with the reasoning behind each. We design matched Arabic and English logos, test them on web, social and print, and hand over all formats, guidelines and a transfer of rights. Because we also design websites, the identity carries into your site without gaps.
 
-One client we've worked with is [Verdanza](/portfolio/verdanza). [REAL CLIENT RESULT]
+One client we've worked with is [Nexara](/portfolio/nexara). [REAL CLIENT RESULT]
 
 ## FAQ
 

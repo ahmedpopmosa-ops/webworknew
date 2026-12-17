@@ -97,7 +97,7 @@ Webwork is a Cairo-based digital agency specializing in web design, e-commerce, 
 5. **Publishing to the App Store and Google Play** from accounts in your company's name.
 6. **Post-launch support** for [___ months], then an optional maintenance contract.
 
-[APP PORTFOLIO EXAMPLE — add name if available]. We build admin panels and back-office systems with the same approach as the sites we've designed, such as [Verdanza](/portfolio/verdanza). [REAL CLIENT RESULT]
+[APP PORTFOLIO EXAMPLE — add name if available]. We build admin panels and back-office systems with the same approach as the sites we've designed, such as [Nexara](/portfolio/nexara). [REAL CLIENT RESULT]
 
 ## FAQ
 

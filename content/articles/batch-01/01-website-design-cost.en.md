@@ -108,7 +108,7 @@ Our website process:
 5. **Build and integrations:** WhatsApp button, forms, Google Analytics, sitemap.
 6. **Testing, launch and handover** of the domain and logins in your name.
 
-One of the sites we designed is [True For Training](/portfolio/true-for-training); see more in our [portfolio](/portfolio). [REAL CLIENT RESULT]
+One of the sites we designed is [Catchy Adv](/portfolio/catchy-adv); see more in our [portfolio](/portfolio). [REAL CLIENT RESULT]
 
 ## FAQ
 

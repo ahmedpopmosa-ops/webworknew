@@ -71,7 +71,7 @@ const DEFAULT_WHATSAPP: Record<string, { en: string; ar: string }> = {
 /** Default related portfolio items per service (editable in the CMS). */
 const DEFAULT_RELATED: Record<string, string[]> = {
   'web-design': ['folkoro', 'catchy-adv', 'saudisoft-localization'],
-  'seo-optimization': ['egyptian-spanish', 'hp-clinics', 'softprimes'],
+  'seo-optimization': ['egyptian-spanish', 'softprimes', 'xpert'],
   'digital-marketing': ['saraya-marketing', 'catchy-adv', 'power-ride-sports'],
   'media-buying': ['saraya-marketing', 'catchy-adv', 'power-ride-sports'],
   'mobile-apps': ['qapool', 'softprimes', 'nexara'],
