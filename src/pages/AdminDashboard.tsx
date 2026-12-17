@@ -118,7 +118,6 @@ export default function AdminDashboard() {
               { name: 'CLH Egypt', cat: 'E-Commerce', url: 'https://clh-eg.com/' },
               { name: 'Safa Lighting', cat: 'E-Commerce', url: 'https://safalighting.com' },
               { name: 'Catchy Adv', cat: 'Corporate / Agency', url: 'https://catchy-adv.com/' },
-              { name: 'Happy Motorhomes', cat: 'Travel & Vehicles', url: 'https://happymotorhomes.net/' },
               { name: 'SoftPrimes', cat: 'Tech & Software', url: 'https://softprimes.com/' },
             ].map((item, idx) => (
               <div key={idx} className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100 hover:bg-slate-100 transition-colors">

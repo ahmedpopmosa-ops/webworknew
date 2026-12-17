@@ -114,7 +114,7 @@ Webwork is a Cairo-based digital agency specializing in web design, e-commerce, 
 
 Our own site generates its llms.txt automatically from the same services data, in Arabic and English, so it updates whenever a service changes. We apply the same approach for clients as part of SEO work, after the basics are in place: indexing, service pages, a consistent company description and no accidental crawler blocks.
 
-One example of our work is [Happy Motorhomes](/portfolio/happymotorhomes). [REAL CLIENT RESULT]
+One example of our work is [Folkoro](/portfolio/folkoro). [REAL CLIENT RESULT]
 
 ## FAQ
 

@@ -146,7 +146,7 @@ Webwork is a Cairo-based digital agency specializing in web design, e-commerce, 
 
 We start with a session to define your customer and offer, then write a one-page 90-day plan: channels, budget and the numbers we'll track. We set up the foundation (page, WhatsApp, tracking, Business Profile), launch the first test and review results with you weekly in month one.
 
-One example of our work is [Verdanza](/portfolio/verdanza). [REAL CLIENT RESULT]
+One example of our work is [Nexara](/portfolio/nexara). [REAL CLIENT RESULT]
 
 ## FAQ
 

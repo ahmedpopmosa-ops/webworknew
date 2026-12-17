@@ -130,7 +130,7 @@ Webwork is a Cairo-based digital agency specializing in web design, e-commerce, 
 
 We plan the tour path and key points with you, guide you on preparing the space, then shoot, process and build the tour with info points and WhatsApp buttons, publish it on your website and prepare a standalone link for WhatsApp and ads. If you manage a Business Profile, we help you add place photos correctly.
 
-One example of our work is [Verdanza](/portfolio/verdanza). [REAL CLIENT RESULT]
+One example of our work is [Nexara](/portfolio/nexara). [REAL CLIENT RESULT]
 
 ## FAQ
 

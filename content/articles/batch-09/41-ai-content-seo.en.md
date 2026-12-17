@@ -118,7 +118,7 @@ Webwork is a Cairo-based digital agency specializing in web design, e-commerce, 
 
 We use AI tools for research, drafts and organising ideas, but every article goes through human review: checking every figure and fact against an official source, adding real details from the client's business, and editing the language for an Egyptian audience. If you have existing machine-written content, we review it and decide what to improve, merge or remove.
 
-One example of our work is [Verdanza](/portfolio/verdanza). [REAL CLIENT RESULT]
+One example of our work is [Nexara](/portfolio/nexara). [REAL CLIENT RESULT]
 
 ## FAQ
 

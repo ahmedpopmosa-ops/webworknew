@@ -12,14 +12,10 @@ const featuredProjects = [
   { name: 'Jolie Gold', slug: 'joliegold', url: 'https://joliegoldeg.com/' },
   { name: 'Chongwei Electric', slug: 'chongwei', url: 'https://chongwei-electric.com/' },
   { name: 'Catchy Adv', slug: 'catchyadv', url: 'https://catchy-adv.com/' },
-  { name: 'Happy Motorhomes', slug: 'happymotorhomes', url: 'https://happymotorhomes.net/' },
-  { name: 'Verdanza', slug: 'verdanza', url: 'https://verdanza.net' },
-  { name: 'True for Training', slug: 'truefortraining', url: 'https://truefortraining.com' },
 ];
 
 // Additional portfolio projects
 const remainingProjects = [
-  { name: 'HP Clinics', slug: 'hpclinics', url: 'https://hp-clinics.com/' },
   { name: 'SoftPrimes', slug: 'softprimes', url: 'https://softprimes.com/' },
   { name: 'Galala Challenge', slug: 'galalachallenge', url: 'https://galalachallenge.com/' },
   { name: 'Ironstar Egypt', slug: 'ironstaregypt', url: 'https://ironstaregypt.powerridesports.com/' },

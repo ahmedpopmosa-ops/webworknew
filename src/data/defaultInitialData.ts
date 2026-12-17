@@ -83,38 +83,6 @@ export const defaultPortfolioList: DefaultPortfolioItem[] = [
     status: 'published'
   },
   {
-    slug: 'happymotorhomes',
-    title: 'Happy Motorhomes',
-    category: 'Travel & Vehicles',
-    websiteUrl: 'https://happymotorhomes.net/',
-    image: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?q=80&w=800&auto=format&fit=crop',
-    status: 'published'
-  },
-  {
-    slug: 'verdanza',
-    title: 'Verdanza',
-    category: 'Corporate',
-    websiteUrl: 'https://verdanza.net',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop',
-    status: 'published'
-  },
-  {
-    slug: 'true-for-training',
-    title: 'True for Training',
-    category: 'Education',
-    websiteUrl: 'https://truefortraining.com',
-    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=800&auto=format&fit=crop',
-    status: 'published'
-  },
-  {
-    slug: 'hp-clinics',
-    title: 'HP Clinics',
-    category: 'Healthcare',
-    websiteUrl: 'https://hp-clinics.com/',
-    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=800&auto=format&fit=crop',
-    status: 'published'
-  },
-  {
     slug: 'softprimes',
     title: 'SoftPrimes',
     category: 'Tech & Software',
