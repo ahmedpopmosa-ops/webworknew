@@ -14,6 +14,7 @@ meta_title: "Real Estate Website Design in Egypt: Features That Sell"
 meta_description: "Real estate website design in Egypt: project pages, unit search, 360 tours, payment calculators and WhatsApp linked to your CRM. Get a quote on WhatsApp."
 target_service_page: /services/web-design
 word_count: 1347
+updated: 2026-12-17
 ---
 
 # Real Estate Website Design in Egypt: The Features That Bring Buyers
@@ -113,6 +114,12 @@ It depends on the number of projects, a filterable unit list, the calculator, 36
 | Integrated platform | CRM integration, client accounts, 360 tours | [PRICE FROM ___ EGP] |
 
 General factors are in [website design cost in Egypt](/blog/website-design-cost-egypt).
+
+## Sources
+
+- [Google: Image SEO best practices](https://developers.google.com/search/docs/appearance/google-images)
+- [Google Business Profile Help: Business photos](https://support.google.com/business/answer/6103862)
+- [web.dev: Core Web Vitals](https://web.dev/articles/vitals)
 
 ## How Webwork does it
 

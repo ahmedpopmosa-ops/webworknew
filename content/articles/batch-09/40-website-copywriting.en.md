@@ -14,6 +14,7 @@ meta_title: "Website Copywriting: Pages That Convince Customers in Egypt"
 meta_description: "How to write your company website: homepage, service pages, About page and FAQs, plus common mistakes and a review checklist. Get your copy written today."
 target_service_page: /services/content-creation
 word_count: 1417
+updated: 2026-12-17
 ---
 
 # Website Copywriting: How to Write Pages That Convince Customers in Egypt
@@ -148,6 +149,11 @@ One hour with the owner or sales lead usually yields enough material for most pa
 | Is the text easy to read on mobile? | |
 | Is every fact correct and current? | |
 | Does each page have its own meta title and description? | |
+
+## Sources
+
+- [Google: Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Google Search Central: SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
 
 ## How Webwork does it
 

@@ -14,6 +14,7 @@ meta_title: "Ads Not Bringing Customers? 9 Reasons and Fixes in Egypt"
 meta_description: "Why don't your Facebook ads bring customers? 9 common reasons in Egypt: objective, targeting, offer, creative, WhatsApp replies and tracking, with fixes."
 target_service_page: /services/media-buying
 word_count: 1309
+updated: 2026-12-17
 ---
 
 # Ads Not Bringing Customers? 9 Reasons and Fixes for Businesses in Egypt
@@ -117,6 +118,10 @@ Sometimes the ad is fine, but the price is clearly above competitors with no vis
 | Pixel and Conversions API set up | |
 | I log actual customers per campaign | |
 | I don't edit campaigns daily | |
+
+## Sources
+
+- [Meta Business Help: About Custom Audiences](https://www.facebook.com/business/help/744354708981227)
 
 ## How Webwork does it
 

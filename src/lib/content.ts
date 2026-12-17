@@ -6,6 +6,7 @@ import { portfolioData } from '../data/portfolio.ts';
 import { blogPosts, BlogPostItem } from '../data/blogData.ts';
 import { articlePosts } from '../data/articlesData.ts';
 import { whatsappLink } from './siteConfig.ts';
+import { landingDefaults } from '../data/landings.ts';
 import type { SiteData, PortfolioRow, PostRow } from './siteData.tsx';
 
 // ---------- text helpers ----------
@@ -134,23 +135,47 @@ export function getLanding(data: SiteData, slug: string): ServiceView | null {
   const def = AR_LANDINGS.find(l => l.slug === slug);
   if (!def) return null;
   const { o, updatedAt } = overrideFor(data, def.slug);
-  // Empty placeholder page: copy is written in the CMS.
+  // Default copy lives in src/data/landings.ts; anything written in the CMS overrides it.
+  const d = landingDefaults(def.slug);
   const base: ServiceDetail = {
     slug: def.slug,
     titleEn: def.titleAr, titleAr: def.titleAr,
     descEn: '', descAr: '',
-    h1En: def.titleAr, h1Ar: def.titleAr,
-    introEn: [], introAr: [],
-    features: [], process: [],
-    benefitsEn: [], benefitsAr: [],
-    whyUsEn: [], whyUsAr: [],
-    faqs: [],
+    h1En: d?.h1Ar || def.titleAr, h1Ar: d?.h1Ar || def.titleAr,
+    introEn: d?.introAr || [], introAr: d?.introAr || [],
+    features: d?.features || [], process: d?.process || [],
+    benefitsEn: d?.benefitsAr || [], benefitsAr: d?.benefitsAr || [],
+    whyUsEn: d?.whyUsAr || [], whyUsAr: d?.whyUsAr || [],
+    faqs: d?.faqs || [],
     img: '',
   };
   const view = mergeService(base, 'landing', o, updatedAt);
+  if (d) {
+    if (!nonEmpty(view.answerAr)) view.answerAr = d.answerAr;
+    if (!nonEmpty(view.metaTitleAr)) view.metaTitleAr = d.metaTitleAr;
+    if (!nonEmpty(view.metaDescriptionAr)) view.metaDescriptionAr = d.metaDescriptionAr;
+  }
   if (!o.relatedPortfolio?.length) view.relatedPortfolio = DEFAULT_RELATED[def.relatedKey] || [];
   if (!nonEmpty(o.whatsappAr)) view.whatsappAr = def.whatsappAr;
   return view;
+}
+
+/** Service key an article's target page belongs to: /services/x and /ar/services/x -> x, an Arabic landing -> its relatedKey. */
+export function serviceKeyOfPath(p?: string): string {
+  if (!p) return '';
+  const m = p.match(/^(?:\/ar)?\/services\/([^/?#]+)/);
+  if (m) return m[1];
+  const slug = decodeURIComponent(p).replace(/^\/ar\//, '').replace(/\/$/, '');
+  return AR_LANDINGS.find(l => l.slug === slug)?.relatedKey || '';
+}
+
+/** Articles in one language that support a service, in blog order (highest priority first). */
+export function getRelatedPosts(data: SiteData, service: ServiceView, lang: 'ar' | 'en', limit = 6): PostView[] {
+  const key = service.kind === 'landing' ? AR_LANDINGS.find(l => l.slug === service.slug)?.relatedKey || '' : service.slug;
+  if (!key) return [];
+  // An online store is a kind of website, so the web design page also lists e-commerce articles.
+  const keys = key === 'web-design' ? ['web-design', 'e-commerce'] : [key];
+  return getPosts(data).filter(p => p.lang === lang && keys.includes(serviceKeyOfPath(p.servicePage))).slice(0, limit);
 }
 
 /** A landing page is indexable only once its copy has been written in the CMS. */
@@ -296,7 +321,7 @@ export function getPosts(data: SiteData): PostView[] {
     .map(p => {
       const iso = toIsoDate(p.publishedAt);
       const lang = p.lang;
-      return { ...p, content: p.content.split('__WA__').join(wa), lang, publishedIso: iso, modifiedIso: iso, coverAlt: p.coverAlt || p.h1 };
+      return { ...p, content: p.content.split('__WA__').join(wa), lang, publishedIso: iso, modifiedIso: toIsoDate(p.updatedAt) || iso, coverAlt: p.coverAlt || p.h1 };
     });
   return [...fromDb, ...fromArticles, ...fromStatic];
 }

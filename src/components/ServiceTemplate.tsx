@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, ChevronRight, Mail, MessageCircle, Tag, Timer, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../lib/LanguageContext.tsx';
 import { useSiteData } from '../lib/siteData.tsx';
-import { getPortfolio, nonEmpty, ServiceView } from '../lib/content.ts';
+import { getPortfolio, getRelatedPosts, nonEmpty, ServiceView } from '../lib/content.ts';
 import { whatsappLink } from '../lib/siteConfig.ts';
 
 /**
@@ -35,6 +35,7 @@ export default function ServiceTemplate({ service }: { service: ServiceView }) {
     .map(slug => portfolio.find(p => p.slug === slug))
     .filter(Boolean)
     .slice(0, 3) as ReturnType<typeof getPortfolio>;
+  const articles = getRelatedPosts(data, service, isAr ? 'ar' : 'en');
 
   return (
     <div className="min-h-screen bg-slate-950 text-white font-sans pt-24 pb-20">
@@ -106,7 +107,7 @@ export default function ServiceTemplate({ service }: { service: ServiceView }) {
         <div className="prose prose-invert prose-lg max-w-none">
           {intro.length > 0 && (
             <section className="mb-16">
-              <h2 className="text-3xl font-bold mb-6 text-blue-400">{isAr ? `ما هو ${title}؟` : `What is ${title}?`}</h2>
+              <h2 className="text-3xl font-bold mb-6 text-blue-400">{landing ? `${title}: ما الذي تحصل عليه؟` : isAr ? `ما هو ${title}؟` : `What is ${title}?`}</h2>
               <div className="space-y-4">
                 {intro.map((para, idx) => (
                   <p key={idx} className="text-slate-300 leading-relaxed m-0">{para}</p>
@@ -234,6 +235,27 @@ export default function ServiceTemplate({ service }: { service: ServiceView }) {
                 </Link>
               ))}
             </div>
+          </section>
+        )}
+
+        {/* Related articles: links service pages to the guides that support them (topic cluster) */}
+        {articles.length > 0 && (
+          <section className="mb-16">
+            <h2 className="text-3xl font-bold mb-8 text-blue-400">{isAr ? 'مقالات ذات صلة' : 'Related Guides'}</h2>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {articles.map(p => (
+                <li key={p.slug}>
+                  <Link to={isAr ? `/ar/blog/${p.slug}` : `/blog/${p.slug}`} className="group flex h-full items-start justify-between gap-3 bg-slate-900 rounded-2xl p-5 border border-slate-800 hover:border-blue-500 transition-colors">
+                    <span>
+                      <span className="block font-bold text-lg leading-snug group-hover:text-blue-300">{p.title}</span>
+                      <span className="mt-2 text-sm text-slate-400 line-clamp-2">{p.excerpt}</span>
+                    </span>
+                    <ArrowUpRight className="w-5 h-5 shrink-0 text-slate-400 group-hover:text-blue-400 rtl:-scale-x-100" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link to={lp('/blog')} className="inline-block mt-6 text-blue-400 hover:text-blue-300 font-semibold">{isAr ? 'كل المقالات' : 'All articles'}</Link>
           </section>
         )}
 

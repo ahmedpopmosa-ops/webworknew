@@ -14,6 +14,7 @@ meta_title: "Mobile App Development Process: From Idea to Launch in Egypt"
 meta_description: "The stages of building a mobile app: planning, design, backend, coding, testing, store launch and upkeep, and your role in each. Start your app today."
 target_service_page: /services/mobile-apps
 word_count: 1305
+updated: 2026-12-17
 ---
 
 # Mobile App Development Process: From Idea to Launch in Egypt
@@ -146,6 +147,11 @@ Timelines vary a lot with features and how quickly you approve, so they're set a
 - **Not receiving the source code.**
 - **Skipping tests** on real devices.
 - **No launch marketing plan.**
+
+## Sources
+
+- [Apple: App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+- [Play Console Help: Create and set up your app](https://support.google.com/googleplay/android-developer/answer/9859152)
 
 ## How Webwork does it
 

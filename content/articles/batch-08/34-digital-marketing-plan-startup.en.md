@@ -14,6 +14,7 @@ meta_title: "Digital Marketing Plan for a Startup in Egypt: First 90 Days"
 meta_description: "How to build a digital marketing plan for a startup in Egypt: customer and offer, channel choice, a week-by-week 90-day plan, budget and measurement."
 target_service_page: /services/digital-marketing
 word_count: 1300
+updated: 2026-12-17
 ---
 
 # Digital Marketing Plan for a Startup in Egypt: The First 90 Days
@@ -139,6 +140,12 @@ Likes and followers are secondary. Details in [measuring marketing ROI](/blog/ma
 ## Do it yourself or hire an agency?
 
 At first, a founder can run one channel themselves if they learn the basics and have time. An agency or freelancer helps when time is short, you need design, ads and a site together, or you want to shorten the learning curve. Comparison in [in-house team vs agency](/blog/in-house-vs-agency).
+
+## Sources
+
+- [DataReportal: Digital 2025: Egypt](https://datareportal.com/reports/digital-2025-egypt)
+- [Google Ads: How Google Ads works](https://business.google.com/us/google-ads/how-ads-work/)
+- [Google Analytics Help: Key events](https://support.google.com/analytics/answer/13128484)
 
 ## How Webwork does it
 

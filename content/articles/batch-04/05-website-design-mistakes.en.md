@@ -14,6 +14,7 @@ meta_title: "10 Website Design Mistakes That Cost You Customers"
 meta_description: "10 common company website mistakes in Egypt that cost you customers: slow mobile pages, no WhatsApp, vague copy, weak Arabic and how to fix each."
 target_service_page: /services/web-design
 word_count: 1500
+updated: 2026-12-17
 ---
 
 # 10 Website Design Mistakes That Cost You Customers (and How to Fix Them)
@@ -123,6 +124,12 @@ If you redesign, keep existing URLs or add 301 redirects so you don't lose pages
 6. Compare the Arabic and English versions.
 7. Test the homepage in PageSpeed Insights.
 8. Search Google for your company name, and for your service and area, and see where you appear.
+
+## Sources
+
+- [web.dev: Core Web Vitals](https://web.dev/articles/vitals)
+- [W3C WAI: Introduction to Web Accessibility](https://www.w3.org/WAI/fundamentals/accessibility-intro/)
+- [Google: Link best practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
 
 ## How Webwork does it
 

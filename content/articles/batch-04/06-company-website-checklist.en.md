@@ -14,6 +14,7 @@ meta_title: "What Should a Company Website Include? Launch Checklist"
 meta_description: "What should a company website include? Essential pages, content, technical, SEO and tracking checks in one launch checklist for Egypt. Ask us on WhatsApp."
 target_service_page: /services/web-design
 word_count: 1321
+updated: 2026-12-17
 ---
 
 # What Should a Company Website Include? A Pre-Launch Checklist
@@ -118,6 +119,12 @@ Launch is the beginning. In the first weeks, watch indexing in Search Console, r
 ## What does a site with all these pages cost?
 
 It depends on the number of services, pages and languages, and who writes the content and photographs the work. A site with five services in two languages is very different from one service in one language. Ranges and factors are in [website design cost in Egypt](/blog/website-design-cost-egypt) [PRICE FROM ___ EGP].
+
+## Sources
+
+- [Google Search Central: SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Google: LocalBusiness structured data](https://developers.google.com/search/docs/appearance/structured-data/local-business)
+- [Google Business Profile Help: How local ranking works](https://support.google.com/business/answer/7091)
 
 ## How Webwork does it
 

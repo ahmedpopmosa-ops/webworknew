@@ -14,6 +14,7 @@ meta_title: "Mobile App vs Website: What Your Business Needs in Egypt"
 meta_description: "Does your business need a mobile app or a website? Cost, reach and maintenance compared, when an app pays off, and the PWA option. Get advice first."
 target_service_page: /services/mobile-apps
 word_count: 1217
+updated: 2026-12-17
 ---
 
 # Mobile App vs Website: Which Does Your Business Need in Egypt?
@@ -119,6 +120,10 @@ See [app development cost in Egypt](/blog/app-development-cost-egypt) for detail
 - **Neglecting the website** and relying only on the app, losing Google search.
 - **Ignoring maintenance:** Android and iOS updates require ongoing changes.
 - **An app that copies the website** with nothing extra to justify installing it.
+
+## Sources
+
+- [web.dev: Progressive Web Apps](https://web.dev/explore/progressive-web-apps)
 
 ## How Webwork does it
 

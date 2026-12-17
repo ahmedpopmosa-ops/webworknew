@@ -14,6 +14,7 @@ meta_title: "Google AI Overviews: How Do They Affect Your Traffic?"
 meta_description: "What are Google AI Overviews, how do they affect your site's traffic in Egypt, how can you be cited as a source, and how to measure it in Search Console."
 target_service_page: /services/seo-optimization
 word_count: 1187
+updated: 2026-12-17
 ---
 
 # Google AI Overviews: How Do They Affect Your Website Traffic?
@@ -89,6 +90,11 @@ Not radically; adjust priorities:
 | Generic content | Content with examples, figures and the Egyptian market |
 
 At the same time, diversify your customer sources: Business Profile, ads, WhatsApp, email and social media, so you don't depend on one channel. See [SEO vs GEO vs AEO](/blog/seo-vs-geo-vs-aeo).
+
+## Sources
+
+- [Google: Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Search Console Help: About Search Console](https://support.google.com/webmasters/answer/9128668)
 
 ## How Webwork does it
 

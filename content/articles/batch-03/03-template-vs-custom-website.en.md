@@ -14,6 +14,7 @@ meta_title: "Template vs Custom Website: Which Fits Your Business?"
 meta_description: "Template or custom-designed website? Compare cost, timeline, speed and SEO, and see when each makes sense for a business in Egypt. Ask on WhatsApp."
 target_service_page: /services/web-design
 word_count: 1252
+updated: 2026-12-17
 ---
 
 # Template vs Custom Website: Which Fits Your Business?
@@ -105,6 +106,12 @@ Custom design does give more control over speed, heading structure and content o
 3. Does your site need an unusual feature? Custom.
 4. Is the site your main source of customers? At least a deeply customised template.
 5. Will you change the site within a year? Start simpler and plan the upgrade.
+
+## Sources
+
+- [web.dev: Core Web Vitals](https://web.dev/articles/vitals)
+- [WordPress.org: Updating WordPress](https://wordpress.org/documentation/article/updating-wordpress/)
+- [WordPress Developer Resources: Hardening WordPress](https://developer.wordpress.org/advanced-administration/security/hardening/)
 
 ## How Webwork does it
 
