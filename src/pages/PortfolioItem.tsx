@@ -74,7 +74,7 @@ export default function PortfolioItem() {
             href={whatsappLink(isAr ? `مرحبًا، شفت شغلكم في موقع ${item.name} وعايز عرض سعر لموقع مشابه` : `Hello, I saw your work on ${item.name} and would like a quote for a similar website`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 rounded-full font-bold transition-colors"
+            className="mt-8 inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white px-6 py-3 rounded-full font-bold transition-colors"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
             {isAr ? 'عايز موقع زي ده؟ كلمنا على واتساب' : 'Want a site like this? Chat on WhatsApp'}
@@ -92,7 +92,7 @@ export default function PortfolioItem() {
                   </div>
                   <div className="p-4">
                     <h3 className="font-bold text-lg">{p.name}</h3>
-                    <p className="text-xs uppercase tracking-widest text-slate-500 font-bold">{p.cat}</p>
+                    <p className="text-xs uppercase tracking-widest text-slate-400 font-bold">{p.cat}</p>
                   </div>
                 </Link>
               ))}

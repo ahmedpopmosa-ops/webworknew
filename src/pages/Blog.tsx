@@ -193,7 +193,7 @@ export default function Blog() {
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
               placeholder={isAr ? "ابحث في المقالات..." : "Search articles..."}
-              className="w-full bg-white/5 border border-white/10 rounded-full pl-11 pr-5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full bg-white/5 border border-white/10 rounded-full pl-11 pr-5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
             />
           </div>
         </div>
@@ -205,7 +205,7 @@ export default function Blog() {
               key={post.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 * idx }}
+              transition={{ delay: Math.min(idx, 5) * 0.05 }}
             >
               <Link 
                 to={post.lang === "ar" ? `/ar/blog/${post.slug}` : `/blog/${post.slug}`}

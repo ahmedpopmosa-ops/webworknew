@@ -93,7 +93,7 @@ export default function MainLayout() {
       )}>
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-full flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Link to={lp('/')} aria-label={language === 'ar' ? 'ويب وورك - الرئيسية' : 'Webwork - Home'} className="flex items-center gap-3 group magnetic transition-colors">
+            <Link to={lp('/')} aria-label={language === 'ar' ? 'webwork - ويب وورك، الصفحة الرئيسية' : 'Webwork - Home'} className="flex items-center gap-3 group magnetic transition-colors">
               <Logo className="h-8 w-auto" />
             </Link>
           </div>
@@ -142,7 +142,7 @@ export default function MainLayout() {
           <div className="md:hidden flex items-center gap-2 relative z-[60]">
             <a
               href={telLink()}
-              className="flex items-center gap-1.5 bg-emerald-600 text-white rounded-full px-3 py-2 text-xs font-bold"
+              className="flex items-center gap-1.5 bg-emerald-700 text-white rounded-full px-3 py-2 text-xs font-bold"
               aria-label={language === 'ar' ? 'اتصل بنا الآن' : 'Call us now'}
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
@@ -240,7 +240,7 @@ export default function MainLayout() {
           
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 border-t border-white/10 pt-12">
             <div className="col-span-1 md:col-span-2">
-              <Link to={lp('/')} aria-label={language === 'ar' ? 'ويب وورك - الرئيسية' : 'Webwork - Home'} className="inline-flex items-center gap-3 mb-6 transition-colors w-fit">
+              <Link to={lp('/')} aria-label={language === 'ar' ? 'webwork - ويب وورك، الصفحة الرئيسية' : 'Webwork - Home'} className="inline-flex items-center gap-3 mb-6 transition-colors w-fit">
                 <Logo className="h-10 w-auto" />
               </Link>
               <p className="text-slate-400 max-w-sm text-lg leading-relaxed">
@@ -249,7 +249,7 @@ export default function MainLayout() {
             </div>
             
             <div>
-              <h3 className="text-xs uppercase tracking-widest text-slate-500 mb-6 font-bold">{t('footer.contact')}</h3>
+              <h3 className="text-xs uppercase tracking-widest text-slate-400 mb-6 font-bold">{t('footer.contact')}</h3>
               <ul className="space-y-4 text-slate-300">
                 <li><a href="mailto:info@webwork-eg.com" className="hover:text-blue-400 transition-colors" dir="ltr">info@webwork-eg.com</a></li>
                 <li><a href={telLink()} className="hover:text-blue-400 transition-colors" dir="ltr">+{getConfig().phoneNumber}</a></li>
@@ -264,13 +264,13 @@ export default function MainLayout() {
                     <span>{language === 'ar' ? 'واتساب: تواصل فوري' : 'WhatsApp Chat'}</span>
                   </a>
                 </li>
-                <li className="text-slate-500">{t('footer.cairo')}</li>
+                <li className="text-slate-400">{t('footer.cairo')}</li>
               </ul>
             </div>
 
             {SOCIALS.length > 0 && (
             <div>
-              <h3 className="text-xs uppercase tracking-widest text-slate-500 mb-6 font-bold">{t('footer.socials')}</h3>
+              <h3 className="text-xs uppercase tracking-widest text-slate-400 mb-6 font-bold">{t('footer.socials')}</h3>
               <div className="flex gap-4 flex-wrap">
                 {SOCIALS.map((s) => (
                   <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={`Webwork on ${s.name}`} title={s.name} className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-sm font-bold hover:bg-white hover:text-slate-950 transition-all magnetic">
@@ -282,7 +282,7 @@ export default function MainLayout() {
             )}
           </div>
           
-          <div className="mt-24 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500 font-medium">
+          <div className="mt-24 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400 font-medium">
             <p>{t('footer.rights')}</p>
             <p>{t('footer.built')}</p>
           </div>
@@ -295,7 +295,7 @@ export default function MainLayout() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={language === 'ar' ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3.5 rounded-full shadow-2xl shadow-emerald-950/80 transition-all transform hover:scale-105 active:scale-95 group border border-emerald-400/30"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-emerald-700 hover:bg-emerald-600 text-white px-5 py-3.5 rounded-full shadow-2xl shadow-emerald-950/80 transition-all transform hover:scale-105 active:scale-95 group border border-emerald-400/30"
       >
         <MessageCircle className="w-6 h-6 fill-white text-emerald-600" />
         <span className="font-bold text-sm hidden sm:inline-block">

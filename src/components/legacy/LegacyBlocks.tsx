@@ -223,7 +223,7 @@ export function LegacyHorizontalPortfolio({ content, settings }: any) {
               onClick={() => handleScroll('left')}
               aria-label="Scroll Left"
               className={`w-12 h-12 rounded-full border border-white/20 flex items-center justify-center transition-all ${
-                canScrollLeft ? 'bg-white/10 hover:bg-blue-600 hover:border-transparent text-white' : 'opacity-40 text-slate-500 cursor-not-allowed'
+                canScrollLeft ? 'bg-white/10 hover:bg-blue-600 hover:border-transparent text-white' : 'opacity-40 text-slate-400 cursor-not-allowed'
               }`}
             >
               <ArrowLeft className="w-5 h-5" />
@@ -233,7 +233,7 @@ export function LegacyHorizontalPortfolio({ content, settings }: any) {
               onClick={() => handleScroll('right')}
               aria-label="Scroll Right"
               className={`w-12 h-12 rounded-full border border-white/20 flex items-center justify-center transition-all ${
-                canScrollRight ? 'bg-white/10 hover:bg-blue-600 hover:border-transparent text-white' : 'opacity-40 text-slate-500 cursor-not-allowed'
+                canScrollRight ? 'bg-white/10 hover:bg-blue-600 hover:border-transparent text-white' : 'opacity-40 text-slate-400 cursor-not-allowed'
               }`}
             >
               <ArrowLeft className="w-5 h-5 rotate-180" />

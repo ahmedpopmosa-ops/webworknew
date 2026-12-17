@@ -184,7 +184,7 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
       <section className="py-32 md:py-48 px-6 md:px-12 max-w-[1400px] mx-auto relative z-10 w-full" dir={dir}>
         <h2 className="text-5xl md:text-[7vw] font-black leading-[0.9] rtl:leading-[1.25] tracking-tighter mb-12">
           <RevealText text={t('about.1')} />
-          <RevealText text={t('about.2')} className="text-slate-500" />
+          <RevealText text={t('about.2')} className="text-slate-400" />
           <RevealText text={t('about.3')} />
         </h2>
         

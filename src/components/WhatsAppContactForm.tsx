@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MessageCircle, Send, CheckCircle2, Mail, Sparkles, Clock, ShieldCheck, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../lib/LanguageContext.tsx';
@@ -57,6 +57,7 @@ const BUDGET_OPTIONS = {
 const CONTACT_EMAIL = 'info@webwork-eg.com';
 
 export default function WhatsAppContactForm({ className = '', defaultService }: WhatsAppContactFormProps) {
+  const fid = useId();
   const { language, dir } = useLanguage();
   const isAr = language === 'ar';
 
@@ -215,10 +216,13 @@ export default function WhatsAppContactForm({ className = '', defaultService }: 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Name */}
                 <div>
-                  <label className="block text-sm font-semibold text-slate-300 mb-2">
+                  <label htmlFor={`${fid}-name`} className="block text-sm font-semibold text-slate-300 mb-2">
                     {isAr ? 'الاسم بالكامل' : 'Full Name'} <span className="text-emerald-400">*</span>
                   </label>
                   <input
+                    id={`${fid}-name`}
+                    name="name"
+                    autoComplete="name"
                     type="text"
                     required
                     value={formData.name}
@@ -230,10 +234,13 @@ export default function WhatsAppContactForm({ className = '', defaultService }: 
 
                 {/* Phone / WhatsApp */}
                 <div>
-                  <label className="block text-sm font-semibold text-slate-300 mb-2">
+                  <label htmlFor={`${fid}-phone`} className="block text-sm font-semibold text-slate-300 mb-2">
                     {isAr ? 'رقم الهاتف / الواتساب' : 'Phone / WhatsApp'} <span className="text-emerald-400">*</span>
                   </label>
                   <input
+                    id={`${fid}-phone`}
+                    name="phone"
+                    autoComplete="tel"
                     type="tel"
                     required
                     value={formData.phone}
@@ -248,10 +255,12 @@ export default function WhatsAppContactForm({ className = '', defaultService }: 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Service */}
                 <div>
-                  <label className="block text-sm font-semibold text-slate-300 mb-2">
+                  <label htmlFor={`${fid}-service`} className="block text-sm font-semibold text-slate-300 mb-2">
                     {isAr ? 'الخدمة المطلوبة' : 'Required Service'} <span className="text-emerald-400">*</span>
                   </label>
                   <select
+                    id={`${fid}-service`}
+                    name="service"
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                     className="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all text-base"

@@ -62,7 +62,7 @@ export function Capabilities({ groups }: { groups: { title: string; lead: string
           {groups.map((gr, idx) => (
             <button key={idx} type="button" role="tab" aria-selected={g === idx} onClick={() => { setG(idx); setI(0); }}
               className={`px-5 py-2.5 rounded-full text-sm font-bold border transition-colors ${g === idx ? 'bg-blue-600 border-blue-600 text-white' : 'border-white/15 text-slate-300 hover:border-white/40'}`}>
-              <span className="font-mono opacity-70 me-2" dir="ltr">/0{idx + 1}</span>{gr.title}
+              <span className="font-mono me-2" dir="ltr">/0{idx + 1}</span>{gr.title}
             </button>
           ))}
         </div>
@@ -76,7 +76,7 @@ export function Capabilities({ groups }: { groups: { title: string; lead: string
               {group.items.map((s, idx) => (
                 <li key={s.slug}>
                   <button type="button" onMouseEnter={() => setI(idx)} onFocus={() => setI(idx)} onClick={() => setI(idx)}
-                    className={`w-full flex items-center gap-4 py-4 border-b border-white/10 text-start transition-colors ${idx === i ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}>
+                    className={`w-full flex items-center gap-4 py-4 border-b border-white/10 text-start transition-colors ${idx === i ? 'text-white' : 'text-slate-400 hover:text-slate-300'}`}>
                     <span className="font-mono text-xs" dir="ltr">0{idx + 1}</span>
                     <span className="text-lg font-bold flex-1">{s.title}</span>
                     {idx === i && <span className="w-2 h-2 rounded-full bg-blue-500" />}
