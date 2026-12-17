@@ -43,7 +43,7 @@ function renderElement(el: ElementData, h1?: string) {
      return (
        <div className={`p-8 bg-slate-50 border border-slate-200 rounded-2xl text-center ${el.settings?.cssClasses || ''}`} id={el.settings?.elementId}>
          <h3 className="text-xl font-bold text-slate-800 mb-2">Dynamic Element: {ELEMENT_REGISTRY[el.type]?.name}</h3>
-         <p className="text-slate-500">This section is dynamically loaded from the database.</p>
+         <p className="text-slate-400">This section is dynamically loaded from the database.</p>
        </div>
      );
   }

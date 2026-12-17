@@ -68,7 +68,7 @@ export default function ServiceTemplate({ service }: { service: ServiceView }) {
                 <div className="flex items-center gap-3 bg-slate-900 border border-slate-800 rounded-2xl px-5 py-4">
                   <Tag className="w-5 h-5 text-blue-400 shrink-0" aria-hidden="true" />
                   <div>
-                    <div className="text-xs uppercase tracking-widest text-slate-500 font-bold">{isAr ? 'السعر' : 'Starting price'}</div>
+                    <div className="text-xs uppercase tracking-widest text-slate-400 font-bold">{isAr ? 'السعر' : 'Starting price'}</div>
                     <div className="text-lg font-bold">{price}</div>
                   </div>
                 </div>
@@ -77,7 +77,7 @@ export default function ServiceTemplate({ service }: { service: ServiceView }) {
                 <div className="flex items-center gap-3 bg-slate-900 border border-slate-800 rounded-2xl px-5 py-4">
                   <Timer className="w-5 h-5 text-blue-400 shrink-0" aria-hidden="true" />
                   <div>
-                    <div className="text-xs uppercase tracking-widest text-slate-500 font-bold">{isAr ? 'مدة التنفيذ' : 'Delivery time'}</div>
+                    <div className="text-xs uppercase tracking-widest text-slate-400 font-bold">{isAr ? 'مدة التنفيذ' : 'Delivery time'}</div>
                     <div className="text-lg font-bold">{delivery}</div>
                   </div>
                 </div>
@@ -228,7 +228,7 @@ export default function ServiceTemplate({ service }: { service: ServiceView }) {
                   <div className="p-4 flex items-center justify-between gap-2">
                     <div>
                       <h3 className="font-bold text-lg">{p.name}</h3>
-                      <p className="text-xs uppercase tracking-widest text-slate-500 font-bold">{p.cat}</p>
+                      <p className="text-xs uppercase tracking-widest text-slate-400 font-bold">{p.cat}</p>
                     </div>
                     <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-blue-400 rtl:-scale-x-100" aria-hidden="true" />
                   </div>
@@ -288,7 +288,7 @@ export default function ServiceTemplate({ service }: { service: ServiceView }) {
               href={whatsappLink(waMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4 rounded-full font-bold transition-all w-full sm:w-auto justify-center shadow-lg shadow-emerald-950/40 hover:scale-105 active:scale-95"
+              className="flex items-center gap-3 bg-emerald-700 hover:bg-emerald-600 text-white px-8 py-4 rounded-full font-bold transition-all w-full sm:w-auto justify-center shadow-lg shadow-emerald-950/40 hover:scale-105 active:scale-95"
             >
               <MessageCircle className="w-5 h-5" aria-hidden="true" />
               {isAr ? 'اطلب عرض سعر على واتساب' : 'Get a quote on WhatsApp'}

@@ -81,7 +81,7 @@ export default function Contact() {
             </div>
             <h2 className="text-xl font-bold mb-2">{isAr ? 'المقر الرئيسي' : 'Headquarters'}</h2>
             <p className="text-slate-400 text-sm mb-4">{isAr ? 'القاهرة، جمهورية مصر العربية' : 'Cairo, Egypt'}</p>
-            <span className="text-slate-500 text-sm inline-flex items-center gap-1">
+            <span className="text-slate-400 text-sm inline-flex items-center gap-1">
               <Clock className="w-4 h-4" /> {isAr ? 'متاحون 24/7' : 'Available 24/7'}
             </span>
           </div>

@@ -53,7 +53,7 @@ export default function Services() {
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 px-4 md:px-8">
                 <div className="flex items-center gap-6">
-                  <span className="text-xl md:text-2xl font-mono text-slate-500 group-hover:text-blue-500 transition-colors">{service.num}</span>
+                  <span className="text-xl md:text-2xl font-mono text-slate-400 group-hover:text-blue-500 transition-colors">{service.num}</span>
                   <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter text-slate-300 group-hover:text-white transition-colors duration-500">
                     {service.title}
                   </h2>
