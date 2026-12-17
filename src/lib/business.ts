@@ -29,6 +29,11 @@ export const BUSINESS = {
   citiesAr: ['القاهرة'],
   countryEn: 'Egypt',
   countryAr: 'مصر',
+  // Confirmed by the owner (see content/articles/verified-facts.md). Used in llms.txt.
+  yearsExperience: 10,
+  projectsDelivered: 148,
+  // Topics the company works in, for Organization.knowsAbout (helps search and AI engines connect the brand to them).
+  knowsAbout: ['Web design', 'Web development', 'E-commerce websites', 'Search engine optimization', 'Digital marketing', 'Social media marketing', 'Google Ads', 'Meta Ads', 'Mobile app development', 'Branding', 'Motion graphics', 'Email marketing', '360 virtual tours'],
 };
 
 /** Treats empty strings and the literal TODO marker as "not set". */

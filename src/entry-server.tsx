@@ -8,9 +8,9 @@ import type { SiteData } from './lib/siteData.tsx';
 import { setServerConfig, SiteConfig, configFromEnv } from './lib/siteConfig.ts';
 import { resolveRoute, listSitemapEntries } from './lib/seo.ts';
 import { renderHead, renderAnalytics } from './lib/head.ts';
-import { buildLlmsTxt } from './lib/llms.ts';
+import { buildLlmsTxt, buildLlmsFullTxt } from './lib/llms.ts';
 
-export { resolveRoute, listSitemapEntries, buildLlmsTxt, configFromEnv };
+export { resolveRoute, listSitemapEntries, buildLlmsTxt, buildLlmsFullTxt, configFromEnv };
 
 /** Renders a public route to HTML; waits for all content (no loading states in the output). */
 export function render(url: string, data: SiteData, cfg: SiteConfig) {

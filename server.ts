@@ -481,7 +481,14 @@ Disallow: /wp-content/uploads/wc-logs/
 Disallow: /wp-content/uploads/woocommerce_transient_files/
 Disallow: /wp-content/uploads/woocommerce_uploads/
 Allow: /`;
-  const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended"];
+  // AI search and assistant crawlers, allowed explicitly so the site can be cited in AI answers.
+  const AI_BOTS = [
+    "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+    "ClaudeBot", "Claude-SearchBot", "Claude-User",
+    "PerplexityBot", "Perplexity-User",
+    "Google-Extended", "Applebot-Extended", "Bingbot",
+    "meta-externalagent", "Amazonbot", "DuckAssistBot", "MistralAI-User", "CCBot",
+  ];
 
   app.get("/robots.txt", (req, res) => {
     res.type("text/plain");
@@ -520,6 +527,18 @@ Allow: /`;
       res.type("text/plain; charset=utf-8");
       res.set("Cache-Control", "public, max-age=600");
       res.send(ssr.buildLlmsTxt(data, siteConfig));
+    } catch (e) {
+      next(e);
+    }
+  });
+
+  app.get("/llms-full.txt", async (req, res, next) => {
+    try {
+      const ssr = await loadSsr();
+      const data = await getSiteData();
+      res.type("text/plain; charset=utf-8");
+      res.set("Cache-Control", "public, max-age=600");
+      res.send(ssr.buildLlmsFullTxt(data, siteConfig));
     } catch (e) {
       next(e);
     }
