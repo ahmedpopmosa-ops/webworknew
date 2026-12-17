@@ -561,6 +561,9 @@ Allow: /`;
     app.use("/ssr", (req, res) => res.status(404).end());
     app.use(express.static(distPath, {
       index: false,
+      // Folders such as dist/blog (blog covers) share a name with pages. Without this, express.static
+      // redirects /blog to /blog/ and the no-trailing-slash rule below sends it back: a redirect loop.
+      redirect: false,
       setHeaders: (res, filePath) => {
         if (filePath.match(/\.(js|css|webp|avif|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf)$/)) {
           // Cache static assets for 1 year
