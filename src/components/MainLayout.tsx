@@ -12,6 +12,17 @@ import { cn } from '../lib/utils.ts';
 
 import { useLanguage } from '../lib/LanguageContext.tsx';
 import Logo from './Logo.tsx';
+import { BUSINESS, isSet } from '../lib/business.ts';
+
+// Footer social links come from BUSINESS.sameAs, so nothing shows until real profile URLs are added.
+const SOCIAL_LABELS: [RegExp, string, string][] = [
+  [/facebook\.com/, 'FB', 'Facebook'], [/instagram\.com/, 'IG', 'Instagram'], [/linkedin\.com/, 'IN', 'LinkedIn'],
+  [/(twitter|x)\.com/, 'X', 'X (Twitter)'], [/behance\.net/, 'BE', 'Behance'], [/tiktok\.com/, 'TT', 'TikTok'], [/youtube\.com/, 'YT', 'YouTube'],
+];
+const SOCIALS = BUSINESS.sameAs.filter(isSet).map(url => {
+  const hit = SOCIAL_LABELS.find(([re]) => re.test(url));
+  return { url, short: hit?.[1] || 'WEB', name: hit?.[2] || url };
+});
 
 export default function MainLayout() {
   const { user, logout } = useAuth();
@@ -257,16 +268,18 @@ export default function MainLayout() {
               </ul>
             </div>
 
+            {SOCIALS.length > 0 && (
             <div>
               <h3 className="text-xs uppercase tracking-widest text-slate-500 mb-6 font-bold">{t('footer.socials')}</h3>
               <div className="flex gap-4 flex-wrap">
-                {['TW', 'IN', 'FB', 'IG'].map((social) => (
-                  <a key={social} href="#" className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-sm font-bold hover:bg-white hover:text-slate-950 transition-all magnetic">
-                    {social}
+                {SOCIALS.map((s) => (
+                  <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={`Webwork on ${s.name}`} title={s.name} className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-sm font-bold hover:bg-white hover:text-slate-950 transition-all magnetic">
+                    {s.short}
                   </a>
                 ))}
               </div>
             </div>
+            )}
           </div>
           
           <div className="mt-24 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500 font-medium">
