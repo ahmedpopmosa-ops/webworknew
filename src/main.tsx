@@ -3,7 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import { EMPTY_SITE_DATA } from './lib/siteData.tsx';
-import { installClickTracking } from './lib/analytics.ts';
+import { installClickTracking, trackAiReferral } from './lib/analytics.ts';
 import './index.css';
 
 const container = document.getElementById('root')!;
@@ -25,3 +25,4 @@ if (container.hasChildNodes()) {
 }
 
 installClickTracking();
+trackAiReferral();

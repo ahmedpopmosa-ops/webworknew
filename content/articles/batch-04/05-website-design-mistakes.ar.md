@@ -14,6 +14,7 @@ meta_title: "10 أخطاء في تصميم المواقع تخسّرك العم�
 meta_description: "10 أخطاء شائعة في تصميم مواقع الشركات في مصر تخسّرك العملاء: البطء، وغياب واتساب، والنصوص العامة، وأخطاء الموبايل، وطريقة إصلاح كل خطأ. راجع موقعك معنا."
 target_service_page: /ar/تصميم-مواقع-القاهرة
 word_count: 1324
+updated: 2026-12-17
 ---
 
 # 10 أخطاء في تصميم المواقع تخسّرك العملاء وكيف تصلحها
@@ -123,6 +124,12 @@ word_count: 1324
 6. افتح النسخة العربية والإنجليزية وقارن.
 7. اختبر الصفحة الرئيسية في PageSpeed Insights.
 8. ابحث في جوجل باسم شركتك وخدمتك ومنطقتك، وانظر أين تظهر.
+
+## المصادر
+
+- [web.dev: مؤشرات أداء الويب الأساسية (Core Web Vitals)](https://web.dev/articles/vitals)
+- [W3C: مقدمة عن إتاحة المواقع لذوي الاحتياجات (Accessibility)](https://www.w3.org/WAI/fundamentals/accessibility-intro/)
+- [جوجل: أفضل ممارسات الروابط](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
 
 ## كيف تعمل ويب وورك؟
 

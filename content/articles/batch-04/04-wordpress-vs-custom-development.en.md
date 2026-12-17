@@ -14,6 +14,7 @@ meta_title: "WordPress vs Custom (React / Next.js): Which for Your Site?"
 meta_description: "WordPress or custom React / Next.js for your company website? Compare cost, speed, security and ease of editing, and when each fits. Ask us on WhatsApp."
 target_service_page: /services/web-design
 word_count: 1402
+updated: 2026-12-17
 ---
 
 # WordPress vs Custom Development (React / Next.js): A Comparison for Business Owners
@@ -102,6 +103,12 @@ Moving from WordPress to Next.js or the reverse is possible, but it's a rebuild.
 5. Is there a developer or agency to maintain the site after launch?
 
 If your answers are "brochure, no, my team, moderate, yes", WordPress is probably enough. If words like "client accounts", "app" and "internal system" come up, consider custom. For template vs custom design, see [template vs custom website](/blog/template-vs-custom-website).
+
+## Sources
+
+- [WordPress.org: Updating WordPress](https://wordpress.org/documentation/article/updating-wordpress/)
+- [WordPress Developer Resources: Hardening WordPress](https://developer.wordpress.org/advanced-administration/security/hardening/)
+- [web.dev: Core Web Vitals](https://web.dev/articles/vitals)
 
 ## How Webwork does it
 

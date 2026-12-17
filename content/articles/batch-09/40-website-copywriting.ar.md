@@ -14,6 +14,7 @@ meta_title: "كتابة محتوى المواقع: كيف تكتب صفحات ت
 meta_description: "كيف تكتب محتوى موقع شركتك؟ الصفحة الرئيسية، وصفحات الخدمات، وصفحة من نحن، والأسئلة الشائعة، مع أخطاء شائعة ونموذج جاهز. اطلب كتابة محتوى موقعك."
 target_service_page: /ar/services/content-creation
 word_count: 1304
+updated: 2026-12-17
 ---
 
 # كتابة محتوى المواقع: كيف تكتب صفحات تقنع العميل في مصر
@@ -154,6 +155,11 @@ word_count: 1304
 | هل النص يُقرأ بسهولة على الموبايل؟ | |
 | هل كل المعلومات صحيحة ومحدثة؟ | |
 | هل لكل صفحة عنوان ووصف مختلفان للبحث؟ | |
+
+## المصادر
+
+- [جوجل: كتابة محتوى مفيد وموثوق يخدم القارئ](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [جوجل: دليل تحسين محركات البحث للمبتدئين](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
 
 ## كيف تعمل ويب وورك؟
 

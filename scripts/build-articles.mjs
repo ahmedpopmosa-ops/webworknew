@@ -152,6 +152,8 @@ for (const dir of fs.readdirSync(SRC).filter(d => d.startsWith('batch-')).sort()
       excerpt: excerpt || fm.meta_description,
       content,
       category: CATEGORY(fm.target_service_page || ''),
+      servicePage: fm.target_service_page || '',
+      ...(typeof fm.updated === 'string' && fm.updated ? { updatedAt: fm.updated } : {}),
       author: { name: lang === 'ar' ? 'فريق ويب وورك' : 'Webwork Team', role: '', avatar: '/logo.png' },
       publishedAt: lang === 'ar' ? arDate(iso) : iso,
       readTime: lang === 'ar' ? `${Math.max(1, Math.round(words / 200))} دقائق قراءة` : `${Math.max(1, Math.round(words / 200))} min read`,

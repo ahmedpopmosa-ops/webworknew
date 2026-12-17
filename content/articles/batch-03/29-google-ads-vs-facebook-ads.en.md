@@ -14,6 +14,7 @@ meta_title: "Google Ads vs Facebook Ads: Which Is Better for You?"
 meta_description: "Google Ads or Facebook Ads for your business in Egypt? Compare buyer intent, cost and business fit, and when to use both. Ask us on WhatsApp."
 target_service_page: /services/media-buying
 word_count: 1188
+updated: 2026-12-17
 ---
 
 # Google Ads vs Facebook Ads: Which Is Better for Your Business in Egypt?
@@ -102,6 +103,11 @@ Egypt applies 14% VAT to advertising services under Law No. 3 of 2022 ([PwC Tax 
 - **Only using "Boost":** no campaign objective or clear targeting.
 - **Stopping after a few days:** both platforms need time to learn.
 - **Slow replies:** a lead left waiting for hours on WhatsApp usually goes to a competitor.
+
+## Sources
+
+- [Google Ads: How Google Ads works](https://business.google.com/us/google-ads/how-ads-work/)
+- [Meta Business Help: About Custom Audiences](https://www.facebook.com/business/help/744354708981227)
 
 ## How Webwork does it
 

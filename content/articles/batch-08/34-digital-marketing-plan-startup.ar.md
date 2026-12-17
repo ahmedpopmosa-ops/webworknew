@@ -14,6 +14,7 @@ meta_title: "خطة تسويق رقمي لشركة ناشئة في مصر: أو�
 meta_description: "كيف تضع خطة تسويق رقمي لشركة ناشئة في مصر؟ تحديد العميل والعرض، واختيار القنوات، وخطة 90 يومًا أسبوعًا بأسبوع، والميزانية، والقياس. اطلب خطة مكتوبة."
 target_service_page: /ar/services/digital-marketing
 word_count: 1210
+updated: 2026-12-17
 ---
 
 # خطة تسويق رقمي لشركة ناشئة في مصر: أول 90 يومًا
@@ -157,6 +158,12 @@ word_count: 1210
 الخطة القصيرة الواضحة تُنفذ فعلًا، أما الملف الطويل فغالبًا يُنسى بعد أسبوع.
 
 وشارك الخطة مع كل من يعمل معك، حتى المصمم أو الموظف الذي يرد على العملاء، لأن كل منهم يؤثر على النتيجة.
+
+## المصادر
+
+- [DataReportal: تقرير Digital 2025 عن مصر](https://datareportal.com/reports/digital-2025-egypt)
+- [جوجل: كيف تعمل إعلانات جوجل](https://business.google.com/us/google-ads/how-ads-work/)
+- [مساعدة Google Analytics: الأحداث الرئيسية (Key events)](https://support.google.com/analytics/answer/13128484)
 
 ## كيف تعمل ويب وورك؟
 

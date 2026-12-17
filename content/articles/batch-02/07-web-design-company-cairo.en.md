@@ -14,6 +14,7 @@ meta_title: "Web Design Company in Cairo: How to Choose the Right One"
 meta_description: "How to choose a web design company in Cairo: questions to ask before paying, contract terms and red flags to avoid. Get a quote on WhatsApp."
 target_service_page: /services/web-design
 word_count: 1475
+updated: 2026-12-17
 ---
 
 # Choosing a Web Design Company in Cairo: A Practical Checklist
@@ -107,6 +108,11 @@ A signed quote or contract protects both sides. Make sure it states:
 ## How do you compare three quotes?
 
 Put them in one table: price, pages, languages, copywriting, basic SEO, timeline, payments, ownership, support period and annual renewal. Work out the total cost over two years, not just the first invoice, and ask about any big differences.
+
+## Sources
+
+- [Google Search Central: SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Google Business Profile Help: How local ranking works](https://support.google.com/business/answer/7091)
 
 ## How Webwork does it
 

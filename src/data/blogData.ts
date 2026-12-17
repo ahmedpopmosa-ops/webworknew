@@ -18,6 +18,10 @@ export interface BlogPostItem {
   h1: string;
   excerpt: string;
   content: string;
+  /** Service or landing page the article supports (from target_service_page). */
+  servicePage?: string;
+  /** ISO date of the last real content update (front matter `updated`), used for dateModified and sitemap lastmod. */
+  updatedAt?: string;
   category: {
     ar: string;
     en: string;

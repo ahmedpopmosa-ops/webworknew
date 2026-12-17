@@ -153,6 +153,24 @@ export function getLanding(data: SiteData, slug: string): ServiceView | null {
   return view;
 }
 
+/** Service key an article's target page belongs to: /services/x and /ar/services/x -> x, an Arabic landing -> its relatedKey. */
+export function serviceKeyOfPath(p?: string): string {
+  if (!p) return '';
+  const m = p.match(/^(?:\/ar)?\/services\/([^/?#]+)/);
+  if (m) return m[1];
+  const slug = decodeURIComponent(p).replace(/^\/ar\//, '').replace(/\/$/, '');
+  return AR_LANDINGS.find(l => l.slug === slug)?.relatedKey || '';
+}
+
+/** Articles in one language that support a service, in blog order (highest priority first). */
+export function getRelatedPosts(data: SiteData, service: ServiceView, lang: 'ar' | 'en', limit = 6): PostView[] {
+  const key = service.kind === 'landing' ? AR_LANDINGS.find(l => l.slug === service.slug)?.relatedKey || '' : service.slug;
+  if (!key) return [];
+  // An online store is a kind of website, so the web design page also lists e-commerce articles.
+  const keys = key === 'web-design' ? ['web-design', 'e-commerce'] : [key];
+  return getPosts(data).filter(p => p.lang === lang && keys.includes(serviceKeyOfPath(p.servicePage))).slice(0, limit);
+}
+
 /** A landing page is indexable only once its copy has been written in the CMS. */
 export const landingHasContent = (s: ServiceView) => !!nonEmpty(s.answerAr);
 
@@ -296,7 +314,7 @@ export function getPosts(data: SiteData): PostView[] {
     .map(p => {
       const iso = toIsoDate(p.publishedAt);
       const lang = p.lang;
-      return { ...p, content: p.content.split('__WA__').join(wa), lang, publishedIso: iso, modifiedIso: iso, coverAlt: p.coverAlt || p.h1 };
+      return { ...p, content: p.content.split('__WA__').join(wa), lang, publishedIso: iso, modifiedIso: toIsoDate(p.updatedAt) || iso, coverAlt: p.coverAlt || p.h1 };
     });
   return [...fromDb, ...fromArticles, ...fromStatic];
 }

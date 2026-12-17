@@ -14,6 +14,7 @@ meta_title: "360° Virtual Tours: When They Help Your Business in Egypt"
 meta_description: "What a 360° virtual tour is and when it helps: real estate, hotels, venues, showrooms and restaurants, how it is made and where to publish it. Request one."
 target_service_page: /services/360-vr
 word_count: 1156
+updated: 2026-12-17
 ---
 
 # 360° Virtual Tours: When Do They Help Your Business in Egypt?
@@ -123,6 +124,11 @@ Ask your sales team after a month: do customers who saw the tour decide faster? 
 - **Publishing in only one place.**
 - **Never updating** after layout or décor changes.
 - **People or private information** visible without consent.
+
+## Sources
+
+- [Google Business Profile Help: Business photos](https://support.google.com/business/answer/6103862)
+- [Google Street View for business](https://www.google.com/streetview/business/)
 
 ## How Webwork does it
 

@@ -14,6 +14,7 @@ meta_title: "How to Get ChatGPT to Recommend Your Business in Egypt"
 meta_description: "How to raise the chance ChatGPT and Gemini recommend your business to customers in Egypt: crawling, content, mentions, reviews, and monthly measurement."
 target_service_page: /services/seo-optimization
 word_count: 1302
+updated: 2026-12-17
 ---
 
 # How to Get ChatGPT to Recommend Your Business: A Practical Guide for Egypt
@@ -115,6 +116,11 @@ The sources tools cite for competitors tell you where you need to appear.
 - **Relying on your site alone** with no external mentions.
 - **Believing anyone who guarantees** ChatGPT visibility for a fee.
 - **Judging from one prompt:** answers vary between chats and users.
+
+## Sources
+
+- [llmstxt.org: The /llms.txt proposal](https://llmstxt.org/)
+- [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
 
 ## How Webwork does it
 

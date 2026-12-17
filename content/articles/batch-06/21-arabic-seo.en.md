@@ -14,6 +14,7 @@ meta_title: "Arabic SEO: Choosing Keywords in Egyptian Arabic"
 meta_description: "How to do SEO for an Arabic website in Egypt: dialect and formal keywords, Arabic URLs, hreflang between versions and content Google understands. Ask us."
 target_service_page: /services/seo-optimization
 word_count: 1366
+updated: 2026-12-17
 ---
 
 # Arabic SEO: How to Choose Keywords in Egyptian Arabic
@@ -119,6 +120,11 @@ People ask voice assistants and ChatGPT full sentences, often in dialect: "what'
 6. **FAQ:** in customers' wording, some in dialect.
 7. **Clear CTA:** a WhatsApp button with a prefilled message.
 8. **Internal links:** to articles answering related questions.
+
+## Sources
+
+- [Google: Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
+- [Google: Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
 
 ## How Webwork does it
 

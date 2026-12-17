@@ -14,6 +14,7 @@ meta_title: "Website Design Cost in Egypt (2027): Full Price Guide"
 meta_description: "What does a website cost in Egypt in 2027? The factors that set the price, template vs custom, and yearly running costs. Get a quote on WhatsApp."
 target_service_page: /services/web-design
 word_count: 1260
+updated: 2026-12-17
 ---
 
 # Website Design Cost in Egypt (2027): What You Will Actually Pay
@@ -94,6 +95,12 @@ For the full checklist, read [how to choose a web design company in Cairo](/blog
 - **No visible WhatsApp button:** Egyptian customers often prefer to ask on WhatsApp before filling in a form.
 - **Not owning your domain:** transferring a domain registered to another company can take weeks.
 - **Leaving SEO until after launch:** fixing URLs and heading structure later costs more than getting them right first.
+
+## Sources
+
+- [Google Search Central: SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [web.dev: Core Web Vitals](https://web.dev/articles/vitals)
+- [Google: Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
 
 ## How Webwork does it
 

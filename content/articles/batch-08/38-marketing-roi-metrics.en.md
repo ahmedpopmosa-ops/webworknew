@@ -14,6 +14,7 @@ meta_title: "How to Measure Marketing ROI: Numbers That Matter in Egypt"
 meta_description: "How to measure digital marketing ROI in Egypt: ROI, ROAS, cost per customer and lifetime value, linking ads to WhatsApp sales, and a useful monthly report."
 target_service_page: /services/digital-marketing
 word_count: 1187
+updated: 2026-12-17
 ---
 
 # How to Measure Marketing ROI: The Numbers That Matter for Your Business in Egypt
@@ -123,6 +124,12 @@ SEO and content returns build gradually, so don't judge them in month one. Track
 - **Not logging WhatsApp and phone sales**, so ads look weaker than they are.
 - **Crediting every customer to the last click only**, when they saw an ad then searched Google.
 - **Changing the calculation method** monthly so nothing compares.
+
+## Sources
+
+- [Google Analytics Help: Key events](https://support.google.com/analytics/answer/13128484)
+- [Google Ads Help: About conversion measurement](https://support.google.com/google-ads/answer/1722022)
+- [Meta for Developers: Conversions API](https://developers.facebook.com/docs/marketing-api/conversions-api)
 
 ## How Webwork does it
 

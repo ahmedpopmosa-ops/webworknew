@@ -14,6 +14,7 @@ meta_title: "Why Do People Visit Your Store but Not Buy? Fix Conversions"
 meta_description: "Why do people visit your online store and not buy? The causes of low conversion in Egyptian stores (product pages, shipping, checkout, trust) and fixes."
 target_service_page: /services/web-design
 word_count: 1390
+updated: 2026-12-17
 ---
 
 # Why Do People Visit Your Store but Not Buy? A Conversion Rate Guide
@@ -118,6 +119,12 @@ Start with your most-visited products, since improving them affects the most vis
 ## Is the problem the store or the ads?
 
 Sometimes the store is fine but ads bring the wrong visitors: people outside the governorates you ship to, or people interested in content rather than buying. Compare conversion rate by traffic source in Google Analytics. If one source is far weaker than others, the targeting is the problem. More in [why your ads don't bring customers](/blog/why-facebook-ads-dont-convert).
+
+## Sources
+
+- [web.dev: Optimize Largest Contentful Paint](https://web.dev/articles/optimize-lcp)
+- [Google: E-commerce SEO best practices](https://developers.google.com/search/docs/specialty/ecommerce)
+- [Google: Product structured data](https://developers.google.com/search/docs/appearance/structured-data/product)
 
 ## How Webwork does it
 

@@ -14,6 +14,7 @@ meta_title: "How Long Does It Take to Build a Company Website?"
 meta_description: "How long does a company website take to build in Egypt? The stages step by step, realistic timelines by site type and what causes delays. Ask on WhatsApp."
 target_service_page: /services/web-design
 word_count: 1126
+updated: 2026-12-17
 ---
 
 # How Long Does It Take to Build a Company Website? Stages and Realistic Timelines
@@ -88,6 +89,11 @@ In our experience, most delays happen outside development:
 ## What happens after launch?
 
 Launching doesn't mean appearing on Google immediately. Google says "Crawling can take anywhere from a few days to a few weeks" ([Google Search Central](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)). We submit the sitemap in Search Console on launch day and monitor indexing. Ranking for competitive searches takes ongoing work; see [how long SEO takes](/blog/how-long-does-seo-take).
+
+## Sources
+
+- [Google Search Central: SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [PageSpeed Insights](https://pagespeed.web.dev/)
 
 ## How Webwork does it
 

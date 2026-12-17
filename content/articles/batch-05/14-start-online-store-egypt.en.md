@@ -14,6 +14,7 @@ meta_title: "Launch an Online Store in Egypt from Scratch: 30-Day Plan"
 meta_description: "How to launch an online store in Egypt in 30 days: a weekly plan for products, platform, payments, shipping, photos and first ads. Ask us on WhatsApp."
 target_service_page: /services/web-design
 word_count: 1299
+updated: 2026-12-17
 ---
 
 # Launch an Online Store in Egypt from Scratch: A 30-Day Plan
@@ -110,6 +111,12 @@ The first 30 days after launch are for learning:
 ## What does launching an online store cost?
 
 Total cost covers building the store, domain and hosting or platform subscription, photography, stock, packaging and a first ad budget. Store build alone varies with platform, product count and integrations [PRICE FROM ___ EGP]. Details in [ecommerce website cost in Egypt](/blog/ecommerce-website-cost-egypt).
+
+## Sources
+
+- [Google: E-commerce SEO best practices](https://developers.google.com/search/docs/specialty/ecommerce)
+- [WooCommerce plugin on WordPress.org](https://wordpress.org/plugins/woocommerce/)
+- [Shopify Help: Third-party payment providers](https://help.shopify.com/en/manual/payments/third-party-providers)
 
 ## How Webwork does it
 
