@@ -6,25 +6,23 @@ import {
   Search, Sparkles, BookOpen, Tag 
 } from 'lucide-react';
 import { useSiteData } from '../lib/siteData.tsx';
-import { getPosts } from '../lib/content.ts';
+import { getPosts, blogCategoriesFor, categoryOfPost } from '../lib/content.ts';
+import { blogCategoryPath } from '../data/blogCategories.ts';
+import PostCard from '../components/blog/PostCard.tsx';
 import { useLanguage } from '../lib/LanguageContext.tsx';
 
 export default function Blog() {
   const { language, dir, t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const isAr = language === 'ar';
   // Each blog only lists posts written in its own language: /blog shows English posts, /ar/blog shows Arabic ones.
-  const blogPosts = getPosts(useSiteData()).filter(p => p.lang === (isAr ? 'ar' : 'en'));
+  const data = useSiteData();
+  const blogPosts = getPosts(data).filter(p => p.lang === (isAr ? 'ar' : 'en'));
   const hasPosts = blogPosts.length > 0;
 
-  const categories = [
-    { id: 'all', nameAr: 'جميع المقالات', nameEn: 'All Articles' },
-    { id: 'web-design', nameAr: 'تصميم المواقع', nameEn: 'Web Design' },
-    { id: 'seo', nameAr: 'تحسين محركات البحث SEO', nameEn: 'SEO' },
-    { id: 'marketing', nameAr: 'التسويق الرقمي', nameEn: 'Digital Marketing' }
-  ];
+  // Category pages (/blog/category/<slug>) for every category with posts in this language.
+  const categories = blogCategoriesFor(data, isAr ? 'ar' : 'en');
 
   const filteredPosts = blogPosts.filter(post => {
     const matchesSearch = 
@@ -32,10 +30,6 @@ export default function Blog() {
       post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.focusKeyword.toLowerCase().includes(searchTerm.toLowerCase());
     
-    if (selectedCategory === 'all') return matchesSearch;
-    if (selectedCategory === 'web-design') return matchesSearch && post.category.en.includes('Web');
-    if (selectedCategory === 'seo') return matchesSearch && post.category.en.includes('SEO');
-    if (selectedCategory === 'marketing') return matchesSearch && post.category.en.includes('Marketing');
     return matchesSearch;
   });
 
@@ -100,7 +94,7 @@ export default function Blog() {
                 <div className="lg:col-span-7 relative h-72 lg:h-[480px] overflow-hidden">
                   <img loading="lazy" decoding="async" width={800} height={500}
                     src={featuredPost.coverImage} 
-                    alt={featuredPost.title}
+                    alt={featuredPost.coverAlt}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-slate-950/80" />
@@ -168,22 +162,20 @@ export default function Blog() {
         {hasPosts && <>
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-12 pb-8 border-b border-white/10">
           {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
-            {categories.map(cat => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-bold transition-all ${
-                  selectedCategory === cat.id
-                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30'
-                    : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white border border-white/5'
-                }`}
+          <nav aria-label={isAr ? 'تصنيفات المدونة' : 'Blog categories'} className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+            <span aria-current="page" className="px-5 py-2.5 rounded-full text-xs md:text-sm font-bold bg-blue-600 text-white shadow-lg shadow-blue-600/30">
+              {isAr ? 'جميع المقالات' : 'All Articles'}
+            </span>
+            {categories.map(({ cat }) => (
+              <Link
+                key={cat.slug}
+                to={blogCategoryPath(cat.slug, isAr ? 'ar' : 'en')}
+                className="px-5 py-2.5 rounded-full text-xs md:text-sm font-bold transition-all bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white border border-white/5"
               >
                 {isAr ? cat.nameAr : cat.nameEn}
-              </button>
+              </Link>
             ))}
-          </div>
+          </nav>
 
           {/* Search Input */}
           <div className="relative w-full md:w-80">
@@ -207,50 +199,7 @@ export default function Blog() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: Math.min(idx, 5) * 0.05 }}
             >
-              <Link 
-                to={post.lang === "ar" ? `/ar/blog/${post.slug}` : `/blog/${post.slug}`}
-                className="group flex flex-col h-full rounded-3xl overflow-hidden bg-slate-900/60 border border-white/10 hover:border-blue-500/50 hover:bg-slate-900 transition-all duration-300 shadow-xl"
-              >
-                <div className="relative h-56 overflow-hidden bg-slate-800">
-                  <img loading="lazy" decoding="async" width={800} height={500}
-                    src={post.coverImage} 
-                    alt={post.title} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-4 right-4 bg-slate-950/80 backdrop-blur-md border border-white/10 text-xs font-bold text-blue-400 px-3 py-1 rounded-full">
-                    {isAr ? post.category.ar : post.category.en}
-                  </div>
-                </div>
-
-                <div className="p-6 md:p-8 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-3 text-xs text-slate-400 mb-3">
-                      <div className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5" />
-                        <span>{post.publishedAt}</span>
-                      </div>
-                      <span>•</span>
-                      <div className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" />
-                        <span>{post.readTime}</span>
-                      </div>
-                    </div>
-
-                    <h3 className="text-xl font-black text-white group-hover:text-blue-400 transition-colors leading-snug mb-3 line-clamp-2">
-                      {post.title}
-                    </h3>
-
-                    <p className="text-slate-400 text-sm leading-relaxed line-clamp-3 mb-6">
-                      {post.excerpt}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between text-sm font-bold text-blue-400 group-hover:text-blue-300">
-                    <span>{isAr ? "قراءة المقال كاملاً" : "Read Full Article"}</span>
-                    {dir === 'rtl' ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
-                  </div>
-                </div>
-              </Link>
+              <PostCard post={post} />
             </motion.div>
           ))}
         </div>

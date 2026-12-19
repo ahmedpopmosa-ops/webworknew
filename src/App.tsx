@@ -20,6 +20,8 @@ import ServiceDetails from './pages/ServiceDetails.tsx';
 import LandingPage from './pages/LandingPage.tsx';
 import Blog from './pages/Blog.tsx';
 import BlogPost from './pages/BlogPost.tsx';
+import BlogCategory from './pages/BlogCategory.tsx';
+import BlogAuthor from './pages/BlogAuthor.tsx';
 import Contact from './pages/Contact.tsx';
 import NotFound from './pages/NotFound.tsx';
 
@@ -56,6 +58,8 @@ export default function App({ data }: { data: SiteData }) {
                 <Route path="/services" element={<Services />} />
                 <Route path="/services/:id" element={<ServiceDetails />} />
                 <Route path="/blog" element={<Blog />} />
+                <Route path="/blog/category/:category" element={<BlogCategory />} />
+                <Route path="/blog/author/:author" element={<BlogAuthor />} />
                 <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/contact" element={<Contact />} />
 
@@ -66,6 +70,8 @@ export default function App({ data }: { data: SiteData }) {
                 <Route path="/ar/services" element={<Services />} />
                 <Route path="/ar/services/:id" element={<ServiceDetails />} />
                 <Route path="/ar/blog" element={<Blog />} />
+                <Route path="/ar/blog/category/:category" element={<BlogCategory />} />
+                <Route path="/ar/blog/author/:author" element={<BlogAuthor />} />
                 <Route path="/ar/blog/:slug" element={<BlogPost />} />
                 <Route path="/ar/contact" element={<Contact />} />
                 {/* Arabic landing pages, e.g. /ar/تصميم-مواقع-القاهرة (unknown slugs render the 404 page) */}

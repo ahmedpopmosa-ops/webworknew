@@ -133,6 +133,14 @@ function parse(file, lang) {
   return { fm, h1, excerpt: clean(excerpt, lang, file), content: clean(b, lang, file), faqs };
 }
 
+// Year rule for titles: a year shown in the H1, the <title>, the meta description, the answer
+// paragraph or an H2/H3 is the year of the post's dateModified (front matter `updated`, else
+// `published`, else PUBLISHED_ISO). Titles then always match the dates shown on the post, and
+// follow automatically when an article is updated in a new year. Body sentences are not touched.
+const YEAR_RE = /\b20(2[4-9]|3\d)\b/g;
+const withYear = (s, year) => (typeof s === 'string' ? s.replace(YEAR_RE, year) : s);
+const headingsWithYear = (md, year) => md.replace(/^(#{1,3} .*)$/gm, l => l.replace(YEAR_RE, year));
+
 const items = [];
 for (const dir of fs.readdirSync(SRC).filter(d => d.startsWith('batch-')).sort()) {
   for (const f of fs.readdirSync(path.join(SRC, dir)).filter(f => /\.(ar|en)\.md$/.test(f))) {
@@ -141,6 +149,7 @@ for (const dir of fs.readdirSync(SRC).filter(d => d.startsWith('batch-')).sort()
     const { fm, h1, excerpt, content, faqs } = parse(path.join(SRC, dir, f), lang);
     const words = +fm.word_count || content.split(/\s+/).length;
     const iso = typeof fm.published === 'string' && fm.published ? fm.published : PUBLISHED_ISO;
+    const year = ((typeof fm.updated === 'string' && fm.updated) || iso).slice(0, 4);
     items.push({
       n,
       id: `article-${n}-${lang}`,
@@ -151,14 +160,16 @@ for (const dir of fs.readdirSync(SRC).filter(d => d.startsWith('batch-')).sort()
       // matter). Drives hreflang. Empty for single-language articles. See translation-pairs.md.
       translationKey: fm.slug_en && fm.slug_ar ? `article-${n}` : '',
       lang,
-      title: h1,
-      h1,
-      excerpt: excerpt || fm.meta_description,
-      content,
+      title: withYear(h1, year),
+      h1: withYear(h1, year),
+      excerpt: withYear(excerpt || fm.meta_description, year),
+      content: headingsWithYear(content, year),
       category: CATEGORY(fm.target_service_page || ''),
       servicePage: fm.target_service_page || '',
       ...(typeof fm.updated === 'string' && fm.updated ? { updatedAt: fm.updated } : {}),
       author: { name: lang === 'ar' ? 'فريق ويب وورك' : 'Webwork Team', role: '', avatar: '/logo.png' },
+      // Front matter `author: <slug>` (src/data/authors.ts); falls back to the Webwork team.
+      ...(typeof fm.author === 'string' && fm.author ? { authorSlug: fm.author } : {}),
       publishedAt: lang === 'ar' ? arDate(iso) : iso,
       readTime: lang === 'ar' ? `${Math.max(1, Math.round(words / 200))} دقائق قراءة` : `${Math.max(1, Math.round(words / 200))} min read`,
       coverImage: (typeof fm.cover === 'string' && fm.cover) || IMG[COVER[n]] || IMG.laptopCharts,
@@ -166,10 +177,10 @@ for (const dir of fs.readdirSync(SRC).filter(d => d.startsWith('batch-')).sort()
       focusKeyword: fm.primary_keyword || '',
       secondaryKeywords: Array.isArray(fm.secondary_keywords) ? fm.secondary_keywords : [],
       longTailKeywords: [],
-      seoTitle: fm.meta_title || '',
-      seoDescription: fm.meta_description || '',
+      seoTitle: withYear(fm.meta_title || '', year),
+      seoDescription: withYear(fm.meta_description || '', year),
       canonicalUrl: '',
-      faqs,
+      faqs: faqs.map(f => ({ ...f, question: withYear(f.question, year) })),
       images: [],
     });
   }

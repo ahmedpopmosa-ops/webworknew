@@ -7,13 +7,16 @@ import { BUSINESS, isSet } from './business.ts';
 import { seoConfig } from './seoConfig.ts';
 import {
   getServices, getService, getLanding, landingHasContent, landingPath, AR_LANDINGS,
-  getPortfolio, getPortfolioItem, getPosts, getPost, getCmsPage, postTranslation, truncate, nonEmpty, ServiceView,
+  getPortfolio, getPortfolioItem, getPosts, getPost, getCmsPage, postTranslation,
+  getAuthor, findAuthor, postsByAuthor, postsInCategory, blogCategoriesFor, PostView, truncate, nonEmpty, ServiceView,
 } from './content.ts';
+import { blogCategories, blogCategoryPath } from '../data/blogCategories.ts';
+import { authors, authorPath, Author } from '../data/authors.ts';
 
 export type Lang = 'en' | 'ar';
 export type RouteKind =
   | 'home' | 'services' | 'service' | 'landing' | 'portfolio' | 'portfolioItem'
-  | 'blog' | 'post' | 'contact' | 'notFound';
+  | 'blog' | 'post' | 'blogCategory' | 'author' | 'contact' | 'notFound';
 
 export interface RouteMeta {
   kind: RouteKind;
@@ -160,6 +163,35 @@ function breadcrumbLd(items: { name: string; url: string }[]) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
+  };
+}
+
+/** BlogPosting.author / ProfilePage.mainEntity node for an author. */
+function authorLd(cfg: SiteConfig, a: Author, lang: Lang) {
+  const url = absUrl(cfg, authorPath(a.slug, lang));
+  const node: any = {
+    '@type': a.type,
+    '@id': `${absUrl(cfg, authorPath(a.slug, 'en'))}#author`,
+    name: lang === 'ar' ? a.nameAr : a.nameEn,
+    url,
+    description: lang === 'ar' ? a.bioAr : a.bioEn,
+  };
+  if (a.type === 'Person') {
+    node.jobTitle = lang === 'ar' ? a.roleAr : a.roleEn;
+    node.worksFor = { '@id': ORG_ID(cfg) };
+    if (isSet(a.photo)) node.image = absImage(cfg, a.photo);
+  } else {
+    node.parentOrganization = { '@id': ORG_ID(cfg) };
+  }
+  if (isSet(a.linkedin)) node.sameAs = [a.linkedin];
+  return node;
+}
+
+/** ItemList of posts for category and author pages. */
+function postListLd(cfg: SiteConfig, posts: PostView[]) {
+  return {
+    '@type': 'ItemList',
+    itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absUrl(cfg, p.lang === 'ar' ? `/ar/blog/${p.slug}` : `/blog/${p.slug}`), name: p.h1 || p.title })),
   };
 }
 
@@ -356,6 +388,48 @@ export function resolveRoute(rawPath: string, data: SiteData, cfg: SiteConfig): 
     return m;
   }
 
+  // /blog/category/:slug and /blog/author/:slug (both languages; a page exists only with posts in that language)
+  if (seg.length === 3 && seg[0] === 'blog' && (seg[1] === 'category' || seg[1] === 'author')) {
+    const isCat = seg[1] === 'category';
+    const cat = isCat ? blogCategories.find(c => c.slug === seg[2]) : null;
+    const author = isCat ? null : findAuthor(seg[2]);
+    if (!cat && !author) return notFound(lang, path, cfg);
+    const posts = cat ? postsInCategory(data, cat.slug, lang) : postsByAuthor(data, author!.slug, lang);
+    if (!posts.length) return notFound(lang, path, cfg);
+    const m = base(isCat ? 'blogCategory' : 'author', lang, path, cfg);
+    m.slug = seg[2];
+    const pathOf = (l: Lang) => (cat ? blogCategoryPath(cat.slug, l) : authorPath(author!.slug, l));
+    const other: Lang = ar ? 'en' : 'ar';
+    const hasOther = (cat ? postsInCategory(data, cat.slug, other) : postsByAuthor(data, author!.slug, other)).length > 0;
+    const self = absUrl(cfg, pathOf(lang));
+    m.canonical = self;
+    if (hasOther) {
+      const en = absUrl(cfg, pathOf('en'));
+      m.alternates = { en, ar: absUrl(cfg, pathOf('ar')), xDefault: en };
+    } else {
+      m.alternates = ar ? { ar: self } : { en: self, xDefault: self };
+    }
+    const name = cat ? (ar ? cat.nameAr : cat.nameEn) : (ar ? author!.nameAr : author!.nameEn);
+    if (cat) {
+      m.title = ar ? cat.titleAr : cat.titleEn;
+      m.description = ar ? cat.descriptionAr : cat.descriptionEn;
+    } else {
+      m.title = withBrand(ar ? `${author!.nameAr}: مقالات ونبذة` : `${author!.nameEn}: Articles and Bio`, lang);
+      m.description = truncate(ar ? author!.bioAr : author!.bioEn);
+      if (isSet(author!.photo) && author!.photo !== BUSINESS.logoPath) m.ogImage = absImage(cfg, author!.photo);
+    }
+    m.lastmod = posts.map(p => p.modifiedIso || p.publishedIso).filter(Boolean).sort().pop() || STATIC_CONTENT_DATE;
+    m.jsonLd.push(cat
+      ? { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${self}#page`, name, description: m.description, url: self, inLanguage: lang, isPartOf: { '@id': `${cfg.siteUrl}/#website` }, about: { '@id': `${absUrl(cfg, ar ? cat.serviceAr.path : cat.serviceEn.path)}#service` }, mainEntity: postListLd(cfg, posts) }
+      : { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': `${self}#page`, name: m.title, url: self, inLanguage: lang, mainEntity: authorLd(cfg, author!, lang), hasPart: postListLd(cfg, posts) });
+    m.jsonLd.push(breadcrumbLd([
+      { name: HOME_NAME[lang], url: absUrl(cfg, ar ? '/ar/' : '/') },
+      { name: SECTION_NAME.blog[lang], url: absUrl(cfg, ar ? '/ar/blog' : '/blog') },
+      { name, url: self },
+    ]));
+    return m;
+  }
+
   // /blog/:slug
   if (seg.length === 2 && seg[0] === 'blog') {
     const post = getPost(data, seg[1]);
@@ -389,7 +463,7 @@ export function resolveRoute(rawPath: string, data: SiteData, cfg: SiteConfig): 
       headline: post.h1 || post.title,
       description: m.description,
       inLanguage: post.lang,
-      author: { '@type': 'Organization', name: post.author?.name || BRAND[post.lang], url: `${cfg.siteUrl}/` },
+      author: authorLd(cfg, getAuthor(post.authorSlug), post.lang),
       publisher: { '@id': `${cfg.siteUrl}/#organization` },
       mainEntityOfPage: { '@type': 'WebPage', '@id': own },
     };
@@ -428,6 +502,10 @@ export function listIndexablePaths(data: SiteData): string[] {
   const paths = rests.flatMap(r => [enPath(r), arPath(r)]);
   for (const p of getPosts(data)) paths.push(p.lang === 'ar' ? `/ar/blog/${p.slug}` : `/blog/${p.slug}`);
   for (const l of AR_LANDINGS) paths.push(landingPath(l.slug));
+  for (const lang of ['en', 'ar'] as const) {
+    for (const { cat } of blogCategoriesFor(data, lang)) paths.push(blogCategoryPath(cat.slug, lang));
+    for (const a of authors) if (postsByAuthor(data, a.slug, lang).length) paths.push(authorPath(a.slug, lang));
+  }
   return paths;
 }
 
