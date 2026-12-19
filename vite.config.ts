@@ -7,7 +7,18 @@ export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
     // Public source maps: Lighthouse flags large bundles without them, and they help debug production errors.
-    build: { sourcemap: true },
+    build: { sourcemap: true,
+      // dist/.vite/manifest.json: lets the server add <link rel="modulepreload"> for each page's chunk.
+      manifest: true,
+      // Keep images as files (cacheable, lazy-loadable) instead of base64 inside the JavaScript.
+      assetsInlineLimit: 1024,
+      rollupOptions: {
+        output: {
+          // One chunk for the icons the pages use, instead of one tiny file per icon.
+          manualChunks: (id: string) => (id.includes('node_modules/lucide-react') ? 'icons' : undefined),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

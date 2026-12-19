@@ -24,6 +24,7 @@ export function articleBodiesForRoute(meta: { kind: string; slug?: string }, dat
 }
 
 export { resolveRoute, listSitemapEntries, buildLlmsTxt, buildLlmsFullTxt, configFromEnv };
+export { pageKeyFor } from './lib/routePages.ts';
 
 /** Renders a public route to HTML; waits for all content (no loading states in the output). */
 export function render(url: string, data: SiteData, cfg: SiteConfig) {
@@ -32,6 +33,8 @@ export function render(url: string, data: SiteData, cfg: SiteConfig) {
   return new Promise<{ html: string; head: string; analytics: string; meta: typeof meta }>((resolve, reject) => {
     let html = '';
     let failed = false;
+    // React can report "all ready" more than once when lazy pages resolve; pipe only the first time.
+    let piped = false;
     const { pipe } = renderToPipeableStream(
       <StrictMode>
         <StaticRouter location={url}>
@@ -40,7 +43,8 @@ export function render(url: string, data: SiteData, cfg: SiteConfig) {
       </StrictMode>,
       {
         onAllReady() {
-          if (failed) return;
+          if (failed || piped) return;
+          piped = true;
           const sink = new Writable({
             write(chunk, _enc, cb) { html += chunk.toString(); cb(); },
             final(cb) {

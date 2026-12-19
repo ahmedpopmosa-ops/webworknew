@@ -31,7 +31,7 @@ function renderElement(el: ElementData, h1?: string) {
   }
   
   if (el.type === 'image') {
-    return <img src={el.content?.url} alt={el.content?.alt || ''} loading="lazy" decoding="async" className={`w-full rounded-xl ${el.settings?.cssClasses || ''}`} id={el.settings?.elementId} />;
+    return <img src={el.content?.url} alt={el.content?.alt || ''} width={1200} height={675} loading="lazy" decoding="async" className={`w-full h-auto rounded-xl ${el.settings?.cssClasses || ''}`} id={el.settings?.elementId} />;
   }
   
   if (el.type === 'html') {

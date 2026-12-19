@@ -8,6 +8,9 @@ import { articlePosts } from '../data/articlesData.ts';
 import { whatsappLink } from './siteConfig.ts';
 import { landingDefaults } from '../data/landings.ts';
 import { getArticleBody } from './articleBodies.ts';
+import { authors, DEFAULT_AUTHOR, Author } from '../data/authors.ts';
+import { blogCategories, BlogCategory } from '../data/blogCategories.ts';
+import { stockPhotoAlt } from '../data/stockPhotos.ts';
 import type { SiteData, PortfolioRow, PostRow } from './siteData.tsx';
 
 // ---------- text helpers ----------
@@ -254,6 +257,8 @@ export interface PostView extends BlogPostItem {
   metaDescription?: string;
   /** False only in the browser for a generated article whose body has not been loaded yet. */
   hasBody?: boolean;
+  /** Slug in src/data/authors.ts. */
+  authorSlug: string;
 }
 
 const AR_MONTHS: Record<string, number> = {
@@ -305,6 +310,7 @@ function dbPostView(p: PostRow): PostView {
     lang,
     publishedIso: iso,
     modifiedIso: toIsoDate(p.updatedAt) || iso,
+    authorSlug: DEFAULT_AUTHOR,
   };
 }
 
@@ -315,7 +321,7 @@ export function getPosts(data: SiteData): PostView[] {
     .filter(p => !dbSlugs.has(p.slug))
     .map(p => {
       const iso = toIsoDate(p.publishedAt);
-      return { ...p, lang: 'ar', publishedIso: iso, modifiedIso: iso, coverAlt: p.h1 };
+      return { ...p, lang: 'ar', publishedIso: iso, modifiedIso: iso, coverAlt: stockPhotoAlt(p.coverImage, 'ar') || p.h1, authorSlug: DEFAULT_AUTHOR };
     });
   // Articles generated from content/articles (scripts/build-articles.mjs); __WA__ is the configured WhatsApp link.
   const wa = whatsappLink();
@@ -326,13 +332,59 @@ export function getPosts(data: SiteData): PostView[] {
       const lang = p.lang;
       // Body is filled from the registry; empty in the browser until loaded (hasBody = false).
       const body = getArticleBody(p.id);
-      return { ...p, content: (body?.content || '').split('__WA__').join(wa), faqs: body?.faqs || [], hasBody: !!body, lang, publishedIso: iso, modifiedIso: toIsoDate(p.updatedAt) || iso, coverAlt: p.coverAlt || p.h1 };
+      return { ...p, content: (body?.content || '').split('__WA__').join(wa), faqs: (body?.faqs || []).filter(f => nonEmpty(f.question) && nonEmpty(f.answer)), hasBody: !!body, lang, publishedIso: iso, modifiedIso: toIsoDate(p.updatedAt) || iso, coverAlt: p.coverAlt || stockPhotoAlt(p.coverImage, lang) || p.h1, authorSlug: (p as { authorSlug?: string }).authorSlug || DEFAULT_AUTHOR };
     });
-  return [...fromDb, ...fromArticles, ...fromStatic];
+  // Author name and role on every post come from src/data/authors.ts.
+  return [...fromDb, ...fromArticles, ...fromStatic].map(p => {
+    const a = getAuthor(p.authorSlug);
+    return { ...p, author: { name: p.lang === 'ar' ? a.nameAr : a.nameEn, role: p.lang === 'ar' ? a.roleAr : a.roleEn, avatar: a.photo } };
+  });
+}
+
+// ---------- authors ----------
+export function getAuthor(slug?: string | null): Author {
+  return authors.find(a => a.slug === slug) || authors.find(a => a.slug === DEFAULT_AUTHOR)!;
+}
+export function findAuthor(slug: string): Author | null {
+  return authors.find(a => a.slug === slug) || null;
+}
+export function postsByAuthor(data: SiteData, slug: string, lang: 'en' | 'ar'): PostView[] {
+  return getPosts(data).filter(p => p.lang === lang && p.authorSlug === slug);
+}
+
+// ---------- blog categories ----------
+export function categoryOfPost(post: Pick<PostView, 'category'>): BlogCategory | null {
+  return blogCategories.find(c => c.labelsEn.includes(post.category.en) || c.labelsAr.includes(post.category.ar)) || null;
+}
+export function postsInCategory(data: SiteData, slug: string, lang: 'en' | 'ar'): PostView[] {
+  return getPosts(data).filter(p => p.lang === lang && categoryOfPost(p)?.slug === slug);
+}
+/** Categories that have at least one post in this language, in the order of blogCategories. */
+export function blogCategoriesFor(data: SiteData, lang: 'en' | 'ar'): { cat: BlogCategory; count: number }[] {
+  const posts = getPosts(data).filter(p => p.lang === lang);
+  return blogCategories
+    .map(cat => ({ cat, count: posts.filter(p => categoryOfPost(p)?.slug === cat.slug).length }))
+    .filter(c => c.count > 0);
+}
+
+/** "17 December 2026" / "17 ديسمبر 2026" from an ISO date. */
+export function formatPostDate(iso: string, lang: 'en' | 'ar'): string {
+  if (!iso) return '';
+  if (lang === 'ar') return formatArDate(iso);
+  const d = new Date(iso);
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
 export function getPost(data: SiteData, slug: string) {
   return getPosts(data).find(p => p.slug === slug) || null;
+}
+
+/** The same article in the other language (shared translationKey), or null. */
+export function postTranslation(data: SiteData, post: PostView): PostView | null {
+  const key = (post as { translationKey?: string }).translationKey;
+  if (!key) return null;
+  return getPosts(data).find(p => p.lang !== post.lang && (p as { translationKey?: string }).translationKey === key) || null;
 }
 
 // ---------- CMS pages (home, services, portfolio, blog, contact) ----------

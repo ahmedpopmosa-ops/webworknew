@@ -7,13 +7,16 @@ import { BUSINESS, isSet } from './business.ts';
 import { seoConfig } from './seoConfig.ts';
 import {
   getServices, getService, getLanding, landingHasContent, landingPath, AR_LANDINGS,
-  getPortfolio, getPortfolioItem, getPosts, getPost, getCmsPage, truncate, nonEmpty, ServiceView,
+  getPortfolio, getPortfolioItem, getPosts, getPost, getCmsPage, postTranslation,
+  getAuthor, findAuthor, postsByAuthor, postsInCategory, blogCategoriesFor, PostView, truncate, nonEmpty, ServiceView,
 } from './content.ts';
+import { blogCategories, blogCategoryPath } from '../data/blogCategories.ts';
+import { authors, authorPath, Author } from '../data/authors.ts';
 
 export type Lang = 'en' | 'ar';
 export type RouteKind =
   | 'home' | 'services' | 'service' | 'landing' | 'portfolio' | 'portfolioItem'
-  | 'blog' | 'post' | 'contact' | 'notFound';
+  | 'blog' | 'post' | 'blogCategory' | 'author' | 'contact' | 'notFound';
 
 export interface RouteMeta {
   kind: RouteKind;
@@ -30,7 +33,6 @@ export interface RouteMeta {
   ogImage: string;
   jsonLd: object[];
   whatsappMessage: string;
-  preloadImage?: string;
   lastmod?: string;
 }
 
@@ -49,11 +51,11 @@ const STATIC: Record<'home' | 'services' | 'portfolio' | 'blog' | 'contact', Rec
   home: {
     en: {
       title: 'Web Design, SEO & Digital Marketing Agency in Cairo | Webwork',
-      description: 'Webwork is a web design, e-commerce, SEO and ads management agency in Cairo. Request a quote within 24 hours on WhatsApp.',
+      description: 'Webwork is a web design, e-commerce, SEO and ads management agency in Cairo. Request a quote on WhatsApp – reply within 24 hours.',
     },
     ar: {
       title: 'شركة تصميم مواقع وسيو وتسويق رقمي في القاهرة | ويب وورك',
-      description: 'ويب وورك شركة تصميم مواقع ومتاجر إلكترونية وسيو وإدارة إعلانات في القاهرة. اطلب عرض سعر خلال 24 ساعة على واتساب.',
+      description: 'ويب وورك شركة تصميم مواقع ومتاجر إلكترونية وسيو وإدارة إعلانات في القاهرة. اطلب عرض سعر على واتساب – بنرد خلال 24 ساعة.',
     },
   },
   services: {
@@ -106,12 +108,19 @@ export function switchLanguagePath(path: string, data: SiteData, cfg: SiteConfig
 }
 
 // ---------- JSON-LD ----------
+// One Organization node (@id https://webwork-eg.com/#organization) is output on every page and
+// referenced by @id from Service, BlogPosting and CreativeWork. Values come from BUSINESS
+// (src/lib/business.ts). TODO (owner): streetAddress, postalCode, geo, openingHours and sameAs
+// are empty there until real data is supplied; empty values are left out of the markup.
+export const ORG_ID = (cfg: SiteConfig) => `${cfg.siteUrl}/#organization`;
+
 export function organizationLd(cfg: SiteConfig, lang: Lang) {
   const b = BUSINESS;
   const ld: any = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': `${cfg.siteUrl}/#organization`,
+    // ProfessionalService is a LocalBusiness (and so an Organization) subtype.
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': ORG_ID(cfg),
     name: b.nameEn,
     alternateName: b.nameAr,
     legalName: b.legalNameEn,
@@ -153,6 +162,35 @@ function breadcrumbLd(items: { name: string; url: string }[]) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
+  };
+}
+
+/** BlogPosting.author / ProfilePage.mainEntity node for an author. */
+function authorLd(cfg: SiteConfig, a: Author, lang: Lang) {
+  const url = absUrl(cfg, authorPath(a.slug, lang));
+  const node: any = {
+    '@type': a.type,
+    '@id': `${absUrl(cfg, authorPath(a.slug, 'en'))}#author`,
+    name: lang === 'ar' ? a.nameAr : a.nameEn,
+    url,
+    description: lang === 'ar' ? a.bioAr : a.bioEn,
+  };
+  if (a.type === 'Person') {
+    node.jobTitle = lang === 'ar' ? a.roleAr : a.roleEn;
+    node.worksFor = { '@id': ORG_ID(cfg) };
+    if (isSet(a.photo)) node.image = absImage(cfg, a.photo);
+  } else {
+    node.parentOrganization = { '@id': ORG_ID(cfg) };
+  }
+  if (isSet(a.linkedin)) node.sameAs = [a.linkedin];
+  return node;
+}
+
+/** ItemList of posts for category and author pages. */
+function postListLd(cfg: SiteConfig, posts: PostView[]) {
+  return {
+    '@type': 'ItemList',
+    itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absUrl(cfg, p.lang === 'ar' ? `/ar/blog/${p.slug}` : `/blog/${p.slug}`), name: p.h1 || p.title })),
   };
 }
 
@@ -215,7 +253,6 @@ function servicePage(m: RouteMeta, s: ServiceView, cfg: SiteConfig, rest: string
   m.lastmod = s.updatedAt ? s.updatedAt.slice(0, 10) : STATIC_CONTENT_DATE;
   if (s.img) {
     m.ogImage = absImage(cfg, s.img);
-    m.preloadImage = s.img;
   }
   const url = m.canonical!;
   const sectionUrl = absUrl(cfg, ar ? '/ar/services' : '/services');
@@ -263,6 +300,17 @@ export function resolveRoute(rawPath: string, data: SiteData, cfg: SiteConfig): 
     if (cms?.socialImage) m.ogImage = absImage(cfg, cms.socialImage);
     if (cms?.robotsMeta && /noindex/i.test(cms.robotsMeta)) m.robots = cms.robotsMeta;
     m.lastmod = cms?.updatedAt ? String(cms.updatedAt).slice(0, 10) : STATIC_CONTENT_DATE;
+    if (kind === 'home') {
+      m.jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': `${cfg.siteUrl}/#website`,
+        name: BRAND[lang],
+        url: m.canonical,
+        inLanguage: lang,
+        publisher: { '@id': ORG_ID(cfg) },
+      });
+    }
     if (kind !== 'home') {
       m.jsonLd.push(breadcrumbLd([
         { name: HOME_NAME[lang], url: absUrl(cfg, ar ? '/ar/' : '/') },
@@ -313,7 +361,6 @@ export function resolveRoute(rawPath: string, data: SiteData, cfg: SiteConfig): 
           ? `موقع ${p.name} (${p.cat}) من تصميم وتطوير ويب وورك، شركة تصميم مواقع وسيو في القاهرة. شاهد الموقع: ${siteHost}`
           : `${p.name} (${p.cat}) website designed and built by Webwork, a web design and SEO agency in Cairo. Live site: ${siteHost}`));
     m.ogImage = absImage(cfg, p.img) || m.ogImage;
-    m.preloadImage = p.img;
     m.whatsappMessage = ar ? `مرحبًا، شفت شغلكم في موقع ${p.name} وعايز عرض سعر لموقع مشابه` : `Hello, I saw your work on ${p.name} and would like a quote for a similar website`;
     m.lastmod = p.updatedAt ? String(p.updatedAt).slice(0, 10) : STATIC_CONTENT_DATE;
     m.jsonLd.push({
@@ -326,13 +373,56 @@ export function resolveRoute(rawPath: string, data: SiteData, cfg: SiteConfig): 
       image: absImage(cfg, p.img),
       genre: p.cat,
       inLanguage: lang,
-      creator: { '@id': `${cfg.siteUrl}/#organization` },
+      creator: { '@id': ORG_ID(cfg) },
+      about: { '@type': 'Organization', name: p.name, ...(p.url ? { url: p.url } : {}) },
       ...(p.url ? { mainEntity: { '@type': 'WebSite', name: p.name, url: p.url } } : {}),
     });
     m.jsonLd.push(breadcrumbLd([
       { name: HOME_NAME[lang], url: absUrl(cfg, ar ? '/ar/' : '/') },
       { name: SECTION_NAME.portfolio[lang], url: absUrl(cfg, ar ? '/ar/portfolio' : '/portfolio') },
       { name: p.name, url: m.canonical! },
+    ]));
+    return m;
+  }
+
+  // /blog/category/:slug and /blog/author/:slug (both languages; a page exists only with posts in that language)
+  if (seg.length === 3 && seg[0] === 'blog' && (seg[1] === 'category' || seg[1] === 'author')) {
+    const isCat = seg[1] === 'category';
+    const cat = isCat ? blogCategories.find(c => c.slug === seg[2]) : null;
+    const author = isCat ? null : findAuthor(seg[2]);
+    if (!cat && !author) return notFound(lang, path, cfg);
+    const posts = cat ? postsInCategory(data, cat.slug, lang) : postsByAuthor(data, author!.slug, lang);
+    if (!posts.length) return notFound(lang, path, cfg);
+    const m = base(isCat ? 'blogCategory' : 'author', lang, path, cfg);
+    m.slug = seg[2];
+    const pathOf = (l: Lang) => (cat ? blogCategoryPath(cat.slug, l) : authorPath(author!.slug, l));
+    const other: Lang = ar ? 'en' : 'ar';
+    const hasOther = (cat ? postsInCategory(data, cat.slug, other) : postsByAuthor(data, author!.slug, other)).length > 0;
+    const self = absUrl(cfg, pathOf(lang));
+    m.canonical = self;
+    if (hasOther) {
+      const en = absUrl(cfg, pathOf('en'));
+      m.alternates = { en, ar: absUrl(cfg, pathOf('ar')), xDefault: en };
+    } else {
+      m.alternates = ar ? { ar: self } : { en: self, xDefault: self };
+    }
+    const name = cat ? (ar ? cat.nameAr : cat.nameEn) : (ar ? author!.nameAr : author!.nameEn);
+    if (cat) {
+      m.title = ar ? cat.titleAr : cat.titleEn;
+      m.description = ar ? cat.descriptionAr : cat.descriptionEn;
+    } else {
+      m.title = withBrand(ar ? `${author!.nameAr}: مقالات ونبذة` : `${author!.nameEn}: Articles and Bio`, lang);
+      m.description = truncate(ar ? author!.bioAr : author!.bioEn);
+      if (isSet(author!.photo) && author!.photo !== BUSINESS.logoPath) m.ogImage = absImage(cfg, author!.photo);
+    }
+    m.lastmod = posts.map(p => p.modifiedIso || p.publishedIso).filter(Boolean).sort().pop() || STATIC_CONTENT_DATE;
+    m.jsonLd.push(cat
+      ? { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${self}#page`, name, description: m.description, url: self, inLanguage: lang, isPartOf: { '@id': `${cfg.siteUrl}/#website` }, about: { '@id': `${absUrl(cfg, ar ? cat.serviceAr.path : cat.serviceEn.path)}#service` }, mainEntity: postListLd(cfg, posts) }
+      : { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': `${self}#page`, name: m.title, url: self, inLanguage: lang, mainEntity: authorLd(cfg, author!, lang), hasPart: postListLd(cfg, posts) });
+    m.jsonLd.push(breadcrumbLd([
+      { name: HOME_NAME[lang], url: absUrl(cfg, ar ? '/ar/' : '/') },
+      { name: SECTION_NAME.blog[lang], url: absUrl(cfg, ar ? '/ar/blog' : '/blog') },
+      { name, url: self },
     ]));
     return m;
   }
@@ -348,21 +438,28 @@ export function resolveRoute(rawPath: string, data: SiteData, cfg: SiteConfig): 
     const own = absUrl(cfg, post.lang === 'ar' ? arPath(rest) : enPath(rest));
     m.canonical = own;
     m.alternates = post.lang === 'ar' ? { ar: own } : { en: own, xDefault: own };
+    // Translated articles (same translationKey, other language) get reciprocal en/ar/x-default alternates.
+    // Single-language posts keep only themselves: never point them at a merely related post.
+    const twin = postTranslation(data, post);
+    if (twin) {
+      const en = post.lang === 'en' ? own : absUrl(cfg, `/blog/${twin.slug}`);
+      const arUrl = post.lang === 'ar' ? own : absUrl(cfg, `/ar/blog/${twin.slug}`);
+      m.alternates = { en, ar: arUrl, xDefault: en };
+    }
     m.title = nonEmpty(post.metaTitle) || nonEmpty(post.seoTitle) || withBrand(post.title, post.lang);
     m.description = nonEmpty(post.metaDescription) || nonEmpty(post.seoDescription) || truncate(post.excerpt || post.content);
     if (post.coverImage) {
       m.ogImage = absImage(cfg, post.coverImage);
-      m.preloadImage = post.coverImage;
     }
     m.lastmod = post.modifiedIso || STATIC_CONTENT_DATE;
     const article: any = {
       '@context': 'https://schema.org',
-      '@type': 'Article',
+      '@type': 'BlogPosting',
       '@id': `${own}#article`,
       headline: post.h1 || post.title,
       description: m.description,
       inLanguage: post.lang,
-      author: { '@type': 'Organization', name: post.author?.name || BRAND[post.lang], url: `${cfg.siteUrl}/` },
+      author: authorLd(cfg, getAuthor(post.authorSlug), post.lang),
       publisher: { '@id': `${cfg.siteUrl}/#organization` },
       mainEntityOfPage: { '@type': 'WebPage', '@id': own },
     };
@@ -401,6 +498,10 @@ export function listIndexablePaths(data: SiteData): string[] {
   const paths = rests.flatMap(r => [enPath(r), arPath(r)]);
   for (const p of getPosts(data)) paths.push(p.lang === 'ar' ? `/ar/blog/${p.slug}` : `/blog/${p.slug}`);
   for (const l of AR_LANDINGS) paths.push(landingPath(l.slug));
+  for (const lang of ['en', 'ar'] as const) {
+    for (const { cat } of blogCategoriesFor(data, lang)) paths.push(blogCategoryPath(cat.slug, lang));
+    for (const a of authors) if (postsByAuthor(data, a.slug, lang).length) paths.push(authorPath(a.slug, lang));
+  }
   return paths;
 }
 

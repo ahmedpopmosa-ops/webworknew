@@ -10,10 +10,13 @@ import {
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useSiteData } from '../lib/siteData.tsx';
-import { getPost } from '../lib/content.ts';
+import { getPost, getAuthor, categoryOfPost, formatPostDate } from '../lib/content.ts';
+import { blogCategoryPath } from '../data/blogCategories.ts';
+import { authorPath } from '../data/authors.ts';
 import { loadArticleBody } from '../lib/articleBodies.ts';
 import { getConfig } from '../lib/siteConfig.ts';
 import NotFound from './NotFound.tsx';
+import { unsplashSrcSet } from '../lib/images.ts';
 
 // Heading text -> anchor id (keeps Arabic letters).
 const headingId = (text: string) =>
@@ -68,6 +71,12 @@ export default function BlogPost() {
   const isRichGuide = post.slug === 'professional-web-design-services';
   // Labels follow the article's own language (English articles can be opened from either URL).
   const en = post.lang === 'en';
+  const author = getAuthor(post.authorSlug);
+  const authorName = en ? author.nameEn : author.nameAr;
+  const authorUrl = authorPath(author.slug, post.lang);
+  const category = categoryOfPost(post);
+  const categoryName = en ? post.category.en : post.category.ar;
+  const updatedIso = post.modifiedIso || post.publishedIso;
   // Sidebar index: the article's own H2s, in the article's language, then the FAQ.
   const toc = [
     ...(isRichGuide ? RICH_GUIDE_TOC : (post.content.match(/^## .+$/gm) || []).map(l => {
@@ -98,15 +107,19 @@ export default function BlogPost() {
             {isAr ? "المدونة" : "Blog"}
           </Link>
           <span className="text-slate-600">/</span>
-          <span className="text-slate-300 truncate max-w-[200px] md:max-w-md">{en ? post.category.en : post.category.ar}</span>
+          {category
+            ? <Link to={blogCategoryPath(category.slug, post.lang)} className="text-slate-300 hover:text-blue-400 truncate max-w-[200px] md:max-w-md">{categoryName}</Link>
+            : <span className="text-slate-300 truncate max-w-[200px] md:max-w-md">{categoryName}</span>}
         </nav>
 
         {/* Header Block */}
         <header className="mb-12">
-          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 text-blue-400 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold uppercase tracking-wider mb-6">
-            <Sparkles className="w-4 h-4" />
-            {en ? post.category.en : post.category.ar}
-          </div>
+          {(() => {
+            const cls = "inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 text-blue-400 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold uppercase tracking-wider mb-6";
+            return category
+              ? <Link to={blogCategoryPath(category.slug, post.lang)} className={cls + ' hover:bg-blue-500/20'}><Sparkles className="w-4 h-4" />{categoryName}</Link>
+              : <div className={cls}><Sparkles className="w-4 h-4" />{categoryName}</div>;
+          })()}
 
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.2] mb-6">
             {post.h1}
@@ -120,21 +133,26 @@ export default function BlogPost() {
           <div className="flex flex-wrap items-center justify-between gap-6 py-6 border-y border-white/10 text-sm">
             <div className="flex items-center gap-4">
               <img loading="lazy" decoding="async" width={48} height={48}
-                src={post.author.avatar} 
-                alt={post.author.name} 
-                className="w-12 h-12 rounded-full object-cover border border-white/20 shadow-md"
+                src={author.photo}
+                alt=""
+                className="w-12 h-12 rounded-full object-contain bg-white p-1 border border-white/20 shadow-md"
               />
               <div>
-                <div className="font-bold text-white text-base">{post.author.name}</div>
-                <div className="text-slate-400 text-xs">{post.author.role}</div>
+                <Link to={authorUrl} rel="author" className="font-bold text-white text-base hover:text-blue-400">{authorName}</Link>
+                <div className="text-slate-400 text-xs">{en ? author.roleEn : author.roleAr}</div>
               </div>
             </div>
 
             <div className="flex items-center flex-wrap gap-6 text-slate-400">
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-blue-400" />
-                <span>{post.publishedAt}</span>
+                <span>{en ? 'Published' : 'نُشر'} <time dateTime={post.publishedIso}>{formatPostDate(post.publishedIso, post.lang) || post.publishedAt}</time></span>
               </div>
+              {updatedIso && (
+                <div className="flex items-center gap-2">
+                  <span>{en ? 'Last updated' : 'آخر تحديث'} <time dateTime={updatedIso}>{formatPostDate(updatedIso, post.lang)}</time></span>
+                </div>
+              )}
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-blue-400" />
                 <span>{post.readTime}</span>
@@ -169,7 +187,9 @@ export default function BlogPost() {
         {/* Featured Hero Image */}
         <div className="relative rounded-3xl overflow-hidden mb-16 border border-white/10 aspect-[16/9] md:aspect-[21/9] shadow-2xl bg-slate-900">
           <img
-            src={post.coverImage} 
+            src={post.coverImage}
+            srcSet={unsplashSrcSet(post.coverImage)}
+            sizes="(min-width: 1200px) 1104px, 100vw"
             alt={post.coverAlt || post.h1}
             width={1200}
             height={514}
@@ -534,13 +554,15 @@ export default function BlogPost() {
               <section className="prose prose-invert prose-lg max-w-none prose-headings:font-black prose-a:text-blue-400">
                 <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
                   h2: ({ children }) => <h2 id={headingId(nodeText(children))} className="scroll-mt-28">{children}</h2>,
+                  // Markdown images: intrinsic size unknown, so reserve a 16:9 box to avoid layout shift.
+                  img: ({ src, alt }) => <img src={typeof src === 'string' ? src : ''} alt={alt || ''} width={1200} height={675} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl" />,
                 }}>{post.content}</ReactMarkdown>
                 {bodyMissing && <p className="text-slate-400" role="status">{en ? 'Loading the article…' : 'جاري تحميل المقال…'}</p>}
               </section>
             )}
 
-            {/* Section 7: FAQ Accordion */}
-            <section id="faq" className="space-y-6 pt-6 scroll-mt-28">
+            {/* Section 7: FAQ Accordion (answers stay in the page when collapsed, for FAQPage) */}
+            {post.faqs.length > 0 && <section id="faq" className="space-y-6 pt-6 scroll-mt-28">
               <div className="flex items-center gap-3">
                 <HelpCircle className="w-8 h-8 text-blue-400" />
                 <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
@@ -565,16 +587,25 @@ export default function BlogPost() {
                         {isOpen ? <ChevronUp className="w-5 h-5 text-blue-400 shrink-0" /> : <ChevronDown className="w-5 h-5 text-slate-400 shrink-0" />}
                       </button>
 
-                      {isOpen && (
-                        <div className="px-5 pb-5 text-slate-300 text-sm md:text-base leading-relaxed border-t border-white/5 pt-4">
-                          {faq.answer}
-                        </div>
-                      )}
+                      <div hidden={!isOpen} className="px-5 pb-5 text-slate-300 text-sm md:text-base leading-relaxed border-t border-white/5 pt-4">
+                        {faq.answer}
+                      </div>
                     </div>
                   );
                 })}
               </div>
-            </section>
+            </section>}
+
+            {/* Author bio */}
+            <aside aria-label={en ? 'About the author' : 'عن الكاتب'} className="flex flex-col sm:flex-row gap-5 items-start bg-slate-900/60 border border-white/10 rounded-3xl p-6 md:p-8 mt-12">
+              <img src={author.photo} alt="" width={72} height={72} loading="lazy" decoding="async" className="w-[72px] h-[72px] rounded-full object-contain bg-white p-1.5 shrink-0" />
+              <div>
+                <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">{en ? 'Written by' : 'كتبه'}</div>
+                <Link to={authorUrl} rel="author" className="text-xl font-black text-white hover:text-blue-400">{authorName}</Link>
+                <p className="text-blue-400 text-sm font-bold mt-1">{en ? author.roleEn : author.roleAr}</p>
+                <p className="text-slate-300 text-sm leading-relaxed mt-3">{en ? author.bioEn : author.bioAr}</p>
+              </div>
+            </aside>
 
             {/* Internal Links & CTA Box */}
             <section className="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl p-8 md:p-12 text-white shadow-2xl relative overflow-hidden my-12">

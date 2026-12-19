@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import DynamicPageRenderer from '../components/DynamicPageRenderer.tsx';
 import WhatsAppContactForm from '../components/WhatsAppContactForm.tsx';
 import StickyShowcase from '../components/StickyShowcase.tsx';
@@ -53,6 +53,9 @@ import { HOME_H1 } from '../lib/seo.ts';
 
 
 const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
+  // Marquee repeats are added after hydration so the server HTML has the text once.
+  const [marqueeClones, setMarqueeClones] = useState(false);
+  useEffect(() => setMarqueeClones(true), []);
   const { lp, language } = useLanguage();
   const data = useSiteData();
   const containerRef = useRef(null);
@@ -163,8 +166,9 @@ const LegacyHome = ({ t, dir, h1 }: { t: any, dir: any, h1: string }) => {
           className="flex gap-8 text-4xl md:text-6xl font-black uppercase text-white/90"
         >
           <span>WEB DESIGN ✦ SEO OPTIMIZATION ✦ DIGITAL MARKETING ✦ MOBILE APPS ✦ BRANDING ✦ </span>
-          <span>WEB DESIGN ✦ SEO OPTIMIZATION ✦ DIGITAL MARKETING ✦ MOBILE APPS ✦ BRANDING ✦ </span>
-          <span>WEB DESIGN ✦ SEO OPTIMIZATION ✦ DIGITAL MARKETING ✦ MOBILE APPS ✦ BRANDING ✦ </span>
+          {/* Visual repeats for the loop: browser only, hidden from screen readers. */}
+          {marqueeClones && <span aria-hidden="true">WEB DESIGN ✦ SEO OPTIMIZATION ✦ DIGITAL MARKETING ✦ MOBILE APPS ✦ BRANDING ✦ </span>}
+          {marqueeClones && <span aria-hidden="true">WEB DESIGN ✦ SEO OPTIMIZATION ✦ DIGITAL MARKETING ✦ MOBILE APPS ✦ BRANDING ✦ </span>}
         </motion.div>
       </div>
 

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 
-// Hero background: animated light beams (SVG paths with a moving gradient) plus a
-// spotlight that follows the mouse. CSS/SVG only, decorative, hidden from assistive tech.
+// Hero background: light beams plus a spotlight that follows the mouse. Decorative, hidden
+// from assistive tech. The moving light is two HTML layers of dashed beams that slide along the
+// beam direction and fade (transform + opacity only, so the browser composites it on the GPU).
 const PATHS = [
   'M-380 -189C-380 -189 -312 216 152 343C616 470 684 875 684 875',
   'M-345 -229C-345 -229 -277 176 187 303C651 430 719 835 719 835',
@@ -34,29 +35,28 @@ export default function HeroBackground() {
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-      <svg className="absolute inset-0 w-full h-full opacity-100" viewBox="0 0 696 316" preserveAspectRatio="xMidYMid slice" fill="none">
-        <defs>
-          <linearGradient id="beam-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100%">
-            <stop stopColor="#3b82f6" stopOpacity="0" />
-            <stop offset="0.5" stopColor="#60a5fa" />
-            <stop offset="1" stopColor="#6366f1" stopOpacity="0" />
-          </linearGradient>
-        </defs>
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 696 316" preserveAspectRatio="xMidYMid slice" fill="none">
         {PATHS.map((d, i) => (
           <path key={`base-${i}`} d={d} stroke="#1e3a8a" strokeOpacity="0.45" strokeWidth="0.6" />
         ))}
-        {PATHS.map((d, i) => (
-          <path
-            key={i}
-            d={d}
-            stroke="url(#beam-grad)"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            className="hero-beam"
-            style={{ animationDelay: `${(i * 0.9) % 7}s`, animationDuration: `${7 + (i % 4)}s` }}
-          />
-        ))}
       </svg>
+      {[0, 1].map(layer => (
+        <div key={layer} className="hero-beam-layer absolute -inset-[80px]" style={{ animationDelay: `${layer * -4}s` }}>
+          <svg className="absolute inset-[80px] w-[calc(100%-160px)] h-[calc(100%-160px)]" viewBox="0 0 696 316" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <linearGradient id={`beam-grad-${layer}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100%">
+                <stop stopColor="#3b82f6" stopOpacity="0" />
+                <stop offset="0.5" stopColor="#60a5fa" />
+                <stop offset="1" stopColor="#6366f1" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            {PATHS.map((d, i) => i % 2 === layer && (
+              <path key={i} d={d} stroke={`url(#beam-grad-${layer})`} strokeWidth="1.6" strokeLinecap="round"
+                strokeDasharray="160 1040" strokeDashoffset={(i * 260) % 1200} />
+            ))}
+          </svg>
+        </div>
+      ))}
       <div
         ref={spot}
         className="absolute inset-0 opacity-0 transition-opacity duration-700"

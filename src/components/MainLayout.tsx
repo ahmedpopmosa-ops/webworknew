@@ -1,11 +1,11 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext.tsx';
 import { Menu, X, MessageCircle, Phone, Globe } from 'lucide-react';
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef, Suspense } from 'react';
 import { useSiteData } from '../lib/siteData.tsx';
 import { getConfig, whatsappLink, telLink } from '../lib/siteConfig.ts';
 import { resolveRoute, switchLanguagePath, safeDecode } from '../lib/seo.ts';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import CustomCursor from './CustomCursor.tsx';
 import Lenis from 'lenis';
 import { cn } from '../lib/utils.ts';
@@ -218,7 +218,13 @@ export default function MainLayout() {
       </AnimatePresence>
       
       <main className="w-full flex-1 flex flex-col bg-slate-950">
-        <Outlet />
+        {/* Pages load as separate chunks; keep the header and footer while one loads. */}
+        {/* reducedMotion="user": Framer Motion skips transform animations when the OS asks for reduced motion. */}
+        <MotionConfig reducedMotion="user">
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <Outlet />
+          </Suspense>
+        </MotionConfig>
       </main>
 
       <footer className="bg-slate-950 text-white pt-32 pb-12 px-6 md:px-12 border-t border-white/10 relative overflow-hidden">
@@ -283,7 +289,7 @@ export default function MainLayout() {
           </div>
           
           <div className="mt-24 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400 font-medium">
-            <p>{t('footer.rights')}</p>
+            <p>{t('footer.rights').replace('{year}', String(new Date().getFullYear()))}</p>
             <p>{t('footer.built')}</p>
           </div>
         </div>

@@ -34,9 +34,6 @@ export function renderHead(meta: RouteMeta, cfg: SiteConfig): string {
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${esc(meta.ogImage)}" />`,
   );
-  if (meta.preloadImage) {
-    tags.push(`<link rel="preload" as="image" href="${esc(meta.preloadImage)}" fetchpriority="high" />`);
-  }
   for (const ld of meta.jsonLd) {
     tags.push(`<script type="application/ld+json">${inlineJson(ld)}</script>`);
   }

@@ -9,6 +9,8 @@ import vr360Img from '../assets/showcase/vr360-safa.webp';
 // "Sticky on scroll" showcase: on desktop each card enters with its own colour band and then
 // stays pinned while the next band scrolls in, so all three end up side by side. Pure CSS
 // (position: sticky), so it works without JavaScript and during SSR. Mobile shows a simple stack.
+// The heading and cards are rendered once; only the CSS changes between mobile and desktop, so
+// crawlers and screen readers get a single copy. The colour bands are empty decorative boxes.
 export default function StickyShowcase() {
   const { language, lp } = useLanguage();
   const isAr = language === 'ar';
@@ -72,33 +74,24 @@ export default function StickyShowcase() {
   );
 
   return (
-    <section aria-label={isAr ? 'نماذج من أعمالنا' : 'Highlights of our work'} className="w-full">
-      {/* Mobile / tablet: plain stack */}
-      <div className="lg:hidden bg-[#0b1224] py-24 space-y-10">
-        {heading}
-        <div className="px-6 space-y-8 max-w-xl mx-auto">
-          {cards.map(c => <Card key={c.key} c={c} />)}
-        </div>
+    <section aria-label={isAr ? 'نماذج من أعمالنا' : 'Highlights of our work'} className="w-full relative bg-[#0b1224] py-24 lg:py-0 lg:bg-transparent">
+      {/* Desktop only: colour bands that set the scroll length (decorative). */}
+      <div className="hidden lg:block" aria-hidden="true">
+        {bands.map(b => <div key={b} className={`${b} h-screen`} />)}
       </div>
 
-      {/* Desktop: sticky on scroll */}
-      <div className="hidden lg:block relative">
-        {bands.map((b, i) => (
-          <div key={b} className={`${b} h-screen flex items-start justify-center pt-24`}>
-            {i === 0 && heading}
-          </div>
-        ))}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="max-w-[1400px] h-full mx-auto px-12 grid grid-cols-3 gap-8">
-            {cards.map((c, i) => (
-              // Column i starts at band i (first card waits below the heading) and runs to the end.
-              <div key={c.key} style={{ paddingTop: `calc(${i * 100}vh + ${i === 0 ? '40vh' : '20vh'})` }}>
-                <div className="sticky pointer-events-auto" style={{ top: '20vh' }}>
-                  <Card c={c} />
-                </div>
+      <div className="lg:absolute lg:inset-x-0 lg:top-24">{heading}</div>
+
+      {/* Mobile: plain stack. Desktop: column i starts at band i and its card stays pinned. */}
+      <div className="mt-10 lg:mt-0 lg:absolute lg:inset-0 lg:pointer-events-none">
+        <div className="px-6 space-y-8 max-w-xl mx-auto lg:space-y-0 lg:max-w-[1400px] lg:h-full lg:px-12 lg:grid lg:grid-cols-3 lg:gap-8">
+          {cards.map((c, i) => (
+            <div key={c.key} className="lg:pt-[var(--pt)]" style={{ ['--pt' as any]: `calc(${i * 100}vh + ${i === 0 ? '40vh' : '20vh'})` }}>
+              <div className="lg:sticky lg:top-[20vh] pointer-events-auto">
+                <Card c={c} />
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

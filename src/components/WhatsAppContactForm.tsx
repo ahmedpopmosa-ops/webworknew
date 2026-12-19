@@ -145,7 +145,7 @@ export default function WhatsAppContactForm({ className = '', defaultService }: 
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs md:text-sm font-bold uppercase tracking-widest mb-6">
             <MessageCircle className="w-4 h-4" />
-            <span>{isAr ? 'تواصل فوري ومباشر على الواتساب' : 'Instant WhatsApp Response'}</span>
+            <span>{isAr ? 'اطلب عرض سعر على واتساب – بنرد خلال 24 ساعة' : 'Request a quote on WhatsApp – reply within 24 hours'}</span>
           </div>
 
           <h2 className="text-4xl md:text-6xl font-black tracking-tight uppercase leading-tight mb-6">
@@ -288,7 +288,7 @@ export default function WhatsAppContactForm({ className = '', defaultService }: 
                 <div className="flex items-center gap-6 text-xs md:text-sm text-slate-400">
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-emerald-400" />
-                    {isAr ? 'رد فوري خلال دقائق' : 'Fast Response'}
+                    {isAr ? 'رد خلال 24 ساعة' : 'Reply within 24 hours'}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />
