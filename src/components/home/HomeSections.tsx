@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../../lib/LanguageContext.tsx';
 import { whatsappLink } from '../../lib/siteConfig.ts';
+import { unsplashSrcSet } from '../../lib/images.ts';
 import { seoResults } from '../../data/seoResults.ts';
 import TiltCard from '../ui/TiltCard.tsx';
 import { WordReveal } from '../ui/GsapEffects.tsx';
@@ -13,8 +14,6 @@ import vr360Img from '../../assets/showcase/vr360-safa.webp';
 import pagespeedImg from '../../assets/showcase/pagespeed-webwork.webp';
 
 /** Responsive sizes for Unsplash photos (the CDN resizes by the w= parameter). */
-const unsplashSrcSet = (url: string) =>
-  url.includes('images.unsplash.com') ? [480, 800, 1200].map(w => `${url.replace(/([?&])w=\d+/, `$1w=${w}`)} ${w}w`).join(', ') : undefined;
 
 export interface HomeService { slug: string; title: string; desc: string; img: string }
 

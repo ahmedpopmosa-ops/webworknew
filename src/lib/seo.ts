@@ -33,7 +33,6 @@ export interface RouteMeta {
   ogImage: string;
   jsonLd: object[];
   whatsappMessage: string;
-  preloadImage?: string;
   lastmod?: string;
 }
 
@@ -254,7 +253,6 @@ function servicePage(m: RouteMeta, s: ServiceView, cfg: SiteConfig, rest: string
   m.lastmod = s.updatedAt ? s.updatedAt.slice(0, 10) : STATIC_CONTENT_DATE;
   if (s.img) {
     m.ogImage = absImage(cfg, s.img);
-    m.preloadImage = s.img;
   }
   const url = m.canonical!;
   const sectionUrl = absUrl(cfg, ar ? '/ar/services' : '/services');
@@ -363,7 +361,6 @@ export function resolveRoute(rawPath: string, data: SiteData, cfg: SiteConfig): 
           ? `موقع ${p.name} (${p.cat}) من تصميم وتطوير ويب وورك، شركة تصميم مواقع وسيو في القاهرة. شاهد الموقع: ${siteHost}`
           : `${p.name} (${p.cat}) website designed and built by Webwork, a web design and SEO agency in Cairo. Live site: ${siteHost}`));
     m.ogImage = absImage(cfg, p.img) || m.ogImage;
-    m.preloadImage = p.img;
     m.whatsappMessage = ar ? `مرحبًا، شفت شغلكم في موقع ${p.name} وعايز عرض سعر لموقع مشابه` : `Hello, I saw your work on ${p.name} and would like a quote for a similar website`;
     m.lastmod = p.updatedAt ? String(p.updatedAt).slice(0, 10) : STATIC_CONTENT_DATE;
     m.jsonLd.push({
@@ -453,7 +450,6 @@ export function resolveRoute(rawPath: string, data: SiteData, cfg: SiteConfig): 
     m.description = nonEmpty(post.metaDescription) || nonEmpty(post.seoDescription) || truncate(post.excerpt || post.content);
     if (post.coverImage) {
       m.ogImage = absImage(cfg, post.coverImage);
-      m.preloadImage = post.coverImage;
     }
     m.lastmod = post.modifiedIso || STATIC_CONTENT_DATE;
     const article: any = {

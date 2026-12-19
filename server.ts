@@ -13,6 +13,8 @@ import { createPool } from "./src/db/index.ts";
 import { defaultPortfolioList, defaultPagesList } from "./src/data/defaultInitialData.ts";
 import { configFromEnv } from "./src/lib/siteConfig.ts";
 import "dotenv/config";
+import crypto from "crypto";
+import Beasties from "beasties";
 
 // ---------------------------------------------------------------------------
 // Server-side rendering plumbing
@@ -46,6 +48,60 @@ async function loadTemplate(url: string): Promise<string> {
   }
   if (!prodTemplate) prodTemplate = fs.readFileSync(path.join(distPath, "index.html"), "utf8");
   return prodTemplate;
+}
+
+// ---------------------------------------------------------------------------
+// Production page performance helpers
+// ---------------------------------------------------------------------------
+// <link rel="modulepreload"> for the chunk of the page being rendered (and the chunks it imports),
+// read from Vite's build manifest, so the browser fetches it in parallel with the main script.
+let viteManifest: Record<string, { file: string; imports?: string[] }> | null = null;
+function modulePreloadsFor(pageKey: string | null): string {
+  if (!isProd || !pageKey) return "";
+  if (!viteManifest) {
+    try { viteManifest = JSON.parse(fs.readFileSync(path.join(distPath, ".vite", "manifest.json"), "utf8")); }
+    catch { viteManifest = {}; }
+  }
+  const entry = viteManifest![`src/pages/${pageKey}.tsx`];
+  if (!entry) return "";
+  const files = new Set<string>();
+  const walk = (key: string) => {
+    const e = viteManifest![key];
+    if (!e || files.has(e.file)) return;
+    if (key !== "index.html") files.add(e.file);
+    (e.imports || []).filter(i => i !== "index.html").forEach(walk);
+  };
+  walk(`src/pages/${pageKey}.tsx`);
+  return [...files].map(f => `<link rel="modulepreload" crossorigin href="/${f}">`).join("\n    ");
+}
+
+// Critical CSS: the rules a page uses are inlined in <head>; the full stylesheet then loads without
+// blocking the first paint. Results are cached by page HTML (same HTML -> same CSS).
+const beasties = new Beasties({
+  path: distPath,
+  publicPath: "/",
+  preload: "swap",
+  pruneSource: false,
+  reduceInlineStyles: false,
+  inlineFonts: false,
+  preloadFonts: false,
+  logLevel: "warn",
+});
+const criticalCache = new Map<string, string>();
+async function inlineCriticalCss(html: string): Promise<string> {
+  if (!isProd) return html;
+  const key = crypto.createHash("sha1").update(html).digest("base64");
+  const hit = criticalCache.get(key);
+  if (hit) return hit;
+  try {
+    const out = await beasties.process(html);
+    if (criticalCache.size >= 400) criticalCache.delete(criticalCache.keys().next().value!);
+    criticalCache.set(key, out);
+    return out;
+  } catch (e) {
+    console.warn("[critical-css] skipped:", (e as Error).message);
+    return html;
+  }
 }
 
 // CMS content is cached briefly and dropped after every successful write to /api,
@@ -626,11 +682,11 @@ Allow: /`;
       const data = { ...pruneForRoute(fullData, meta), articleBodies: ssr.articleBodiesForRoute(meta, fullData) };
       const rendered = await ssr.render(req.originalUrl, data, siteConfig);
 
-      const html = template
+      const html = await inlineCriticalCss(template
         .replace(/<html[^>]*>/, `<html lang="${meta.lang}" dir="${meta.lang === "ar" ? "rtl" : "ltr"}">`)
-        .replace("<!--app-head-->", `${rendered.head}\n    ${rendered.analytics}`)
+        .replace("<!--app-head-->", `${rendered.head}\n    ${modulePreloadsFor(meta.status === 200 ? ssr.pageKeyFor(req.path) : null)}\n    ${rendered.analytics}`)
         .replace("<!--app-html-->", rendered.html)
-        .replace("<!--app-data-->", `<script>window.__CONFIG__=${inlineJsonSafe(siteConfig)};window.__INITIAL_DATA__=${inlineJsonSafe(data)}</script>`);
+        .replace("<!--app-data-->", `<script>window.__CONFIG__=${inlineJsonSafe(siteConfig)};window.__INITIAL_DATA__=${inlineJsonSafe(data)}</script>`));
 
       res.set("Cache-Control", "no-cache");
       res.status(meta.status).type("html").send(html);

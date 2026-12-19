@@ -12,18 +12,33 @@ import MainLayout from './components/MainLayout.tsx';
 
 // Public pages are imported eagerly so they can be rendered on the server
 // and hydrated without a loading state.
-import Home from './pages/Home.tsx';
-import Portfolio from './pages/Portfolio.tsx';
-import PortfolioItem from './pages/PortfolioItem.tsx';
-import Services from './pages/Services.tsx';
-import ServiceDetails from './pages/ServiceDetails.tsx';
-import LandingPage from './pages/LandingPage.tsx';
-import Blog from './pages/Blog.tsx';
-import BlogPost from './pages/BlogPost.tsx';
-import BlogCategory from './pages/BlogCategory.tsx';
-import BlogAuthor from './pages/BlogAuthor.tsx';
-import Contact from './pages/Contact.tsx';
 import NotFound from './pages/NotFound.tsx';
+import { lazyPage } from './lib/lazyPage.tsx';
+import { pageKeyFor, type PageKey } from './lib/routePages.ts';
+
+// Each public page is its own chunk, so a visitor downloads the code of the page they open
+// (e.g. the Markdown renderer only on articles). See lazyPage for how SSR and hydration stay in sync.
+const Home = lazyPage(() => import('./pages/Home.tsx'));
+const Portfolio = lazyPage(() => import('./pages/Portfolio.tsx'));
+const PortfolioItem = lazyPage(() => import('./pages/PortfolioItem.tsx'));
+const Services = lazyPage(() => import('./pages/Services.tsx'));
+const ServiceDetails = lazyPage(() => import('./pages/ServiceDetails.tsx'));
+const LandingPage = lazyPage(() => import('./pages/LandingPage.tsx'));
+const Blog = lazyPage(() => import('./pages/Blog.tsx'));
+const BlogPost = lazyPage(() => import('./pages/BlogPost.tsx'));
+const BlogCategory = lazyPage(() => import('./pages/BlogCategory.tsx'));
+const BlogAuthor = lazyPage(() => import('./pages/BlogAuthor.tsx'));
+const Contact = lazyPage(() => import('./pages/Contact.tsx'));
+
+const PAGES: Record<PageKey, { preload(): Promise<unknown> }> = {
+  Home, Portfolio, PortfolioItem, Services, ServiceDetails, LandingPage, Blog, BlogPost, BlogCategory, BlogAuthor, Contact,
+};
+
+/** Loads the chunk of the page a public URL shows (called before hydration). */
+export function preloadPageFor(pathname: string): Promise<unknown> {
+  const key = pageKeyFor(pathname);
+  return key ? PAGES[key].preload() : Promise.resolve();
+}
 
 // Admin is client-only and code-split.
 const AdminLayout = lazy(() => import('./components/AdminLayout.tsx'));

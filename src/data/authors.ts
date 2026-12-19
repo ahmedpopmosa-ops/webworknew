@@ -41,7 +41,7 @@ export const authors: Author[] = [
     // Facts confirmed by the owner (content/articles/verified-facts.md).
     bioEn: 'The Webwork team designs websites and online stores and runs SEO and advertising for companies in Egypt. More than 10 years of experience and 148 delivered projects.',
     bioAr: 'فريق ويب وورك بيصمم المواقع والمتاجر الإلكترونية وبيدير السيو والإعلانات للشركات في مصر. خبرة أكتر من 10 سنين و148 مشروع اتسلّم.',
-    photo: '/logo.png',
+    photo: '/logo-224.webp', // small copy of /logo.png (shown at most 112px)
     linkedin: '',
   },
 ];

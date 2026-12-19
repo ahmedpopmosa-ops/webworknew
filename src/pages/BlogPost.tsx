@@ -16,6 +16,7 @@ import { authorPath } from '../data/authors.ts';
 import { loadArticleBody } from '../lib/articleBodies.ts';
 import { getConfig } from '../lib/siteConfig.ts';
 import NotFound from './NotFound.tsx';
+import { unsplashSrcSet } from '../lib/images.ts';
 
 // Heading text -> anchor id (keeps Arabic letters).
 const headingId = (text: string) =>
@@ -186,7 +187,9 @@ export default function BlogPost() {
         {/* Featured Hero Image */}
         <div className="relative rounded-3xl overflow-hidden mb-16 border border-white/10 aspect-[16/9] md:aspect-[21/9] shadow-2xl bg-slate-900">
           <img
-            src={post.coverImage} 
+            src={post.coverImage}
+            srcSet={unsplashSrcSet(post.coverImage)}
+            sizes="(min-width: 1200px) 1104px, 100vw"
             alt={post.coverAlt || post.h1}
             width={1200}
             height={514}
