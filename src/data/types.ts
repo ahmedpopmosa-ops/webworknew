@@ -39,6 +39,9 @@ export interface ServiceDetail {
   whyUsAr: string[];
   faqs: ServiceFAQ[];
   img: string;
+  /** Optional heading for the intro section (defaults to "What is <title>?"). */
+  overviewHeadingEn?: string;
+  overviewHeadingAr?: string;
   /** Live examples of this service (e.g. 360 tours) shown embedded on the service page. */
   demos?: ServiceDemo[];
 }

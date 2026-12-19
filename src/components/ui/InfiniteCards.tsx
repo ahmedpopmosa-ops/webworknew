@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { cn } from '../../lib/utils.ts';
 
@@ -12,19 +13,23 @@ export interface InfiniteCardItem {
 
 // Infinite moving cards: the list is rendered twice and slid by 50% with a CSS animation,
 // so the loop is seamless. Pauses on hover; static when the user prefers reduced motion.
+// The second copy is added only in the browser (after hydration) and is aria-hidden and not
+// focusable, so the server HTML that crawlers read has each client once.
 export default function InfiniteCards({ items, reverse = false, speed = 60, className }: {
   items: InfiniteCardItem[];
   reverse?: boolean;
   speed?: number; // seconds per loop
   className?: string;
 }) {
+  const [cloned, setCloned] = useState(false);
+  useEffect(() => setCloned(true), []);
   return (
     <div className={cn('infinite-cards group relative overflow-hidden', className)} dir="ltr">
       <ul
         className="infinite-track flex w-max gap-6 py-2 group-hover:[animation-play-state:paused]"
         style={{ animationDuration: `${speed}s`, animationDirection: reverse ? 'reverse' : 'normal' }}
       >
-        {[...items, ...items].map((it, i) => (
+        {(cloned ? [...items, ...items] : items).map((it, i) => (
           <li key={`${it.key}-${i}`} aria-hidden={i >= items.length ? true : undefined} className="w-[300px] md:w-[360px] shrink-0">
             <Link
               to={it.to}

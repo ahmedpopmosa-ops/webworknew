@@ -534,6 +534,8 @@ export default function BlogPost() {
               <section className="prose prose-invert prose-lg max-w-none prose-headings:font-black prose-a:text-blue-400">
                 <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
                   h2: ({ children }) => <h2 id={headingId(nodeText(children))} className="scroll-mt-28">{children}</h2>,
+                  // Markdown images: intrinsic size unknown, so reserve a 16:9 box to avoid layout shift.
+                  img: ({ src, alt }) => <img src={typeof src === 'string' ? src : ''} alt={alt || ''} width={1200} height={675} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl" />,
                 }}>{post.content}</ReactMarkdown>
                 {bodyMissing && <p className="text-slate-400" role="status">{en ? 'Loading the article…' : 'جاري تحميل المقال…'}</p>}
               </section>

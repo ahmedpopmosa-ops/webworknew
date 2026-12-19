@@ -2060,7 +2060,7 @@ export const articlePosts: (BlogPostItem & { lang: 'ar' | 'en'; alternateSlug: s
     "lang": "en",
     "title": "SEO Services Cost in Egypt (2027): What You Pay and What You Get",
     "h1": "SEO Services Cost in Egypt (2027): What You Pay and What You Get",
-    "excerpt": "SEO in Egypt is usually sold as a monthly retainer is quoted per project. The price depends on site size, how competitive your keywords are, how many pages and articles are produced each month, and whether local SEO and link building are included. A good package lists monthly deliverables you can check. It doesn't promise you the number-one spot.",
+    "excerpt": "SEO in Egypt is usually sold as a monthly retainer or quoted per project. The price depends on site size, how competitive your keywords are, how many pages and articles are produced each month, and whether local SEO and link building are included. A good package lists monthly deliverables you can check. It doesn't promise you the number-one spot.",
     "category": {
       "ar": "السيو والظهور في البحث",
       "en": "SEO & Growth"
@@ -2085,7 +2085,7 @@ export const articlePosts: (BlogPostItem & { lang: 'ar' | 'en'; alternateSlug: s
       "Arabic SEO services"
     ],
     "longTailKeywords": [],
-    "seoTitle": "SEO Services Cost in Egypt (2027): What a Package Includes",
+    "seoTitle": "SEO Services Cost in Egypt (2027): What You Pay and What You Get",
     "seoDescription": "How much do SEO services cost in Egypt in 2027? What a monthly package includes, what drives the price and red flags to avoid. Get an SEO plan on WhatsApp.",
     "canonicalUrl": "",
     "images": [],

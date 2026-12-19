@@ -111,7 +111,7 @@ export default function ServiceTemplate({ service }: { service: ServiceView }) {
         <div className="prose prose-invert prose-lg max-w-none">
           {intro.length > 0 && (
             <section className="mb-16">
-              <h2 className="text-3xl font-bold mb-6 text-blue-400">{landing ? `${title}: ما الذي تحصل عليه؟` : isAr ? `ما هو ${title}؟` : `What is ${title}?`}</h2>
+              <h2 className="text-3xl font-bold mb-6 text-blue-400">{landing ? `${title}: ما الذي تحصل عليه؟` : (isAr ? service.overviewHeadingAr : service.overviewHeadingEn) || (isAr ? `ما هو ${title}؟` : `What is ${title}?`)}</h2>
               <div className="space-y-4">
                 {intro.map((para, idx) => (
                   <p key={idx} className="text-slate-300 leading-relaxed m-0">{para}</p>

@@ -97,6 +97,7 @@ function clean(text, lang, where) {
     .replace(/\[(TIMELINE|المدة): ___[^\]]*\]/g, (_, t) => t === 'TIMELINE' ? 'depends on scope' : 'حسب حجم المشروع')
     // "starts from [blank]" reads badly once the blank is replaced, so rewrite the whole phrase.
     .replace(/(يبدأ|تبدأ) (عادة )?من \[[^\[\]]*___[^\[\]]*\]/g, 'يُحدد سعره حسب المتطلبات')
+    .replace(/retainer (starts?|starting) (at|from) \[[^\[\]]*___[^\[\]]*\]/gi, 'retainer or quoted per project')
     .replace(/(starts?|starting) (at|from) \[[^\[\]]*___[^\[\]]*\]/gi, 'is quoted per project')
     .replace(/\[([^\[\]]*___[^\[\]]*)\](?!\()/g, (_, inner) => /جنيه|EGP|%|سعر|PRICE|BUDGET|ميزانية/i.test(inner)
       ? (ar ? 'حسب المتطلبات (اطلب عرض سعر)' : 'quoted per project')

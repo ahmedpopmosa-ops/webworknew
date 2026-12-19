@@ -49,11 +49,11 @@ const STATIC: Record<'home' | 'services' | 'portfolio' | 'blog' | 'contact', Rec
   home: {
     en: {
       title: 'Web Design, SEO & Digital Marketing Agency in Cairo | Webwork',
-      description: 'Webwork is a web design, e-commerce, SEO and ads management agency in Cairo. Request a quote within 24 hours on WhatsApp.',
+      description: 'Webwork is a web design, e-commerce, SEO and ads management agency in Cairo. Request a quote on WhatsApp – reply within 24 hours.',
     },
     ar: {
       title: 'شركة تصميم مواقع وسيو وتسويق رقمي في القاهرة | ويب وورك',
-      description: 'ويب وورك شركة تصميم مواقع ومتاجر إلكترونية وسيو وإدارة إعلانات في القاهرة. اطلب عرض سعر خلال 24 ساعة على واتساب.',
+      description: 'ويب وورك شركة تصميم مواقع ومتاجر إلكترونية وسيو وإدارة إعلانات في القاهرة. اطلب عرض سعر على واتساب – بنرد خلال 24 ساعة.',
     },
   },
   services: {

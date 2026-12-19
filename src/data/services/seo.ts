@@ -8,6 +8,8 @@ export const seo: ServiceDetail = {
   descAr: 'عزز حركة المرور إلى موقعك، وتفوق على منافسيك، وزد إيراداتك العضوية من خلال استراتيجياتنا التقنية والمحتوى المثبتة في تحسين محركات البحث.',
   h1En: 'Advanced SEO Optimization Services for Top Google Rankings',
   h1Ar: 'خدمات تحسين محركات البحث المتقدمة لتصدر نتائج جوجل',
+  overviewHeadingEn: 'What our SEO service covers',
+  overviewHeadingAr: 'خدمة السيو عندنا بتشمل إيه',
   introEn: [
     'In a world where over 90% of online experiences begin with a search engine, visibility is everything. If your website does not appear on the first page of Google for your industry’s key search terms, you are losing potential customers to your competitors every single day. Our advanced SEO optimization services are designed to change that. We don’t just aim to increase your traffic; we aim to increase high-intent, qualified organic traffic that converts into paying customers.',
     'Search Engine Optimization is a highly complex, constantly evolving discipline. Google’s algorithms update thousands of times a year, meaning that outdated tactics not only fail to work but can actually penalize your site. Our dedicated team of SEO specialists stays ahead of the curve. We rely exclusively on sustainable, "white-hat" SEO techniques that align with the latest search engine guidelines, ensuring long-term success rather than short-lived spikes.',
@@ -93,12 +95,12 @@ export const seo: ServiceDetail = {
   whyUsEn: [
     'At WEBWORK, we don’t believe in black-hat shortcuts that jeopardize your domain. We play the long game, treating your website as a long-term asset. Our SEO strategies are built purely on data, technical excellence, and creating genuinely helpful content that answers users’ search intent.',
     'Unlike agencies that guarantee #1 rankings overnight (a major red flag), we provide realistic timelines and transparent expectations. We educate our clients on what we are doing and why we are doing it. Our reporting goes beyond simple ranking numbers; we tie our SEO efforts directly to your bottom line, showing you exactly how much revenue organic traffic is generating for your business.',
-    'Furthermore, we integrate AI and modern Search Generative Experience (SGE) optimization into our standard practices. By structuring your data and optimizing for conversational queries, we ensure your brand remains highly visible even as search engines evolve towards AI-driven overviews.'
+    'Furthermore, we integrate AI and optimization for Google AI Overviews and AI Mode into our standard practices. By structuring your data and optimizing for conversational queries, we ensure your brand remains highly visible even as search engines evolve towards AI-driven overviews.'
   ],
   whyUsAr: [
     'في WEBWORK، لا نؤمن بالطرق الملتوية أو الاختصارات غير المشروعة (Black-Hat) التي قد تعرض نطاق موقعك للخطر. نحن نلعب اللعبة الطويلة، ونتعامل مع موقعك كأصل استثماري طويل الأجل. تُبنى استراتيجياتنا للسيو حصرياً على البيانات، والتميز التقني، وإنشاء محتوى مفيد حقاً يجيب على نوايا بحث المستخدمين.',
     'على عكس الوكالات التي تضمن تصدر المركز الأول بين عشية وضحاها (وهو مؤشر خطر كبير)، نحن نقدم جداول زمنية واقعية وتوقعات شفافة. نحن نثقف عملاءنا حول ما نقوم به ولماذا نقوم به. تقاريرنا تتجاوز أرقام التصنيف البسيطة؛ نحن نربط جهودنا في السيو مباشرة بأرباحك، لنوضح لك بدقة حجم الإيرادات التي تولدها الزيارات العضوية لعملك.',
-    'علاوة على ذلك، نقوم بدمج الذكاء الاصطناعي وتحسين تجربة البحث التوليدية (SGE) في ممارساتنا الأساسية. من خلال هيكلة بياناتك (Schema) والتحسين للاستعلامات الحوارية، نضمن بقاء علامتك التجارية مرئية بوضوح حتى مع تطور محركات البحث نحو الملخصات التي يقودها الذكاء الاصطناعي.'
+    'علاوة على ذلك، نقوم بدمج الذكاء الاصطناعي والتحسين للظهور في Google AI Overviews وAI Mode في ممارساتنا الأساسية. من خلال هيكلة بياناتك (Schema) والتحسين للاستعلامات الحوارية، نضمن بقاء علامتك التجارية مرئية بوضوح حتى مع تطور محركات البحث نحو الملخصات التي يقودها الذكاء الاصطناعي.'
   ],
   faqs: [
     {
@@ -109,9 +111,9 @@ export const seo: ServiceDetail = {
     },
     {
       qEn: 'Can you guarantee that my website will rank #1 on Google?',
-      aEn: 'No reputable SEO agency can guarantee a #1 spot, as Google explicitly warns against companies making such promises. However, we do guarantee that we will employ industry-leading, proven methodologies that have consistently helped our clients achieve page 1 rankings for highly competitive terms.',
+      aEn: 'No. No one can guarantee rankings on Google, and Google explicitly warns against companies that promise them. What we commit to is a clear process, regular reporting, and measurable goals agreed with you at the start.',
       qAr: 'هل يمكنك ضمان تصدر موقعي المركز الأول في جوجل؟',
-      aAr: 'لا يمكن لأي وكالة سيو محترمة ضمان المركز الأول، حيث تحذر جوجل صراحةً من الشركات التي تقدم مثل هذه الوعود. ومع ذلك، نحن نضمن أننا سنستخدم أفضل المنهجيات المجربة في المجال والتي ساعدت عملاءنا باستمرار على الوصول للصفحة الأولى في كلمات شديدة التنافسية.'
+      aAr: 'لا. محدش يقدر يضمن ترتيب في جوجل، وجوجل نفسها بتحذّر من الشركات اللي بتوعد بكده. اللي بنلتزم بيه هو خطة شغل واضحة، وتقارير منتظمة، وأهداف قابلة للقياس بنتفق عليها معاك من الأول.'
     },
     {
       qEn: 'Is local SEO different from regular SEO?',

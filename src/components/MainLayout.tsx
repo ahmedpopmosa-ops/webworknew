@@ -283,7 +283,7 @@ export default function MainLayout() {
           </div>
           
           <div className="mt-24 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400 font-medium">
-            <p>{t('footer.rights')}</p>
+            <p>{t('footer.rights').replace('{year}', String(new Date().getFullYear()))}</p>
             <p>{t('footer.built')}</p>
           </div>
         </div>
