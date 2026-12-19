@@ -623,7 +623,7 @@ Allow: /`;
       const ssr = await loadSsr();
       const fullData = await getSiteData();
       const meta = ssr.resolveRoute(req.originalUrl, fullData, siteConfig);
-      const data = pruneForRoute(fullData, meta);
+      const data = { ...pruneForRoute(fullData, meta), articleBodies: ssr.articleBodiesForRoute(meta, fullData) };
       const rendered = await ssr.render(req.originalUrl, data, siteConfig);
 
       const html = template

@@ -296,7 +296,7 @@ export function LegacyHorizontalPortfolio({ content, settings }: any) {
 export function LegacyProcess({ content, settings }: any) {
   return (
     <section className="py-32 bg-blue-600 text-white relative overflow-hidden w-full">
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
+      <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-20 mix-blend-overlay"></div>
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
         <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase mb-20 text-center">{content?.title || "HOW WE WORK"}</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">

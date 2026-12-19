@@ -11,6 +11,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useSiteData } from '../lib/siteData.tsx';
 import { getPost } from '../lib/content.ts';
+import { loadArticleBody } from '../lib/articleBodies.ts';
 import { getConfig } from '../lib/siteConfig.ts';
 import NotFound from './NotFound.tsx';
 
@@ -40,7 +41,16 @@ export default function BlogPost() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const data = useSiteData();
+  const [, setBodyVersion] = useState(0);
   const post = slug ? getPost(data, slug) : null;
+  // Opened by in-app navigation: the body is not in the bundle, so fetch it once.
+  const bodyMissing = !!post && post.hasBody === false;
+  useEffect(() => {
+    if (!bodyMissing || !post) return;
+    let alive = true;
+    loadArticleBody(post.id).then(() => { if (alive) setBodyVersion(v => v + 1); }).catch(() => { /* keep the excerpt */ });
+    return () => { alive = false; };
+  }, [bodyMissing, post?.id]);
   // Head tags and Article/BreadcrumbList/FAQPage JSON-LD are server-rendered (src/lib/seo.ts).
   if (!post) return <NotFound />;
 
@@ -525,6 +535,7 @@ export default function BlogPost() {
                 <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
                   h2: ({ children }) => <h2 id={headingId(nodeText(children))} className="scroll-mt-28">{children}</h2>,
                 }}>{post.content}</ReactMarkdown>
+                {bodyMissing && <p className="text-slate-400" role="status">{en ? 'Loading the article…' : 'جاري تحميل المقال…'}</p>}
               </section>
             )}
 

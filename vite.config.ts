@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
+    // Public source maps: Lighthouse flags large bundles without them, and they help debug production errors.
+    build: { sourcemap: true },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

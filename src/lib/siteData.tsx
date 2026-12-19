@@ -78,6 +78,8 @@ export interface SiteData {
   portfolio: PortfolioRow[];
   posts: PostRow[];
   services: ServiceRow[];
+  /** Body of the article being viewed (server-rendered pages only). */
+  articleBodies?: Record<string, import('./articleBodies.ts').ArticleBody>;
 }
 
 export const EMPTY_SITE_DATA: SiteData = { pages: [], portfolio: [], posts: [], services: [] };

@@ -11,6 +11,10 @@ import TiltCard from '../ui/TiltCard.tsx';
 import { WordReveal } from '../ui/GsapEffects.tsx';
 import vr360Img from '../../assets/showcase/vr360-safa.webp';
 
+/** Responsive sizes for Unsplash photos (the CDN resizes by the w= parameter). */
+const unsplashSrcSet = (url: string) =>
+  url.includes('images.unsplash.com') ? [480, 800, 1200].map(w => `${url.replace(/([?&])w=\d+/, `$1w=${w}`)} ${w}w`).join(', ') : undefined;
+
 export interface HomeService { slug: string; title: string; desc: string; img: string }
 
 /** "/ LABEL" eyebrow above section titles. */
@@ -91,7 +95,7 @@ export function Capabilities({ groups }: { groups: { title: string; lead: string
           <div className="lg:col-span-7">
             <TiltCard className="rounded-3xl" max={5}>
               <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-slate-900 aspect-[16/11]">
-                <img key={item.slug} src={item.img} alt={item.title} width={1200} height={825} loading="lazy" decoding="async" className="w-full h-full object-cover animate-[fadeIn_.5s_ease]" />
+                <img key={item.slug} src={item.img} srcSet={unsplashSrcSet(item.img)} sizes="(min-width: 1024px) 700px, 100vw" alt={item.title} width={1200} height={825} loading="lazy" decoding="async" className="w-full h-full object-cover animate-[fadeIn_.5s_ease]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent" />
                 <div className="absolute bottom-0 inset-x-0 p-6 md:p-8">
                   <h4 className="text-2xl font-black mb-2">{item.title}</h4>
@@ -136,21 +140,21 @@ export function CaseStudies() {
       big: safa.clicks, tag: 'safalighting.com', kind: isAr ? 'سيو · متجر إلكتروني' : 'SEO · E-commerce',
       line: isAr ? 'نقرة من بحث جوجل' : 'clicks from Google Search',
       sub: isAr ? `${safa.impressions} مرة ظهور، ومتوسط ترتيب ${safa.position} — ${safa.periodAr}.` : `${safa.impressions} impressions, average position ${safa.position} — ${safa.periodEn}.`,
-      img: safa.img, to: lp('/portfolio#seo-results'), cta: isAr ? 'شوف نتائج السيو' : 'See SEO results',
+      img: safa.img, w: 1089, h: 313, to: lp('/portfolio#seo-results'), cta: isAr ? 'شوف نتائج السيو' : 'See SEO results',
     },
     clh && {
       big: clh.impressions, tag: 'clh-eg.com', kind: isAr ? 'سيو · متجر إلكتروني' : 'SEO · E-commerce',
       line: isAr ? 'مرة ظهور في جوجل' : 'impressions on Google',
       sub: isAr ? `${clh.clicks} نقرة — ${clh.periodAr}.` : `${clh.clicks} clicks — ${clh.periodEn}.`,
-      img: clh.img, to: lp('/portfolio/clh-egypt'), cta: isAr ? 'تفاصيل المشروع' : 'Project details',
+      img: clh.img, w: 1089, h: 313, to: lp('/portfolio/clh-egypt'), cta: isAr ? 'تفاصيل المشروع' : 'Project details',
     },
     {
       big: '360°', tag: 'safalighting.com', kind: isAr ? 'جولة افتراضية' : 'Virtual tour',
       line: isAr ? 'جولة في معرض صفا للإضاءة' : 'Safa Lighting showroom tour',
       sub: isAr ? 'العميل يلف المعرض كله من موبايله قبل ما يزوره.' : 'Customers walk the whole showroom from their phone before visiting.',
-      img: vr360Img, to: lp('/services/360-vr#live-work'), cta: isAr ? 'جرّب الجولة' : 'Try the tour',
+      img: vr360Img, w: 900, h: 452, to: lp('/services/360-vr#live-work'), cta: isAr ? 'جرّب الجولة' : 'Try the tour',
     },
-  ].filter(Boolean) as { big: string; tag: string; kind: string; line: string; sub: string; img: string; to: string; cta: string }[];
+  ].filter(Boolean) as { big: string; tag: string; kind: string; line: string; sub: string; img: string; w: number; h: number; to: string; cta: string }[];
 
   return (
     <section className="py-24 md:py-32 w-full bg-slate-950">
@@ -173,7 +177,7 @@ export function CaseStudies() {
                 <span className="inline-flex items-center gap-2 w-fit px-5 py-2.5 rounded-full bg-white text-slate-950 font-bold text-sm">{c.cta} <ArrowUpRight className="w-4 h-4" /></span>
               </div>
               <div className="bg-white/5 min-h-[260px] lg:min-h-full flex items-center justify-center p-6">
-                <img src={c.img} alt={c.line} loading="lazy" decoding="async" className="w-full h-auto rounded-xl shadow-2xl group-hover:scale-[1.02] transition-transform duration-700" />
+                <img src={c.img} alt={c.line} width={c.w} height={c.h} loading="lazy" decoding="async" className="w-full h-auto rounded-xl shadow-2xl group-hover:scale-[1.02] transition-transform duration-700" />
               </div>
             </Link>
           ))}

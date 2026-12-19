@@ -4,10 +4,12 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import { EMPTY_SITE_DATA } from './lib/siteData.tsx';
 import { installClickTracking, trackAiReferral } from './lib/analytics.ts';
+import { registerArticleBodies } from './lib/articleBodies.ts';
 import './index.css';
 
 const container = document.getElementById('root')!;
 const data = window.__INITIAL_DATA__ || EMPTY_SITE_DATA;
+registerArticleBodies(data.articleBodies);
 
 const app = (
   <StrictMode>

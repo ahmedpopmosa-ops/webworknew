@@ -9,6 +9,19 @@ import { setServerConfig, SiteConfig, configFromEnv } from './lib/siteConfig.ts'
 import { resolveRoute, listSitemapEntries } from './lib/seo.ts';
 import { renderHead, renderAnalytics } from './lib/head.ts';
 import { buildLlmsTxt, buildLlmsFullTxt } from './lib/llms.ts';
+import { registerArticleBodies, getArticleBody } from './lib/articleBodies.ts';
+import { articleBodies } from './data/articleBodies.ts';
+import { getPost } from './lib/content.ts';
+
+registerArticleBodies(articleBodies);
+
+/** Body of the article a route shows, to embed in window.__INITIAL_DATA__ for hydration. */
+export function articleBodiesForRoute(meta: { kind: string; slug?: string }, data: SiteData) {
+  if (meta.kind !== 'post' || !meta.slug) return undefined;
+  const post = getPost(data, meta.slug);
+  const body = post && getArticleBody(post.id);
+  return body ? { [post!.id]: body } : undefined;
+}
 
 export { resolveRoute, listSitemapEntries, buildLlmsTxt, buildLlmsFullTxt, configFromEnv };
 
