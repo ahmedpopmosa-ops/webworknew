@@ -10,6 +10,7 @@ import { seoResults } from '../../data/seoResults.ts';
 import TiltCard from '../ui/TiltCard.tsx';
 import { WordReveal } from '../ui/GsapEffects.tsx';
 import vr360Img from '../../assets/showcase/vr360-safa.webp';
+import pagespeedImg from '../../assets/showcase/pagespeed-webwork.webp';
 
 /** Responsive sizes for Unsplash photos (the CDN resizes by the w= parameter). */
 const unsplashSrcSet = (url: string) =>
@@ -153,6 +154,12 @@ export function CaseStudies() {
       line: isAr ? 'جولة في معرض صفا للإضاءة' : 'Safa Lighting showroom tour',
       sub: isAr ? 'العميل يلف المعرض كله من موبايله قبل ما يزوره.' : 'Customers walk the whole showroom from their phone before visiting.',
       img: vr360Img, w: 900, h: 452, to: lp('/services/360-vr#live-work'), cta: isAr ? 'جرّب الجولة' : 'Try the tour',
+    },
+    {
+      big: '95', tag: 'webwork-eg.com', kind: isAr ? 'تصميم مواقع · سرعة' : 'Web design · Speed',
+      line: isAr ? 'أداء موقعنا على Google PageSpeed (موبايل)' : 'Our own site on Google PageSpeed (mobile)',
+      sub: isAr ? '100 سهولة الوصول، 100 سيو، 96 أفضل الممارسات، وأول ظهور للمحتوى خلال 1.7 ثانية. اختبار ديسمبر 2026.' : '100 Accessibility, 100 SEO, 96 Best Practices, first content in 1.7 s. Tested December 2026.',
+      img: pagespeedImg, w: 1058, h: 657, to: lp('/services/web-design'), cta: isAr ? 'خدمة تصميم المواقع' : 'Web design service',
     },
   ].filter(Boolean) as { big: string; tag: string; kind: string; line: string; sub: string; img: string; w: number; h: number; to: string; cta: string }[];
 
