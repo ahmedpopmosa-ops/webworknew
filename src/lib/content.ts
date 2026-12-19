@@ -326,7 +326,7 @@ export function getPosts(data: SiteData): PostView[] {
       const lang = p.lang;
       // Body is filled from the registry; empty in the browser until loaded (hasBody = false).
       const body = getArticleBody(p.id);
-      return { ...p, content: (body?.content || '').split('__WA__').join(wa), faqs: body?.faqs || [], hasBody: !!body, lang, publishedIso: iso, modifiedIso: toIsoDate(p.updatedAt) || iso, coverAlt: p.coverAlt || p.h1 };
+      return { ...p, content: (body?.content || '').split('__WA__').join(wa), faqs: (body?.faqs || []).filter(f => nonEmpty(f.question) && nonEmpty(f.answer)), hasBody: !!body, lang, publishedIso: iso, modifiedIso: toIsoDate(p.updatedAt) || iso, coverAlt: p.coverAlt || p.h1 };
     });
   return [...fromDb, ...fromArticles, ...fromStatic];
 }

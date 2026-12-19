@@ -106,12 +106,19 @@ export function switchLanguagePath(path: string, data: SiteData, cfg: SiteConfig
 }
 
 // ---------- JSON-LD ----------
+// One Organization node (@id https://webwork-eg.com/#organization) is output on every page and
+// referenced by @id from Service, BlogPosting and CreativeWork. Values come from BUSINESS
+// (src/lib/business.ts). TODO (owner): streetAddress, postalCode, geo, openingHours and sameAs
+// are empty there until real data is supplied; empty values are left out of the markup.
+export const ORG_ID = (cfg: SiteConfig) => `${cfg.siteUrl}/#organization`;
+
 export function organizationLd(cfg: SiteConfig, lang: Lang) {
   const b = BUSINESS;
   const ld: any = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': `${cfg.siteUrl}/#organization`,
+    // ProfessionalService is a LocalBusiness (and so an Organization) subtype.
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': ORG_ID(cfg),
     name: b.nameEn,
     alternateName: b.nameAr,
     legalName: b.legalNameEn,
@@ -263,6 +270,17 @@ export function resolveRoute(rawPath: string, data: SiteData, cfg: SiteConfig): 
     if (cms?.socialImage) m.ogImage = absImage(cfg, cms.socialImage);
     if (cms?.robotsMeta && /noindex/i.test(cms.robotsMeta)) m.robots = cms.robotsMeta;
     m.lastmod = cms?.updatedAt ? String(cms.updatedAt).slice(0, 10) : STATIC_CONTENT_DATE;
+    if (kind === 'home') {
+      m.jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': `${cfg.siteUrl}/#website`,
+        name: BRAND[lang],
+        url: m.canonical,
+        inLanguage: lang,
+        publisher: { '@id': ORG_ID(cfg) },
+      });
+    }
     if (kind !== 'home') {
       m.jsonLd.push(breadcrumbLd([
         { name: HOME_NAME[lang], url: absUrl(cfg, ar ? '/ar/' : '/') },
@@ -326,7 +344,8 @@ export function resolveRoute(rawPath: string, data: SiteData, cfg: SiteConfig): 
       image: absImage(cfg, p.img),
       genre: p.cat,
       inLanguage: lang,
-      creator: { '@id': `${cfg.siteUrl}/#organization` },
+      creator: { '@id': ORG_ID(cfg) },
+      about: { '@type': 'Organization', name: p.name, ...(p.url ? { url: p.url } : {}) },
       ...(p.url ? { mainEntity: { '@type': 'WebSite', name: p.name, url: p.url } } : {}),
     });
     m.jsonLd.push(breadcrumbLd([
@@ -357,7 +376,7 @@ export function resolveRoute(rawPath: string, data: SiteData, cfg: SiteConfig): 
     m.lastmod = post.modifiedIso || STATIC_CONTENT_DATE;
     const article: any = {
       '@context': 'https://schema.org',
-      '@type': 'Article',
+      '@type': 'BlogPosting',
       '@id': `${own}#article`,
       headline: post.h1 || post.title,
       description: m.description,
