@@ -7,7 +7,7 @@ import { BUSINESS, isSet } from './business.ts';
 import { seoConfig } from './seoConfig.ts';
 import {
   getServices, getService, getLanding, landingHasContent, landingPath, AR_LANDINGS,
-  getPortfolio, getPortfolioItem, getPosts, getPost, getCmsPage, truncate, nonEmpty, ServiceView,
+  getPortfolio, getPortfolioItem, getPosts, getPost, getCmsPage, postTranslation, truncate, nonEmpty, ServiceView,
 } from './content.ts';
 
 export type Lang = 'en' | 'ar';
@@ -367,6 +367,14 @@ export function resolveRoute(rawPath: string, data: SiteData, cfg: SiteConfig): 
     const own = absUrl(cfg, post.lang === 'ar' ? arPath(rest) : enPath(rest));
     m.canonical = own;
     m.alternates = post.lang === 'ar' ? { ar: own } : { en: own, xDefault: own };
+    // Translated articles (same translationKey, other language) get reciprocal en/ar/x-default alternates.
+    // Single-language posts keep only themselves: never point them at a merely related post.
+    const twin = postTranslation(data, post);
+    if (twin) {
+      const en = post.lang === 'en' ? own : absUrl(cfg, `/blog/${twin.slug}`);
+      const arUrl = post.lang === 'ar' ? own : absUrl(cfg, `/ar/blog/${twin.slug}`);
+      m.alternates = { en, ar: arUrl, xDefault: en };
+    }
     m.title = nonEmpty(post.metaTitle) || nonEmpty(post.seoTitle) || withBrand(post.title, post.lang);
     m.description = nonEmpty(post.metaDescription) || nonEmpty(post.seoDescription) || truncate(post.excerpt || post.content);
     if (post.coverImage) {

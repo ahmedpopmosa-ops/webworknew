@@ -335,6 +335,13 @@ export function getPost(data: SiteData, slug: string) {
   return getPosts(data).find(p => p.slug === slug) || null;
 }
 
+/** The same article in the other language (shared translationKey), or null. */
+export function postTranslation(data: SiteData, post: PostView): PostView | null {
+  const key = (post as { translationKey?: string }).translationKey;
+  if (!key) return null;
+  return getPosts(data).find(p => p.lang !== post.lang && (p as { translationKey?: string }).translationKey === key) || null;
+}
+
 // ---------- CMS pages (home, services, portfolio, blog, contact) ----------
 export function getCmsPage(data: SiteData, slug: string) {
   return data.pages.find(p => p.slug === slug && (p.status || 'published') === 'published') || null;
