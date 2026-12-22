@@ -1,6 +1,6 @@
 // Builds the SEO implementation sheet for a content campaign from the Markdown front matter:
 // content/articles/campaign-N/implementation-sheet.csv (UTF-8 with BOM, opens directly in Excel).
-// Run: node scripts/build-campaign-sheet.mjs [2|3]   (default 2)
+// Run: node scripts/build-campaign-sheet.mjs [2|3|4]   (default 2)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'content', 'articles');
 const CAMPAIGN = process.argv[2] || '2';
-const DIRS = { 2: ['batch-11', 'batch-12'], 3: ['batch-13', 'batch-14', 'batch-15'] }[CAMPAIGN];
+const DIRS = { 2: ['batch-11', 'batch-12'], 3: ['batch-13', 'batch-14', 'batch-15'], 4: ['batch-16', 'batch-17', 'batch-18', 'batch-19', 'batch-20'] }[CAMPAIGN];
 const OUT = path.join(SRC, `campaign-${CAMPAIGN}`, 'implementation-sheet.csv');
 const SITE = 'https://webwork-eg.com';
 
@@ -70,6 +70,13 @@ const PROMPT = {
   70: 'Photorealistic product page mockup on a laptop showing a product photo, short description lines and a specification table, a pen resting on a notebook beside it, clean studio lighting, navy and blue accents, no readable text, no logos, 3:2',
 };
 
+// Campaign 4 articles take their service from the target page.
+const SERVICE_BY_PAGE = {
+  '/ar/تصميم-مواقع-القاهرة': 'Web design', '/ar/تصميم-متجر-الكتروني': 'Online stores', '/ar/خدمات-سيو': 'SEO', '/ar/ادارة-اعلانات-فيسبوك-جوجل': 'Media buying',
+  '/ar/services/digital-marketing': 'Digital marketing', '/ar/services/marketing-strategy': 'Marketing strategy', '/ar/تصميم-تطبيقات': 'Mobile apps', '/ar/تصميم-هوية-بصرية': 'Branding',
+  '/ar/services/content-creation': 'Content creation', '/ar/services/motion-graphic': 'Motion graphics', '/ar/services/360-vr': '360° VR', '/ar/services/email-marketing': 'Email marketing',
+};
+
 function frontMatter(src) {
   const m = src.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
   const fm = {}; let key = null;
@@ -96,7 +103,7 @@ for (const dir of DIRS) {
     const faqs = (body.split(/\n## (?:الأسئلة الشائعة|FAQ)\s*\n/)[1] || '').split(/\n## /)[0].match(/^### /gm)?.length || 0;
     const words = body.replace(/[#*|`>-]/g, ' ').split(/\s+/).filter(Boolean).length;
     rows.push({
-      '#': n, Language: lang === 'ar' ? 'Arabic' : 'English', Service: SERVICE[n], 'Publish week': WEEK[n], Status: 'Ready (in PR, not yet live)',
+      '#': n, Language: lang === 'ar' ? 'Arabic' : 'English', Service: SERVICE[n] || SERVICE_BY_PAGE[fm.target_service_page] || '', 'Publish week': WEEK[n] || 1, Status: 'Ready (in PR, not yet live)',
       'Primary keyword': fm.primary_keyword, 'Secondary keywords': (fm.secondary_keywords || []).join(' | '), 'Search intent': fm.search_intent,
       'Search volume': 'Not measured (fill from Keyword Planner)', 'Keyword difficulty': 'Not measured',
       'SEO title': fm.meta_title, 'Title length': fm.meta_title.length, 'Meta description': fm.meta_description, 'Description length': fm.meta_description.length,

@@ -1,10 +1,11 @@
-// Article bodies (Markdown + FAQs) are kept out of the main JavaScript bundle: the list data in
+// Article bodies (Markdown, FAQs, secondary keywords) are kept out of the main JavaScript bundle: the list data in
 // src/data/articlesData.ts has empty content. The server registers every body at start-up
 // (src/entry-server.tsx); the browser gets the current article's body inside window.__INITIAL_DATA__
 // and fetches others from /article-bodies/<id>.json when the visitor navigates to them.
 export interface ArticleBody {
   content: string;
   faqs: { question: string; answer: string }[];
+  secondaryKeywords?: string[];
 }
 
 const bodies = new Map<string, ArticleBody>();

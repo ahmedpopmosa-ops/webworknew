@@ -332,7 +332,7 @@ export function getPosts(data: SiteData): PostView[] {
       const lang = p.lang;
       // Body is filled from the registry; empty in the browser until loaded (hasBody = false).
       const body = getArticleBody(p.id);
-      return { ...p, content: (body?.content || '').split('__WA__').join(wa), faqs: (body?.faqs || []).filter(f => nonEmpty(f.question) && nonEmpty(f.answer)), hasBody: !!body, lang, publishedIso: iso, modifiedIso: toIsoDate(p.updatedAt) || iso, coverAlt: p.coverAlt || stockPhotoAlt(p.coverImage, lang) || p.h1, authorSlug: (p as { authorSlug?: string }).authorSlug || DEFAULT_AUTHOR };
+      return { ...p, content: (body?.content || '').split('__WA__').join(wa), faqs: (body?.faqs || []).filter(f => nonEmpty(f.question) && nonEmpty(f.answer)), secondaryKeywords: body?.secondaryKeywords || [], hasBody: !!body, lang, publishedIso: iso, modifiedIso: toIsoDate(p.updatedAt) || iso, coverAlt: p.coverAlt || stockPhotoAlt(p.coverImage, lang) || p.h1, authorSlug: (p as { authorSlug?: string }).authorSlug || DEFAULT_AUTHOR };
     });
   // Author name and role on every post come from src/data/authors.ts.
   return [...fromDb, ...fromArticles, ...fromStatic].map(p => {

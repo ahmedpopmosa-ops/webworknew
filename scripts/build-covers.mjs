@@ -1,4 +1,4 @@
-// Renders the campaign-2 blog covers (articles 51-70) to public/blog/covers/*.webp at 1536x1024.
+// Renders the blog covers for campaigns 2-4 (articles 51-150) to public/blog/covers/*.webp at 1536x1024.
 // Each cover is a vector illustration in the site's palette (navy, blue, indigo, orange accent),
 // with no text, so it never shows misspelled words or third-party logos.
 // Run: node scripts/build-covers.mjs
@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import campaign4 from './covers-campaign-4.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'blog', 'covers');
@@ -397,6 +398,9 @@ S['hotel-virtual-tour-en'] = () => `<ellipse cx="768" cy="560" rx="580" ry="170"
   + rect(680, 380, 180, 120, 10, C.white, 'opacity="0.9"') + [0, 1, 2].map(i => rect(700 + i * 55, 400, 40, 40, 4, C.sky)).join('') + glow(1000, 280, 80, '#fbbf24', 0.5)
   + [[620, 560], [900, 600]].map(([x, y]) => circle(x, y, 20, '#fff') + circle(x, y, 38, 'none', 'stroke="#fff" stroke-width="4" opacity="0.6"')).join('') + rect(1100, 720, 220, 64, 32, 'url(#warm)');
 
+// Campaign 4 (101-150)
+Object.assign(S, campaign4({ C, rect, circle, line, pathD, bars, check, glow, phone, browser, card, pin, mag, play, envelope, people }));
+
 const palettes = {
   'clinic-website-design-ar': { a: '#0ea5e9', b: C.blue }, 'website-speed-ar': { a: C.blue, b: '#06b6d4' }, 'ecommerce-seo-ar': { a: C.blue, b: C.violet },
   'retargeting-ar': { a: C.indigo, b: C.blue }, 'social-media-design-ar': { a: C.violet, b: C.blue }, 'rebranding-ar': { a: C.blue, b: '#0ea5e9' },
@@ -407,8 +411,11 @@ const palettes = {
   'website-maintenance-en': { a: C.blue, b: C.indigo }, 'ecommerce-product-descriptions-en': { a: C.blue, b: C.violet },
 };
 
-for (const [name, scene] of Object.entries(S)) {
+// Optional arguments limit the run to those covers: node scripts/build-covers.mjs name-ar other-en
+const only = process.argv.slice(2);
+const todo = Object.entries(S).filter(([name]) => !only.length || only.includes(name));
+for (const [name, scene] of todo) {
   const svg = frame(scene(), palettes[name] || (name.endsWith("-en") ? { a: C.blue, b: C.indigo } : { a: C.indigo, b: C.blue }));
   await sharp(Buffer.from(svg)).webp({ quality: 84 }).toFile(path.join(OUT, `${name}.webp`));
 }
-console.log(`${Object.keys(S).length} covers -> ${path.relative(ROOT, OUT)}`);
+console.log(`${todo.length} covers -> ${path.relative(ROOT, OUT)}`);

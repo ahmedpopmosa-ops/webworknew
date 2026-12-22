@@ -95,3 +95,40 @@ Use only these for figures and quotes. Anything else → [مصدر مطلوب] /
 - Hardening WordPress: https://developer.wordpress.org/advanced-administration/security/hardening/
 - Google Business Profile links (menu, booking, order links): https://support.google.com/business/answer/6218037
 - Multi-regional and multilingual sites: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+
+## Added for campaign 4 (checked 2026-12-22)
+
+- Performance Max: goal-based campaign type with access to all Google Ads inventory from one campaign; complements keyword-based Search: https://support.google.com/google-ads/answer/10724817
+- Merchant product data: titles must describe the product, no promotional text; price and availability must match the page: https://support.google.com/merchants/answer/7052112
+- Google reviews: asking with a link or QR code is allowed; incentives for posting, changing or removing reviews are prohibited: https://support.google.com/business/answer/3474122 , https://support.google.com/contributionpolicy/answer/7400114
+- Reporting a review: disagreement is not a reason; one appeal: https://support.google.com/business/answer/4596773
+- Google Play target API: from 31 Aug 2026 new apps and updates target Android 16 (API 36); existing apps API 35+ to stay available to new users on newer OS versions. Changes yearly, re-check: https://support.google.com/googleplay/android-developer/answer/11926878
+- Apple: apps with account creation must let users start account deletion in the app: https://developer.apple.com/support/offering-account-deletion-in-your-app/
+- Healthcare ads policy (varies by location): https://support.google.com/adspolicy/answer/176031
+
+Pages first cited in campaign 4 (article numbers in brackets):
+
+- https://developers.google.com/search/docs/specialty/international/localized-versions [103, 113, 126]
+- https://developers.google.com/search/docs/appearance/title-link [105]
+- https://support.google.com/analytics/answer/10917952 [106, 138]
+- https://support.google.com/google-ads/answer/6167118 [109, 132]
+- https://developers.google.com/search/docs/fundamentals/using-gen-ai-content [110, 148]
+- https://developer.wordpress.org/advanced-administration/upgrade/migrating/ [111]
+- https://support.google.com/merchants/answer/7052112 [116, 129]
+- https://sell.amazon.eg/ [119]
+- https://wordpress.org/documentation/article/search-engine-optimization/ [120]
+- https://developers.google.com/search/docs/crawling-indexing/block-indexing [120]
+- https://support.google.com/youtube/answer/16090438 [121]
+- https://support.google.com/youtube/answer/72431 [121]
+- https://developers.google.com/search/docs/appearance/video [121]
+- https://support.google.com/webmasters/answer/7440203 [122]
+- https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops [125]
+- https://developers.google.com/search/docs/appearance/core-updates [125]
+- https://support.google.com/business/answer/3474122 [127, 136]
+- https://support.google.com/business/answer/4596773 [127]
+- https://support.google.com/contributionpolicy/answer/7400114 [127]
+- https://forbusiness.snapchat.com/ [128]
+- https://support.google.com/google-ads/answer/10724817 [130]
+- https://support.google.com/adspolicy/answer/176031 [135]
+- https://developer.apple.com/support/offering-account-deletion-in-your-app/ [141]
+- https://support.google.com/googleplay/android-developer/answer/11926878 [142, 144]
