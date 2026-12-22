@@ -58,9 +58,9 @@ A pair is an English and an Arabic file with the same article number whose front
 | article-49 | /blog/email-marketing-egypt | /ar/blog/التسويق-بالبريد-الالكتروني |
 | article-50 | /blog/360-virtual-tours | /ar/blog/الجولات-الافتراضية-360 |
 
-## Single-language articles (50, no alternates)
+## Single-language articles (100, no alternates)
 
-Campaign 2 (51-70) and campaign 3 (71-100) were written as separate topics per language. None of them is a translation of another, so none is paired. To pair one later, write the translation and put both slugs in both files' front matter.
+Campaign 2 (51-70), campaign 3 (71-100) and campaign 4 (101-150, Arabic only) were written as separate topics per language. None of them is a translation of another, so none is paired. To pair one later, write the translation and put both slugs in both files' front matter.
 
 - 51 (ar): /ar/blog/تصميم-موقع-عيادة
 - 52 (ar): /ar/blog/تحسين-سرعة-الموقع
@@ -112,3 +112,53 @@ Campaign 2 (51-70) and campaign 3 (71-100) were written as separate topics per l
 - 98 (en): /blog/explainer-video
 - 99 (en): /blog/build-an-email-list
 - 100 (en): /blog/hotel-virtual-tour
+- 101 (ar): /ar/blog/تصميم-موقع-شركة-مقاولات
+- 102 (ar): /ar/blog/تصميم-موقع-محامي
+- 103 (ar): /ar/blog/تصميم-موقع-شركة-سياحة
+- 104 (ar): /ar/blog/تصميم-موقع-شركة-شحن
+- 105 (ar): /ar/blog/تصميم-موقع-شخصي
+- 106 (ar): /ar/blog/رسائل-البريد-الالية
+- 107 (ar): /ar/blog/تصميم-موقع-جمعية-خيرية
+- 108 (ar): /ar/blog/تصميم-موقع-مصنع
+- 109 (ar): /ar/blog/تصميم-صفحة-هبوط
+- 110 (ar): /ar/blog/تصميم-موقع-بالذكاء-الاصطناعي
+- 111 (ar): /ar/blog/نقل-موقع-ووردبريس
+- 112 (ar): /ar/blog/صيانة-المواقع-الالكترونية
+- 113 (ar): /ar/blog/تصميم-موقع-عربي-انجليزي
+- 114 (ar): /ar/blog/متجر-ملابس-الكتروني
+- 115 (ar): /ar/blog/متجر-الكتروني-جملة
+- 116 (ar): /ar/blog/تصوير-منتجات-للمتجر
+- 117 (ar): /ar/blog/كتابة-وصف-المنتجات
+- 118 (ar): /ar/blog/الدفع-عند-الاستلام
+- 119 (ar): /ar/blog/متجر-الكتروني-ام-امازون
+- 120 (ar): /ar/blog/سيو-ووردبريس
+- 121 (ar): /ar/blog/سيو-يوتيوب
+- 122 (ar): /ar/blog/موقعي-لا-يظهر-في-جوجل
+- 123 (ar): /ar/blog/سيو-للعيادات
+- 124 (ar): /ar/blog/سيو-متعدد-الفروع
+- 125 (ar): /ar/blog/هبوط-ترتيب-الموقع
+- 126 (ar): /ar/blog/سيو-السوق-السعودي
+- 127 (ar): /ar/blog/تقييمات-جوجل-للشركات
+- 128 (ar): /ar/blog/اعلانات-سناب-شات
+- 129 (ar): /ar/blog/جوجل-شوبينج
+- 130 (ar): /ar/blog/اعلانات-performance-max
+- 131 (ar): /ar/blog/ادارة-الحملات-الاعلانية
+- 132 (ar): /ar/blog/تقليل-تكلفة-الاعلان
+- 133 (ar): /ar/blog/حملات-رمضان-الاعلانية
+- 134 (ar): /ar/blog/اختيار-شركة-تسويق-الكتروني
+- 135 (ar): /ar/blog/تسويق-العيادات
+- 136 (ar): /ar/blog/تسويق-المطاعم
+- 137 (ar): /ar/blog/شات-بوت-واتساب
+- 138 (ar): /ar/blog/برنامج-crm-للمبيعات
+- 139 (ar): /ar/blog/خطة-تسويقية-لمنتج
+- 140 (ar): /ar/blog/تحديد-الجمهور-المستهدف
+- 141 (ar): /ar/blog/تطبيق-حجز-مواعيد
+- 142 (ar): /ar/blog/تطبيق-متجر-الكتروني
+- 143 (ar): /ar/blog/تطبيق-مدرسة
+- 144 (ar): /ar/blog/صيانة-تطبيقات-الموبايل
+- 145 (ar): /ar/blog/تصميم-بروفايل-شركة
+- 146 (ar): /ar/blog/تصميم-كتالوج-منتجات
+- 147 (ar): /ar/blog/تصميم-لوجو-بالذكاء-الاصطناعي
+- 148 (ar): /ar/blog/كتابة-محتوى-تسويقي
+- 149 (ar): /ar/blog/فيديو-موشن-جرافيك
+- 150 (ar): /ar/blog/جولة-افتراضية-للعقارات
